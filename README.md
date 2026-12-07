@@ -1,112 +1,139 @@
-# The Zygmund and Rey conjectures in Lean
+# The Zygmund conjecture and the geometry of multiparameter maximal operators
 
-## What this is
+This repository contains the Lean 4 formalization of [Henri Martikainen’s paper](https://arxiv.org/abs/2609.23895) on the Zygmund conjecture and related maximal function and overlap estimates. The [GitHub Pages edition](https://hjmartik.github.io/ZygmundConjecture/) presents the same theorem guides and Lean sources.
 
-A Lean 4 formalization accompanying Henri Martikainen's [*The Zygmund conjecture and Rey's exponential integrability conjecture*](https://arxiv.org/abs/2609.23895), built on Mathlib.
+The [main theorems](MAIN-STATEMENTS.md) and [supporting results](SUPPORTING-STATEMENTS.md) are presented in ordinary mathematical prose, with links to their Lean statements and proofs.
 
-The formalization covers the two conjectures and their underlying maximal estimate, together with related dyadic overlap and square-function estimates, projection identities and a sparse-family sharpness result. The paper is the primary mathematical exposition.
-
-[Main theorems](MAIN-STATEMENTS.md) · [Supporting results](SUPPORTING-STATEMENTS.md) · [Independent specification](lean/ReyZygmund/MathlibOnly/README.md) · [Checking the formalization](VERIFYING.md)
+[Reading the Lean definitions](lean/Zygmund/Statements/DEFINITIONS.md) · [Browse the Lean library](lean/Zygmund/) · [Checking the formalization](VERIFYING.md)
 
 ## Main results
 
-The paper proves the Zygmund conjecture in all parameters, in the following continuous form.
+We work on $`\mathbb R^{d_1}\times\cdots\times\mathbb R^{d_m}=\mathbb R^d`$, where $`d_i\ge1`$ and $`d=d_1+\cdots+d_m`$. A rectangle is a product of axis-parallel cubes, one in each factor. We use open rectangles for continuous families and half-open cubes in each dyadic grid.
 
-Let $`m\geq3`$, let $`d_1,\ldots,d_m\geq1`$, and set $`d=d_1+\cdots+d_m`$.
-We work on $`\mathbb R^{d_1}\times\cdots\times\mathbb R^{d_m}=\mathbb R^d`$
-with Lebesgue measure. Let
-$`\phi:(0,\infty)^{m-1}\to(0,\infty)`$ be coordinatewise nondecreasing.
-Let $`\mathcal R_\phi`$ consist of all rectangles
-$`R=R^1\times\cdots\times R^m`$ with axis-parallel cube factors
-$`R^i\subset\mathbb R^{d_i}`$ and side-length tuple
+Let $`\mathrm d\mu=\varrho\,\mathrm dx`$ with $`\varrho`$ in rectangular $`A_\infty`$, so $`\varrho\in A_s`$ for some $`s>1`$. The constants in the upper estimates depend only on $`m,d,s`$ and the rectangular $`A_s`$ characteristic $`[\varrho]_{A_s}`$. For a family $`\mathcal E`$ of rectangles define
 
 ```math
-(s_1,\ldots,s_{m-1},\phi(s_1,\ldots,s_{m-1})),
-\qquad s_1,\ldots,s_{m-1}>0.
-```
-
-For a family $`\mathcal E`$ of rectangles, define
-
-```math
-M_{\mathcal E}f(x)
+M_{\mathcal E,\mu}f(x)
 =\sup_{\substack{I\in\mathcal E\\x\in I}}
-  \frac1{|I|}\int_I |f(y)|\,dy.
+  \frac{1}{\mu(I)}\int_I |f|\,\mathrm d\mu.
 ```
 
-**Theorem (Zygmund conjecture).** For every
-$`f\in L^1_{\mathrm{loc}}(\mathbb R^d)`$ and every $`\lambda>0`$,
+We write $`p'=p/(p-1)`$ for $`1<p<\infty`$.
+
+### Theorem. The strengthened Zygmund conjecture
+
+Let $`m\ge3`$ and let $`\mathcal R_\phi`$ consist of all rectangles with side lengths
 
 ```math
-|\{x:M_{\mathcal R_\phi}f(x)>\lambda\}|
-\leq C_{m,d}\int_{\mathbb R^d}\frac{|f(x)|}{\lambda}
-\left[\log\!\left(e+\frac{|f(x)|}{\lambda}\right)\right]^{m-2}dx.
+(s_1,\ldots,s_{m-1},\phi(s_1,\ldots,s_{m-1})),\qquad s_i>0.
 ```
 
-The constant depends only on $`m`$ and $`d`$, not on $`\phi`$.
-No continuity or doubling assumption on $`\phi`$ is imposed.
-This weak $`L(\log L)^{m-2}`$ estimate saves one logarithm compared with
-the full $`m`$-parameter strong maximal function, whose logarithmic power is $`m-1`$.
+Suppose $`\phi:(0,\infty)^{m-1}\to(0,\infty)`$ is separately monotone and nondecreasing in at least one variable. Then for every $`f\in L^1_{\mathrm{loc}}(\mu)`$ and $`\lambda>0`$,
 
-The central analytic estimate is $`\|M_{\mathcal G}f\|_p\leq C_{m,d}(p')^{m-1}\|f\|_p`$, $`1<p\leq2`$, for weakly incomparable $`m`$-parameter dyadic rectangle families, $`m\geq2`$. Here $`p'=p/(p-1)`$. Weak incomparability means that no two rectangles are strictly nested in every coordinate factor. The estimate saves one factor of $`p'`$ compared with the unrestricted product maximal operator. Duality gives exponential integrability of the overlap function $`h_{\mathcal G}=\sum_{I\in\mathcal G}\mathbf 1_I`$, with power $`1/(m-1)`$, for sparse weakly incomparable families, and in particular proves Rey's conjecture.
+```math
+\mu(\{M_{\mathcal R_\phi,\mu}f>\lambda\})
+\le C_\mu\int_{\mathbb R^d}\frac{|f|}{\lambda}
+\left[\log\!\left(e+\frac{|f|}{\lambda}\right)\right]^{m-2}\,\mathrm d\mu.
+```
 
-The three central results are:
+The constant is independent of $`\phi`$. No continuity or doubling assumption on $`\phi`$ is imposed.
 
-| Result | Mathematical role | Formal statement and proof |
-| --- | --- | --- |
-| [Continuous Zygmund endpoint estimate](MAIN-STATEMENTS.md#continuous-zygmund-endpoint-estimate) | Zygmund's conjecture in its continuous form | [Statement](lean/ReyZygmund/MathlibOnly/Statements.lean#L66) · [Proof](lean/ReyZygmund/MathlibOnly/Solutions.lean#L59) |
-| [Rey's conjecture for weakly incomparable families](MAIN-STATEMENTS.md#reys-conjecture-for-weakly-incomparable-families) | Rey's exponential integrability conjecture, with weak incomparability | [Statement](lean/ReyZygmund/MathlibOnly/Statements.lean#L48) · [Proof](lean/ReyZygmund/MathlibOnly/Solutions.lean#L43) |
-| [Weakly incomparable maximal estimate](MAIN-STATEMENTS.md#weakly-incomparable-maximal-estimate) | Central analytic estimate used to prove both conjectures | [Statement](lean/ReyZygmund/MathlibOnly/Statements.lean#L34) · [Proof](lean/ReyZygmund/MathlibOnly/Solutions.lean#L31) |
+The upper bound follows from the [dyadic endpoint](MAIN-STATEMENTS.md#signed-dyadic-maximal-estimates) by adjacent-grid comparison. The $`m-1`$ free sides give the matching Lebesgue lower bound. When every variable is nondecreasing this yields the classical Zygmund conjecture.
 
-The proof library contains the supporting results needed to establish these three theorems. Nineteen selected supporting and additional results are also included in the independent specification and collected in [Supporting results](SUPPORTING-STATEMENTS.md). Their statements and definitions can be inspected without reading the proof library, and their proofs receive the same Comparator, Lean, Nanoda and con-ron checks as the three main results.
+[Lean statement](lean/Zygmund/Statements/MainStatements.lean#L79) · [Proof](lean/Zygmund/Proofs/NamedTheorems.lean#L39)
+
+### Theorem. A strengthening of Rey’s conjecture
+
+Let $`m\ge2`$ and let $`\mathcal G`$ be a weakly incomparable family of dyadic rectangles: there are no $`I,J\in\mathcal G`$ with $`I^i\subsetneq J^i`$ in every coordinate. Then
+
+```math
+\|M_{\mathcal G,\mu}f\|_{L^p(\mu)}
+\le C_\mu(p')^{m-1}\|f\|_{L^p(\mu)}.
+```
+
+Write $`h_{\mathcal G}=\sum_{I\in\mathcal G}\mathbf1_I`$ for the overlap function and $`\mathrm{sh}(\mathcal G)=\bigcup_{I\in\mathcal G}I`$ for the shadow. Suppose $`\mu(\mathrm{sh}(\mathcal G))<\infty`$ and $`\mathcal G`$ is $`\eta`$-sparse: there are pairwise disjoint measurable $`E_I\subset I`$ with $`\mu(E_I)\ge\eta\mu(I)`$, where $`0<\eta\le1`$. Then
+
+```math
+\int_{\mathrm{sh}(\mathcal G)} \exp\!\left(c_\mu(\eta h_{\mathcal G})^{1/(m-1)}\right)\,\mathrm d\mu
+\le C_\mu\,\mu(\mathrm{sh}(\mathcal G)).
+```
+
+For Lebesgue measure this gives the overlap bound conjectured by Rey, who proved the planar case. There are two proofs of the weighted theorem. One obtains the maximal estimate from a martingale projection and change of measure. The other obtains it from the counting principle. In both, the [fixed-family sparse duality lemma](SUPPORTING-STATEMENTS.md#result-fixed-strong-overlap) gives the overlap bound.
+
+[Lean statement](lean/Zygmund/Statements/MainStatements.lean#L44) · [Martingale proof](lean/Zygmund/Proofs/ReyOverlap.lean#L94) · [Counting proof](lean/Zygmund/Proofs/ReyOverlap.lean#L99)
+
+### Theorem. A counting principle for geometric maximal operators
+
+Let $`m\ge2`$ and let $`\mathcal E`$ be a family of dyadic rectangles. On a finite pairwise intersecting subfamily, label the cubes in each coordinate by integers in $`[0,T]`$, nondecreasing under inclusion. Each rectangle then has a vector of $`m`$ labels. Over all such subfamilies and labellings let $`N_{\mathcal E}(T)`$ be the largest number of distinct vectors and $`W_{\mathcal E}(T)`$ the largest number of pairwise incomparable vectors in the coordinatewise order.
+
+For every $`f\in L^1_{\mathrm{loc}}(\mu)`$ and $`\lambda>0`$,
+
+```math
+\mu(\{M_{\mathcal E,\mu}f>\lambda\})
+\lesssim_\mu \int_{\mathbb R^d}\frac{|f|}{\lambda}\,
+W_{\mathcal E}\!\left(\log\!\left(e+\frac{|f|}{\lambda}\right)\right)\,\mathrm d\mu .
+```
+
+For every $`1<p<\infty`$,
+
+```math
+\|M_{\mathcal E,\mu}\|_{L^p(\mu)\to L^p(\mu)}\lesssim_\mu N_{\mathcal E}(p').
+```
+
+For Lebesgue measure, if membership in $`\mathcal E`$ depends only on the side lengths of the dyadic rectangle, the operator norm is comparable to $`N_{\mathcal E}(p')`$.
+
+[Lean statement](lean/Zygmund/Statements/MainStatements.lean#L97) · [Proof](lean/Zygmund/Proofs/NamedTheorems.lean#L50)
+
+### Theorem. Soria’s four-parameter family and its nonlinear extensions
+
+Let $`\mathcal E`$ consist of all rectangles with side lengths
+
+```math
+(s,t,u,v),\qquad u=\phi(s,t),\quad v=\chi(u,t),\quad s,t>0,
+```
+
+where $`\phi,\chi`$ are positive and nondecreasing in each variable. Soria’s monomial family has $`u=(st)^{1/2}`$ and $`v=(st^2)^{1/3}`$.
+
+Then $`M_{\mathcal E,\mu}`$ is of weak type $`L(\log L)^{3/2}`$, and for every $`1<p<\infty`$,
+
+```math
+\|M_{\mathcal E,\mu}\|_{L^p(\mu)\to L^p(\mu)}\le C_\mu(p')^2.
+```
+
+The upper bounds are uniform in the two maps. For Lebesgue measure the norm is comparable to $`(p')^2`$ for each such family.
+
+[Lean statement](lean/Zygmund/Statements/MainStatements.lean#L115) · [Proof](lean/Zygmund/Proofs/NamedTheorems.lean#L55)
+
+The supporting results include classical tools such as the Córdoba–Fefferman selection algorithm, as well as lemmas on counting, slicing and sharpness for these rectangle families.
 
 ## Independent specification, verification and correspondence with the paper
 
-[Main theorems](MAIN-STATEMENTS.md) and [Supporting results](SUPPORTING-STATEMENTS.md) present the results in mathematical prose. Their precise formal meaning is given by an [independent specification rebuilt from Mathlib primitives](lean/ReyZygmund/MathlibOnly/README.md), without importing the proof library. To inspect a result, read its statement and the definitions listed for it. No software installation is needed to inspect these statements and definitions.
+The main and supporting results have an independent Lean specification whose only library dependency is Mathlib. It includes the definitions needed to state the results and can be read and compiled independently of the proofs.
 
-Mathematical review checked that the statements and their definitions express the intended results of the paper. This addresses the central question: does the Lean specification faithfully represent the mathematics we intend to prove? The formal checks then verify that the supplied proofs establish those statements.
+Independent mathematical reviews checked that the Lean statements and their definitions faithfully express the results of the paper. Separate reviews checked that the formal proofs follow the paper’s mathematical arguments.
 
-The mathematical arguments are developed in the [proof library](lean/ReyZygmund/), using the specification’s shared definitions and further properties and constructions.
-
-The public proofs, in [Solutions.lean](lean/ReyZygmund/MathlibOnly/Solutions.lean) and the [individual proof modules](lean/ReyZygmund/MathlibOnly/Proof/), derive the independently stated results from the library’s theorems. Where the proofs use other representations, identities proved in Lean connect them to the specification. The [definition guide](lean/ReyZygmund/MathlibOnly/DEFINITIONS.md) explains the mathematical objects and their Lean representations, with links to the relevant identifications.
-
-Comparator checks that the Lean statement of each supplied theorem is identical to the separately compiled statement from our independent specification. It also checks that the definitions on which those statements depend agree. It does not assess correspondence with the paper; that is the role of mathematical review. All twenty-two comparisons passed. Lean’s default kernel and two additional proof checkers, Nanoda and con-ron, accepted the exported proofs and their exported dependencies. The checks also exclude omitted steps (`sorry`) and restrict axioms to `propext`, `Classical.choice` and `Quot.sound`. The [verification guide](VERIFYING.md#what-the-programs-do) explains these tools and records the checking scope and reproduction instructions.
-
-A checked proof of a faithful specification establishes the intended mathematical results; whether it follows the paper’s argument is a separate question. This formalization was developed to follow the paper’s proof strategies closely. Separate mathematical reviews examined that correspondence and found agreement in the main lines of argument.
-
-## Building
-
-The development uses Lean 4.35.0-rc4 and a pinned Mathlib version. See the [verification guide](VERIFYING.md) for dependency setup, build options and checking commands.
-
-For ordinary compilation after that setup:
-
-```sh
-cd lean
-lake build
-```
+We built the specification and proofs separately with Lean 4.36.0 and Mathlib v4.36.0 in a fresh sandboxed Linux VM. All six kernels in Comparator’s paranoid mode accepted the exported proofs. The proofs use only the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`, with no `sorry`. [Verification guide](VERIFYING.md)
 
 ## Repository layout
 
-| Location | Contents |
+| Where to start | What you will find |
 | --- | --- |
-| [MAIN-STATEMENTS.md](MAIN-STATEMENTS.md) | The three main statements and source links |
-| [SUPPORTING-STATEMENTS.md](SUPPORTING-STATEMENTS.md) | The nineteen supporting and additional statements and source links |
-| `lean/ReyZygmund/` | The proof development |
-| [MathlibOnly/README.md](lean/ReyZygmund/MathlibOnly/README.md) | Guide to the independent statements, their definitions and proofs |
-| `lean/Verification/` | Supporting declaration checks and verification programs |
-| `verification/comparator/` | Statement-comparison configurations and their adapters |
-| [VERIFYING.md](VERIFYING.md) | Reproduction instructions and checking scope |
-| `tools/` | Checking and site-generation programs |
-| `docs/` | Static website; see [SITE.md](SITE.md) |
+| [Main theorems](MAIN-STATEMENTS.md) and [Supporting results](SUPPORTING-STATEMENTS.md) | Mathematical statements in prose and notation. The main guide presents related cases together. The supporting guide groups lemmas and additional results by topic. |
+| [Reading the Lean definitions](lean/Zygmund/Statements/DEFINITIONS.md) | Where to find the rectangle families, maximal operators and counting functions used in the theorems |
+| [Lean proof library](lean/Zygmund/) | Lean sources for the proofs of the main and supporting results, organized by mathematical subject |
+| [Reproduce the verification on Linux](verification/LINUX-SETUP.md) | We provide `zygmund-verify`, a Rust CLI that runs the release checks for you. [Source](verifier/) · [Download the Linux ARM64 executable](https://github.com/hjmartik/ZygmundConjecture/releases) |
+
+To use the main and supporting theorems in Lean, write [`import Zygmund`](lean/Zygmund.lean). The [illustrative examples](lean/ZygmundExamples.lean) have a separate import, `ZygmundExamples`.
 
 ## How this was built
 
-The formalization was developed with AI assistance, with separate reviews of its scope and faithfulness to the intended mathematics. The main Lean codebase was produced using GPT-6-Astra in a workflow with specialized subagents. Claude Fable 5.1 provided additional independent and blind reviews of the mathematical specifications and of the correspondence between the formal proofs and the paper’s main arguments.
+AI tools did much of the coding for this repository. The author guided the work throughout, with a clear idea of how the formalization should be built, which verification protocols to use, what tools to offer readers, and how to present the results to an outside expert.
 
 ## Authors and citation
 
 Henri Martikainen, Washington University in St. Louis.
 
-Please use the metadata in [CITATION.cff](CITATION.cff) when citing this development, and the linked paper for the mathematical results.
+Please use the metadata in [CITATION.cff](CITATION.cff) when citing this development, and cite the paper for the mathematical results.
 
 ## Acknowledgements
 

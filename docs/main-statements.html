@@ -8,9 +8,10 @@
 </head><body><header><nav aria-label="Main navigation">
 <a href="index.html">Overview</a><a href="main-statements.html">Main theorems</a>
 <a href="supporting-statements.html">Supporting results</a>
-<a href="mathlib-only.html">Specification and definitions</a>
-<a href="verifying.html">Verification</a><a href="https://arxiv.org/abs/2609.23895">Paper ↗</a>
+<a href="definitions.html">Reading the Lean definitions</a>
+<a href="verifying.html">Verification</a>
 </nav></header><main><h1 id="main-theorems">Main theorems</h1>
+<p><a href="#zygmund-conjecture">Zygmund endpoint with slice weights</a> · <a href="#separately-monotone-maximal-estimates">Strengthened Zygmund conjecture</a> · <a href="#rey-maximal-sparse-overlap">Rey’s conjecture</a> · <a href="#singleton-sign-dyadic-endpoint">Dyadic Zygmund endpoint</a> · <a href="#signed-dyadic-maximal-estimates">Signed dyadic estimates</a> · <a href="#maximal-counting-principle">Counting principle</a> · <a href="#dependent-side-estimates">Several dependent sides</a> · <a href="#lacunary-iterated-logarithm">Sharp iterated logarithm</a></p>
 <p><a id="shared-definitions"></a></p>
 <h2 id="setting-and-notation">Setting and notation</h2>
 <p>Let <span class="math-inline">\(m\geq2\)</span>, let <span class="math-inline">\(d_1,\ldots,d_m\geq1\)</span>, and set <span class="math-inline">\(d=d_1+\cdots+d_m\)</span>.
@@ -18,89 +19,135 @@ We work on <span class="math-inline">\(\mathbb R^{d_1}\times\cdots\times\mathbb 
 <h3 id="rectangles-and-dyadic-grids">Rectangles and dyadic grids</h3>
 <p>A rectangle is a product <span class="math-inline">\(I=I^1\times\cdots\times I^m\)</span> of axis-parallel
 cubes, with <span class="math-inline">\(I^i\)</span> in <span class="math-inline">\(\mathbb R^{d_i}\)</span>. Write <span class="math-inline">\(\ell(Q)\)</span> for the side
-length of a cube <span class="math-inline">\(Q\)</span>.</p>
+length of a cube <span class="math-inline">\(Q\)</span>. In continuous families we take the rectangles to be open.</p>
 <p>Let <span class="math-inline">\(\mathcal D^i\)</span> be a dyadic grid of cubes in <span class="math-inline">\(\mathbb R^{d_i}\)</span> and set
 <span class="math-inline">\(\mathcal D=\mathcal D^1\times\cdots\times\mathcal D^m\)</span>.
 The cubes in each grid are half-open, and those of side length <span class="math-inline">\(2^k\)</span>
 partition the corresponding space for every <span class="math-inline">\(k\in\mathbb Z\)</span>.
 Any two intersecting cubes in the same grid are nested.</p>
+<h3 id="dyadic-graph-families">Dyadic graph families</h3>
+<p>For any map <span class="math-inline">\(\Phi:\mathbb Z^{m-1}\to\mathbb Z\)</span>, the dyadic graph family <span class="math-inline">\(\mathcal Z_\Phi\)</span> consists of all rectangles in the product grid <span class="math-inline">\(\mathcal D\)</span> with side lengths</p>
+<div class="math-display">\[(2^{k_1},\ldots,2^{k_{m-1}},2^{\Phi(k_1,\ldots,k_{m-1})}),\qquad k\in\mathbb Z^{m-1}.\]</div>
+<p>A <strong>pattern</strong> assigns a sign <span class="math-inline">\(+\)</span> or <span class="math-inline">\(-\)</span> to each coordinate in a set <span class="math-inline">\(S\subseteq\{1,\ldots,m\}\)</span>. For an ordered pair of vectors <span class="math-inline">\((u,v)\)</span>, these signs mean <span class="math-inline">\(u_i&lt;v_i\)</span> and <span class="math-inline">\(v_i&lt;u_i\)</span>, respectively. For an ordered pair of intersecting dyadic rectangles <span class="math-inline">\((I,J)\)</span>, they mean <span class="math-inline">\(I^i\subsetneq J^i\)</span> and <span class="math-inline">\(J^i\subsetneq I^i\)</span>, respectively. The pair <strong>realizes</strong> the pattern if it has the prescribed signs on <span class="math-inline">\(S\)</span>. The coordinates outside <span class="math-inline">\(S\)</span> are unrestricted. A family <strong>excludes</strong> the pattern if no such pair of its members realizes it.</p>
+<p>Suppose now that <span class="math-inline">\(\Phi\)</span> is separately monotone. Give the nondecreasing free variables the sign <span class="math-inline">\(+\)</span> and the nonincreasing ones the sign <span class="math-inline">\(-\)</span>, choosing either sign for a constant variable. Increasing the scales with sign <span class="math-inline">\(+\)</span> and decreasing those with sign <span class="math-inline">\(-\)</span> cannot decrease <span class="math-inline">\(\Phi\)</span>. Thus <span class="math-inline">\(\mathcal Z_\Phi\)</span> excludes the pattern obtained by giving the last coordinate the sign <span class="math-inline">\(-\)</span>.</p>
+<p>Given any partition <span class="math-inline">\(P_+\sqcup P_-=\{1,\ldots,m\}\)</span>, a family <span class="math-inline">\(\mathcal E\subset\mathcal D\)</span> is <strong>weakly incomparable with signs</strong> <span class="math-inline">\((P_+,P_-)\)</span> if it excludes the pattern with sign <span class="math-inline">\(+\)</span> on <span class="math-inline">\(P_+\)</span> and sign <span class="math-inline">\(-\)</span> on <span class="math-inline">\(P_-\)</span>. The signs are <strong>mixed</strong> when both sets are nonempty. If either is empty, the condition is ordinary weak incomparability.</p>
+<p>The dyadic theorems apply to every family with the stated exclusion. Taking <span class="math-inline">\(\mathcal E=\mathcal Z_\Phi\)</span> gives the corresponding estimates for separately monotone graphs. The exclusion also allows several last scales for the same free scales. For example, the family with the first <span class="math-inline">\(m-1\)</span> side lengths fixed at one and the last side length arbitrary satisfies the exclusion for every choice of signs, since strict containment in the first coordinate is impossible.</p>
 <h3 id="conventions">Conventions</h3>
-<p>We use <span class="math-inline">\(\subset\)</span> for inclusion allowing equality.</p>
-<p>Input functions are real-valued; maximal and overlap functions may take the
-value <span class="math-inline">\(+\infty\)</span>. All measures and integrals are with respect
-to Lebesgue measure, and <span class="math-inline">\(\|g\|_p\)</span> denotes the <span class="math-inline">\(L^p(\mathbb R^d)\)</span> norm.
-We write <span class="math-inline">\(p'=p/(p-1)\)</span> for <span class="math-inline">\(1&lt;p&lt;\infty\)</span>.</p>
+<p>We use <span class="math-inline">\(\subset\)</span> for inclusion allowing equality. We write <span class="math-inline">\(p'=p/(p-1)\)</span> for <span class="math-inline">\(1&lt;p&lt;\infty\)</span>.</p>
+<p>Unless a slice hypothesis is stated, the upper bounds use <span class="math-inline">\(\mathrm d\mu=\varrho\,\mathrm dx\)</span> with <span class="math-inline">\(\varrho\)</span> in rectangular <span class="math-inline">\(A_\infty\)</span>, so <span class="math-inline">\(\varrho\in A_s\)</span> for some <span class="math-inline">\(s&gt;1\)</span>. The constants <span class="math-inline">\(C_\mu,c_\mu\)</span> and the notation <span class="math-inline">\(\lesssim_\mu\)</span> allow dependence on <span class="math-inline">\(m,d,s\)</span> and the rectangular <span class="math-inline">\(A_s\)</span> characteristic <span class="math-inline">\([\varrho]_{A_s}\)</span>, taken over products of cubes. The density may be nonproduct. Taking <span class="math-inline">\(\varrho=1\)</span> recovers the Lebesgue upper bounds. All sharpness statements below use Lebesgue measure.</p>
 <h3 id="maximal-operators-and-overlap-functions">Maximal operators and overlap functions</h3>
-<p>For a family <span class="math-inline">\(\mathcal E\)</span> of rectangles and <span class="math-inline">\(f\in L^1_{\mathrm{loc}}(\mathbb R^d)\)</span>,
-define the maximal operator</p>
-<div class="math-display">\[M_{\mathcal E}f(x)
+<p>For a family <span class="math-inline">\(\mathcal E\)</span> of rectangles and <span class="math-inline">\(f\in L^1_{\mathrm{loc}}(\mu)\)</span>, define the maximal operator</p>
+<div class="math-display">\[M_{\mathcal E,\mu}f(x)
 =\sup_{\substack{I\in\mathcal E\\x\in I}}
-  \frac1{|I|}\int_I |f(y)|\,dy.\]</div>
+  \frac1{\mu(I)}\int_I |f(y)|\,\mathrm d\mu(y).\]</div>
+<p>Write <span class="math-inline">\(M_{\mathcal E}\)</span> when <span class="math-inline">\(\mu\)</span> is Lebesgue measure. Weak type <span class="math-inline">\(L(\log L)^\alpha\)</span>, or an <strong>endpoint estimate with power</strong> <span class="math-inline">\(\alpha\)</span>, means that for every <span class="math-inline">\(f\in L^1_{\mathrm{loc}}(\mu)\)</span> and <span class="math-inline">\(\lambda&gt;0\)</span>,</p>
+<div class="math-display">\[\mu(\{M_{\mathcal E,\mu}f&gt;\lambda\})
+\le C\int_{\mathbb R^d}\frac{|f|}{\lambda}
+\left[\log\!\left(e+\frac{|f|}{\lambda}\right)\right]^\alpha\,\mathrm d\mu .\]</div>
 <p>For <span class="math-inline">\(\mathcal G\subset\mathcal D\)</span>, define the overlap function and shadow by</p>
 <div class="math-display">\[h_{\mathcal G}=\sum_{I\in\mathcal G}\mathbf1_I,
 \qquad \mathrm{sh}(\mathcal G)=\bigcup_{I\in\mathcal G}I.\]</div>
-<p>The family has finite shadow if <span class="math-inline">\(|\mathrm{sh}(\mathcal G)|&lt;\infty\)</span>.</p>
-<p>It is <strong>incomparable</strong> if no two distinct members contain one another.
-It is <strong>weakly incomparable</strong> if there are no <span class="math-inline">\(I,J\in\mathcal G\)</span> with
-<span class="math-inline">\(I^i\subsetneq J^i\)</span> for every <span class="math-inline">\(i=1,\ldots,m\)</span>.
-Every incomparable family is weakly incomparable; weak incomparability
-allows containment when at least one coordinate factor is unchanged.</p>
-<p>For <span class="math-inline">\(0&lt;\eta\leq1\)</span>, it is <strong><span class="math-inline">\(\eta\)</span>-sparse</strong> if there are pairwise disjoint
-measurable sets <span class="math-inline">\(E_I\subset I\)</span>, <span class="math-inline">\(I\in\mathcal G\)</span>, with <span class="math-inline">\(|E_I|\geq\eta|I|\)</span>.</p>
-<p><a id="incomparable-maximal-estimate"></a></p>
-<p><a id="maximal-and-overlap-estimates-under-weaker-containment"></a></p>
-<h2 id="weakly-incomparable-maximal-estimate">Weakly incomparable maximal estimate</h2>
-<p>Let <span class="math-inline">\(\mathcal G\subset\mathcal D\)</span> be weakly incomparable. Then</p>
-<div class="math-display">\[\|M_{\mathcal G}f\|_p
-\leq C_{m,d}(p')^{m-1}\|f\|_p,
-\qquad 1\lt p\leq2.\]</div>
-<p>The constant depends only on <span class="math-inline">\(m\)</span> and <span class="math-inline">\(d\)</span>.</p>
-<p>Lean: <a href="source/lean/ReyZygmund/MathlibOnly/Statements.lean.html#L34">Independent statement</a> · <a href="mathlib-only.html#weakly-incomparable-maximal-estimate">Definitions</a> · <a href="source/lean/ReyZygmund/MathlibOnly/Solutions.lean.html#L31">Proof</a> · <a href="source/lean/ReyZygmund/Maximal/WeakerGlobal.lean.html#L139">Theorem in the main development</a>.</p>
-<p><a id="sparse-incomparable-overlap"></a></p>
-<p><a id="sparse-incomparable-overlap-estimate"></a></p>
-<p><a id="sparse-weakly-incomparable-overlap-estimate"></a></p>
-<h2 id="reys-conjecture-for-weakly-incomparable-families">Rey&#39;s conjecture for weakly incomparable families</h2>
-<p>The maximal estimate gives the following overlap bounds by duality.
-Rey states his conjecture for incomparable families.
-The estimate below allows weak incomparability.</p>
-<p>Let <span class="math-inline">\(\mathcal G\subset\mathcal D\)</span> be weakly incomparable and <span class="math-inline">\(\eta\)</span>-sparse,
-with finite shadow. Then</p>
-<div class="math-display">\[\|h_{\mathcal G}\|_q
-\leq C_{m,d}\eta^{-1}q^{m-1}
-      |\mathrm{sh}(\mathcal G)|^{1/q},
-\qquad q\geq2,\]</div>
+<p>The family has finite shadow if <span class="math-inline">\(\mu(\mathrm{sh}(\mathcal G))&lt;\infty\)</span>. It is <strong>incomparable</strong> if no two distinct members contain one another. It is <strong>weakly incomparable</strong> if there are no <span class="math-inline">\(I,J\in\mathcal G\)</span> with <span class="math-inline">\(I^i\subsetneq J^i\)</span> for every <span class="math-inline">\(i=1,\ldots,m\)</span>. Every incomparable family is weakly incomparable. Weak incomparability allows containment when at least one coordinate factor is unchanged. For <span class="math-inline">\(0&lt;\eta\leq1\)</span>, it is <strong><span class="math-inline">\(\eta\)</span>-sparse</strong> with respect to <span class="math-inline">\(\mu\)</span> if there are pairwise disjoint measurable sets <span class="math-inline">\(E_I\subset I\)</span>, <span class="math-inline">\(I\in\mathcal G\)</span>, with <span class="math-inline">\(\mu(E_I)\geq\eta\mu(I)\)</span>.</p>
+<p><a id="the-zygmund-conjecture"></a>
+<a id="zygmund-conjecture"></a>
+<a id="continuous-zygmund-endpoint-estimate"></a></p>
+<h2 id="zygmund-endpoint-with-slice-weights">Zygmund endpoint with slice weights</h2>
+<p>Let <span class="math-inline">\(m\ge3\)</span>. For a map <span class="math-inline">\(\phi:(0,\infty)^{m-1}\to(0,\infty)\)</span>, let <span class="math-inline">\(\mathcal R_\phi\)</span> consist of all rectangles with side-length tuple</p>
+<div class="math-display">\[(s_1,\ldots,s_{m-1},\phi(s_1,\ldots,s_{m-1})),\qquad s_i&gt;0.\]</div>
+<p>Fix a coordinate <span class="math-inline">\(j\)</span>. If <span class="math-inline">\(j=m\)</span>, suppose <span class="math-inline">\(\phi\)</span> is nondecreasing in every variable. If <span class="math-inline">\(j&lt;m\)</span>, suppose <span class="math-inline">\(\phi\)</span> is nondecreasing in <span class="math-inline">\(s_j\)</span> and nonincreasing in every other variable.</p>
+<p>Let <span class="math-inline">\(\mathrm d\mu=\varrho\,\mathrm dx\)</span> with a positive, locally integrable density. Assume that for some <span class="math-inline">\(s&gt;1\)</span> the density on the complementary slices satisfies</p>
+<div class="math-display">\[\mathop{\mathrm{ess\,sup}}_{t\in\mathbb R^{d_j}}
+[\varrho(\cdot,t)]_{A_s(\mathbb R^{d-d_j})}&lt;\infty,\qquad x_j=t.\]</div>
+<p>If <span class="math-inline">\(\mu(2R)\le D\mu(R)\)</span> for every <span class="math-inline">\(R\in\mathcal R_\phi\)</span>, then <span class="math-inline">\(M_{\mathcal R_\phi,\mu}\)</span> is of weak type <span class="math-inline">\(L(\log L)^{m-2}\)</span>. In particular, for <span class="math-inline">\(1&lt;p&lt;\infty\)</span> its strong norm is at most <span class="math-inline">\(C(p')^{m-1}\)</span>. The constants depend only on <span class="math-inline">\(m,d,s,D\)</span> and the essential supremum of the slice characteristics.</p>
+<p><a href="source/lean/Zygmund/Specification/ContinuousTransfer.lean.html#L92">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/ContinuousTransfer.lean.html#L117">Proof</a></p>
+<p><a id="separately-monotone-maximal-estimates"></a></p>
+<p><a id="zygmund-conjecture-with-separately-monotone-phi"></a></p>
+<h2 id="the-strengthened-zygmund-conjecture-for-separately-monotone-maps">The strengthened Zygmund conjecture for separately monotone maps</h2>
+<p>Let <span class="math-inline">\(m\ge3\)</span> and suppose that <span class="math-inline">\(\phi\)</span> is separately monotone and <span class="math-inline">\(\mathrm d\mu=\varrho\,\mathrm dx\)</span> with <span class="math-inline">\(\varrho\)</span> in rectangular <span class="math-inline">\(A_\infty\)</span>.</p>
+<ol>
+<li>For every <span class="math-inline">\(1&lt;p&lt;\infty\)</span> we have <span class="math-inline">\(\|M_{\mathcal R_\phi,\mu}f\|_{L^p(\mu)}\le C_\mu(p')^{m-1}\|f\|_{L^p(\mu)}\)</span>. For Lebesgue measure, <span class="math-inline">\(\|M_{\mathcal R_\phi}\|_{L^p\to L^p}\sim_{m,d}(p')^{m-1}\)</span>.</li>
+<li><strong>Zygmund endpoint.</strong> If <span class="math-inline">\(\phi\)</span> is nondecreasing in at least one variable, the weak <span class="math-inline">\(L(\log L)^{m-2}\)</span> endpoint estimate holds. The power is sharp for Lebesgue measure for every such <span class="math-inline">\(\phi\)</span>.</li>
+<li>If <span class="math-inline">\(\phi\)</span> is nonincreasing in every variable, the endpoint estimate holds with power <span class="math-inline">\(m-1\)</span>. That power is sharp in general. It is required for Lebesgue measure by the volume-one rectangles, with <span class="math-inline">\(\phi(s)=(\prod_{i&lt;m}s_i^{d_i})^{-1/d_m}\)</span>.</li>
+</ol>
+<p>The bounds are uniform in <span class="math-inline">\(\phi\)</span>.</p>
+<p><a href="source/lean/Zygmund/Statements/MainStatements.lean.html#L79">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/NamedTheorems.lean.html#L39">Proof</a></p>
+<p>When <span class="math-inline">\(\phi\)</span> is nondecreasing in every variable and <span class="math-inline">\(\mu\)</span> is Lebesgue measure, both theorems give the <a href="source/lean/Zygmund/Statements/MainStatements.lean.html#L32">classical Zygmund conjecture</a>. <a href="source/lean/Zygmund/Proofs/NamedTheorems.lean.html#L20">Counting proof</a> · <a href="source/lean/Zygmund/Proofs/NamedTheorems.lean.html#L28">Slicing proof</a></p>
+<p><a id="rey-maximal-sparse-overlap"></a>
+<a id="incomparable-maximal-estimate"></a>
+<a id="maximal-and-overlap-estimates-under-weaker-containment"></a>
+<a id="weakly-incomparable-maximal-estimate"></a>
+<a id="sparse-incomparable-overlap"></a>
+<a id="sparse-incomparable-overlap-estimate"></a>
+<a id="sparse-weakly-incomparable-overlap-estimate"></a>
+<a id="reys-conjecture-for-weakly-incomparable-families"></a></p>
+<h2 id="a-strengthening-of-reys-conjecture">A strengthening of Rey&#39;s conjecture</h2>
+<p>Let <span class="math-inline">\(m\ge2\)</span> and let <span class="math-inline">\(\mathcal G\subset\mathcal D\)</span> be weakly incomparable. Then for every <span class="math-inline">\(1&lt;p&lt;\infty\)</span> and <span class="math-inline">\(f\in L^p(\mu)\)</span> we have</p>
+<div class="math-display">\[\|M_{\mathcal G,\mu}f\|_{L^p(\mu)}
+\le C_\mu(p')^{m-1}\|f\|_{L^p(\mu)}.\]</div>
+<p>If <span class="math-inline">\(\mathcal G\)</span> is in addition <span class="math-inline">\(\eta\)</span>-sparse with respect to <span class="math-inline">\(\mu\)</span>, then</p>
+<div class="math-display">\[\|h_{\mathcal G}\|_{L^q(\mu)}
+\le C_\mu\eta^{-1}q^{m-1}\mu(\mathrm{sh}(\mathcal G))^{1/q},
+\qquad 1\le q&lt;\infty,\]</div>
 <p>and</p>
 <div class="math-display">\[\int_{\mathrm{sh}(\mathcal G)}
-\exp\!\left(c_{m,d}(\eta h_{\mathcal G})^{1/(m-1)}\right)dx
-\leq C_{m,d}|\mathrm{sh}(\mathcal G)|.\]</div>
-<p>The positive constants depend only on <span class="math-inline">\(m\)</span> and <span class="math-inline">\(d\)</span>.</p>
-<p>Lean: <a href="source/lean/ReyZygmund/MathlibOnly/Statements.lean.html#L48">Independent statement</a> · <a href="mathlib-only.html#reys-conjecture-for-weakly-incomparable-families">Definitions</a> · <a href="source/lean/ReyZygmund/MathlibOnly/Solutions.lean.html#L43">Proof</a> · <a href="source/lean/ReyZygmund/Overlap/Exponential.lean.html#L79">Exponential estimate in the main development</a>.</p>
-<h2 id="continuous-zygmund-endpoint-estimate">Continuous Zygmund endpoint estimate</h2>
-<p>This is the monotone side-length formulation of Zygmund&#39;s conjecture.</p>
-<p>Let <span class="math-inline">\(m\geq3\)</span> and let
-<span class="math-inline">\(\phi:(0,\infty)^{m-1}\to(0,\infty)\)</span> be coordinatewise nondecreasing.
-Let <span class="math-inline">\(\mathcal R_\phi\)</span> consist of all rectangles
-<span class="math-inline">\(R=R^1\times\cdots\times R^m\)</span> with axis-parallel cube factors
-<span class="math-inline">\(R^i\subset\mathbb R^{d_i}\)</span> and side-length tuple</p>
-<div class="math-display">\[(s_1,\ldots,s_{m-1},\phi(s_1,\ldots,s_{m-1})),
-\qquad s_1,\ldots,s_{m-1}&gt;0.\]</div>
-<p>For every <span class="math-inline">\(f\in L^1_{\mathrm{loc}}(\mathbb R^d)\)</span> and every <span class="math-inline">\(\lambda&gt;0\)</span>,</p>
-<div class="math-display">\[|\{x:M_{\mathcal R_\phi}f(x)&gt;\lambda\}|
-\leq C_{m,d}\int_{\mathbb R^d}\frac{|f(x)|}{\lambda}
-\left[\log\!\left(e+\frac{|f(x)|}{\lambda}\right)\right]^{m-2}dx.\]</div>
-<p>The constant depends only on <span class="math-inline">\(m\)</span> and <span class="math-inline">\(d\)</span>, not on <span class="math-inline">\(\phi\)</span>.
-No continuity or doubling assumption on <span class="math-inline">\(\phi\)</span> is imposed.</p>
-<p>Lean: <a href="source/lean/ReyZygmund/MathlibOnly/Statements.lean.html#L66">Independent statement</a> · <a href="mathlib-only.html#zygmunds-conjecture">Definitions</a> · <a href="source/lean/ReyZygmund/MathlibOnly/Solutions.lean.html#L59">Proof</a> · <a href="source/lean/ReyZygmund/Continuous/Endpoint.lean.html#L90">Theorem in the main development</a>.</p>
-<p>The <a href="supporting-statements.html">supporting and additional results</a> include the
-rounded endpoint, sparse Φ-Zygmund overlap, sharpness, square-function
-estimates and projection identities.</p>
+\exp\!\left(c_\mu(\eta h_{\mathcal G})^{1/(m-1)}\right)\,\mathrm d\mu
+\le C_\mu\,\mu(\mathrm{sh}(\mathcal G)).\]</div>
+<p>Rey conjectured the exponential overlap bound for sparse incomparable families and proved it in the plane. The conjectured bound follows on taking Lebesgue measure and <span class="math-inline">\(\eta=1/2\)</span>.</p>
+<p><strong>Proofs.</strong> One proof gives the maximal estimate by martingale projection and change of measure. The other applies the strong estimate in the counting principle. In both, <a href="supporting-statements.html#result-fixed-strong-overlap">fixed-family sparse duality</a> gives the overlap bounds.</p>
+<p><a href="source/lean/Zygmund/Statements/MainStatements.lean.html#L44">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/ReyOverlap.lean.html#L94">Martingale proof</a> · <a href="source/lean/Zygmund/Proofs/ReyOverlap.lean.html#L99">Counting proof</a></p>
+<p><a id="dyadic-zygmund-endpoint"></a>
+<a id="singleton-sign-dyadic-endpoint"></a>
+<a id="dyadic-endpoint-by-slicing"></a></p>
+<h2 id="dyadic-zygmund-endpoint-for-a-singleton-sign">Dyadic Zygmund endpoint for a singleton sign</h2>
+<p>Let <span class="math-inline">\(m\ge3\)</span> and let <span class="math-inline">\(\mathcal E\subset\mathcal D\)</span> be weakly incomparable with signs <span class="math-inline">\((P_+,P_-)\)</span>. If <span class="math-inline">\(P_+=\{j\}\)</span> or <span class="math-inline">\(P_-=\{j\}\)</span>, then <span class="math-inline">\(M_{\mathcal E,\mu}\)</span> is of weak type <span class="math-inline">\(L(\log L)^{m-2}\)</span> under the slice-weight hypothesis off coordinate <span class="math-inline">\(j\)</span>. In particular, for <span class="math-inline">\(1&lt;p&lt;\infty\)</span>, its strong <span class="math-inline">\(L^p(\mu)\)</span> bound is <span class="math-inline">\(\|M_{\mathcal E,\mu}\|_{L^p(\mu)\to L^p(\mu)}\le C(p')^{m-1}\)</span>. The constants depend only on <span class="math-inline">\(m,d,s\)</span> and the essential supremum of the slice characteristics.</p>
+<p><a href="source/lean/Zygmund/Statements/MainStatements.lean.html#L59">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/NamedTheorems.lean.html#L34">Proof</a></p>
+<p><a id="signed-dyadic-maximal-estimates"></a></p>
+<p><a id="maximal-estimates-under-weak-incomparability-with-signs"></a></p>
+<h2 id="dyadic-maximal-estimates-under-weak-incomparability-with-signs">Dyadic maximal estimates under weak incomparability with signs</h2>
+<p>Let <span class="math-inline">\(m\ge2\)</span> and let <span class="math-inline">\(\mathcal E\subset\mathcal D\)</span> be weakly incomparable with signs <span class="math-inline">\((P_+,P_-)\)</span>.</p>
+<ol>
+<li>For <span class="math-inline">\(1&lt;p&lt;\infty\)</span> we have <span class="math-inline">\(\|M_{\mathcal E,\mu}f\|_{L^p(\mu)}\le C_\mu(p')^{m-1}\|f\|_{L^p(\mu)}\)</span>.</li>
+<li>If the signs are mixed, <span class="math-inline">\(M_{\mathcal E,\mu}\)</span> is of weak type <span class="math-inline">\(L(\log L)^{m-2}\)</span>.</li>
+<li>Under ordinary weak incomparability, endpoint power <span class="math-inline">\(m-1\)</span> can be necessary for Lebesgue measure, already for the dyadic rectangles of volume one.</li>
+</ol>
+<p><a href="source/lean/Zygmund/Statements/MainStatements.lean.html#L64">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/NamedTheorems.lean.html#L45">Proof</a></p>
+<h2 id="how-the-zygmund-estimates-are-proved">How the Zygmund estimates are proved</h2>
+<p><strong>Dyadic reduction.</strong> Let <span class="math-inline">\(S\subset(0,\infty)^m\)</span> exclude a pattern <span class="math-inline">\(V\)</span>, and let <span class="math-inline">\(\mathcal R(S)\)</span> be the family of all rectangles with side-length tuple in <span class="math-inline">\(S\)</span>. Suppose <span class="math-inline">\(\mu\)</span> is a locally finite Borel measure with <span class="math-inline">\(\mu(2R)\le D\mu(R)\)</span> for every <span class="math-inline">\(R\in\mathcal R(S)\)</span>. If a strong <span class="math-inline">\(L^p(\mu)\)</span> estimate (<span class="math-inline">\(1&lt;p&lt;\infty\)</span>) or a weak <span class="math-inline">\(L(\log L)^\alpha(\mu)\)</span> estimate (<span class="math-inline">\(\alpha\ge0\)</span>) holds uniformly for all dyadic families excluding <span class="math-inline">\(V\)</span>, then the same estimate holds for <span class="math-inline">\(M_{\mathcal R(S),\mu}\)</span> with the same power. <a href="source/lean/Zygmund/Proofs/Geometry/DyadicGrids.lean.html#L77">Preservation of the exclusion</a> · <a href="source/lean/Zygmund/Proofs/Maximal/ContinuousTransfer.lean.html#L99">Transfer of the estimate</a></p>
+<p>By this reduction, it remains to prove the dyadic estimates.</p>
+<p><strong>Counting.</strong> For rectangular <span class="math-inline">\(A_\infty\)</span> densities, the counting principle below gives the dyadic endpoint once we bound the number of pairwise incomparable label vectors. A combinatorial estimate gives this bound for every family weakly incomparable with mixed signs. <a href="source/lean/Zygmund/Proofs/MixedSignEndpoint.lean.html#L18">Counting proof</a></p>
+<p><strong>Slicing.</strong> When one of the two signs occurs in a single coordinate, Rey’s slicing argument gives the dyadic endpoint under the weaker slice-weight hypothesis. On the complementary slices it applies the weighted form of Rey’s overlap conjecture proved above. <a href="source/lean/Zygmund/Proofs/SlicingFromRey.lean.html#L24">Slicing proof</a></p>
+<p>For Lebesgue measure and a singleton sign, either proof gives the endpoint.</p>
+<p><a id="maximal-counting-principle"></a></p>
+<h2 id="a-counting-principle-for-geometric-maximal-operators">A counting principle for geometric maximal operators</h2>
+<p>Let <span class="math-inline">\(m\ge2\)</span> and <span class="math-inline">\(\mathcal E\subset\mathcal D\)</span>. Fix a finite pairwise intersecting <span class="math-inline">\(\mathcal H\subset\mathcal E\)</span>. A <span class="math-inline">\(T\)</span>-labelling assigns integer labels in <span class="math-inline">\([0,T]\)</span> to the coordinate cubes in each factor, nondecreasing under inclusion. A rectangle <span class="math-inline">\(I\)</span> receives the vector <span class="math-inline">\(r(I)=(r_1(I^1),\ldots,r_m(I^m))\)</span>. Maximizing over <span class="math-inline">\(\mathcal H\)</span> and its labellings, let <span class="math-inline">\(N_{\mathcal E}(T)\)</span> be the largest number of distinct label vectors and <span class="math-inline">\(W_{\mathcal E}(T)\)</span> the largest size of an incomparable set of them in the coordinatewise order. Here <span class="math-inline">\(T\ge0\)</span>.</p>
+<p><strong>(1)</strong> For every <span class="math-inline">\(f\in L^1_{\mathrm{loc}}(\mu)\)</span> and <span class="math-inline">\(\lambda&gt;0\)</span> we have</p>
+<div class="math-display">\[\mu(\{M_{\mathcal E,\mu}f&gt;\lambda\})
+\lesssim_\mu \int_{\mathbb R^d}\frac{|f|}{\lambda}\,
+W_{\mathcal E}\!\left(\log\!\left(e+\frac{|f|}{\lambda}\right)\right)\,\mathrm d\mu .\]</div>
+<p><strong>(2)</strong> For every <span class="math-inline">\(1&lt;p&lt;\infty\)</span> we have</p>
+<div class="math-display">\[\|M_{\mathcal E,\mu}\|_{L^p(\mu)\to L^p(\mu)}\lesssim_\mu N_{\mathcal E}(p').\]</div>
+<p>If <span class="math-inline">\(\mu\)</span> is Lebesgue measure and <span class="math-inline">\(\mathcal E=\mathcal D_\Gamma\)</span> consists of <strong>all</strong> dyadic rectangles with scale tuple in <span class="math-inline">\(\Gamma\subset\mathbb Z^m\)</span>, then <span class="math-inline">\(\|M_{\mathcal E}\|_{L^p\to L^p}\sim N_{\mathcal E}(p')\)</span> for every <span class="math-inline">\(1&lt;p&lt;\infty\)</span>.</p>
+<p><a href="source/lean/Zygmund/Statements/MainStatements.lean.html#L97">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/NamedTheorems.lean.html#L50">Proof</a></p>
+<p><a id="dependent-side-estimates"></a></p>
+<h2 id="several-dependent-sides">Several dependent sides</h2>
+<p>Let <span class="math-inline">\(\mathcal E\)</span> consist of all rectangles with the indicated side lengths, and let the free side lengths range over <span class="math-inline">\((0,\infty)\)</span>. The strong estimates below hold for <span class="math-inline">\(1&lt;p&lt;\infty\)</span>.</p>
+<ol>
+<li>Suppose the sides are <span class="math-inline">\((s,t,\phi(s,t),\chi(\phi(s,t),t))\)</span>, with <span class="math-inline">\(\phi,\chi\)</span> nondecreasing in each variable. Then <span class="math-inline">\(\|M_{\mathcal E,\mu}\|_{L^p(\mu)\to L^p(\mu)}\lesssim_\mu(p')^2\)</span>, and <span class="math-inline">\(M_{\mathcal E,\mu}\)</span> has endpoint power at most <span class="math-inline">\(3/2\)</span>. For Lebesgue measure <span class="math-inline">\(\|M_{\mathcal E}\|_{L^p\to L^p}\sim(p')^2\)</span>.</li>
+<li>Adjoining an independent side <span class="math-inline">\(u\)</span> to any family in part (1) gives endpoint power <span class="math-inline">\(2\)</span> and strong power <span class="math-inline">\(3\)</span>. Both are sharp for Lebesgue measure for each such family.</li>
+<li>Suppose <span class="math-inline">\(1\le k&lt;m\)</span> sides are free and the others are monomials in them with real exponents. Then <span class="math-inline">\(\|M_{\mathcal E,\mu}\|_{L^p(\mu)\to L^p(\mu)}\lesssim_\mu(p')^k\)</span>. For Lebesgue measure <span class="math-inline">\(\|M_{\mathcal E}\|_{L^p\to L^p}\sim(p')^k\)</span> for each such family.</li>
+</ol>
+<p>The upper bounds are uniform in the maps and in the monomial exponents.</p>
+<p>For Soria’s family <span class="math-inline">\((s,t,(st)^{1/2},(st^2)^{1/3})\)</span> and the related family <span class="math-inline">\((s,t,st,st^2)\)</span>, part (1) gives a strong <span class="math-inline">\(L^p(\mu)\)</span> bound of order <span class="math-inline">\((p')^2\)</span> and a weak <span class="math-inline">\(L(\log L)^{3/2}(\mu)\)</span> endpoint estimate. The strong bound is sharp for Lebesgue measure in both families.</p>
+<p><a href="source/lean/Zygmund/Statements/MainStatements.lean.html#L115">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/NamedTheorems.lean.html#L55">Proof</a></p>
+<p><a id="lacunary-iterated-logarithm"></a></p>
+<h2 id="a-sharp-iterated-logarithm">A sharp iterated logarithm</h2>
+<p>Let <span class="math-inline">\(\mathcal E\)</span> consist of all translates of rectangles in <span class="math-inline">\(\mathbb R^3\)</span> with sides <span class="math-inline">\((rs,s/r,s^{-2})\)</span>, where <span class="math-inline">\(s&gt;0\)</span> and <span class="math-inline">\(r=2^{2^j}\)</span> for positive integers <span class="math-inline">\(j\)</span>. Put <span class="math-inline">\(\Psi(t)=t\log(e+t)\log\log(e^e+t)\)</span>. For every <span class="math-inline">\(f\in L^1_{\mathrm{loc}}(\mu)\)</span> and <span class="math-inline">\(\lambda&gt;0\)</span> we have</p>
+<div class="math-display">\[\mu(\{M_{\mathcal E,\mu}f&gt;\lambda\})
+\lesssim_\mu\int_{\mathbb R^3}\Psi(|f|/\lambda)\,\mathrm d\mu .\]</div>
+<p>For every <span class="math-inline">\(1&lt;p&lt;\infty\)</span> we also have <span class="math-inline">\(\|M_{\mathcal E,\mu}\|_{L^p(\mu)\to L^p(\mu)}\lesssim_\mu(p')^2\)</span>.</p>
+<p>Both estimates are sharp for Lebesgue measure. If the endpoint estimate holds for Lebesgue measure with a Young function <span class="math-inline">\(\Theta\)</span> in place of <span class="math-inline">\(\Psi\)</span> and with constant <span class="math-inline">\(C\)</span>, then <span class="math-inline">\(\Psi(t)\lesssim C\Theta(t)\)</span> for all sufficiently large <span class="math-inline">\(t\)</span>. For every <span class="math-inline">\(1&lt;p&lt;\infty\)</span> the strong norm satisfies <span class="math-inline">\(\|M_{\mathcal E}\|_{L^p\to L^p}\sim(p')^2\)</span>.</p>
+<p><a href="source/lean/Zygmund/Statements/MainStatements.lean.html#L130">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/NamedTheorems.lean.html#L60">Proof</a></p>
+<p>The <a href="supporting-statements.html">supporting and additional results</a> are arranged by mathematical topic.</p>
 <h2 id="notes-on-the-formalization">Notes on the formalization</h2>
-<p>The links under each result give its independent Lean statement and
-definitions, a proof of that statement, and the theorem used from the main
-development. The <a href="definitions.html">definition guide</a>
-explains the mathematical objects and their Lean representations;
-the <a href="verifying.html">verification guide</a> describes the checking procedure and
-how to run it.</p>
-<p>The examples cited in the paper to establish sharpness of the incomparable
-maximal power are not formalized.</p>
+<p>The links under each result give its independent statement and its proof. The <a href="definitions.html">definition guide</a> explains the mathematical objects and their Lean representations. The <a href="verifying.html">verification guide</a> describes the checking procedure.</p>
 </main><footer>Henri Martikainen · Lean 4 and Mathlib · <a href="third-party.html">Apache-2.0 &amp; acknowledgments</a></footer></body></html>

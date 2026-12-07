@@ -1,0 +1,70 @@
+{
+  "bundle_manifest_sha256": "d71322bfea143199d8550c9b914cc33019ca0dd20234c6ca1dfa9c9e3074e51f",
+  "checkers": {
+    "con-leche": {
+      "executable": "/var/tmp/public-qualification-20261206/qualification-work/rust/provision/setups/setup-20261206T211935Z-068935-p646745-1/standalone/con-leche",
+      "lean": "Lean (version 4.36.0, aarch64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "lock_sha256": "36e38308ab8d5fd21e88911976fbd9b7b6ba6d841e91bdf71e4189a0e1772a3e",
+      "revision": "bc6676101c488e21ce71a317b33905534d497e14",
+      "sha256": "f9293f11f248791cf9914de3562ca246d099ee8d21b1ecc05f5163eac3175ff7",
+      "source": "/var/tmp/public-qualification-20261206/qualification-work/rust/provision/setups/setup-20261206T211935Z-068935-p646745-1/checker-sources/con-leche",
+      "url": "https://github.com/leanprover/con-leche.git"
+    },
+    "con-ron": {
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)\nrelease: 1.100.1\ncommit-hash: 3acc79c0c841844675bc53a605922dbfc441e750\ncommit-date: 2026-11-05\nhost: aarch64-unknown-linux-gnu\nlibgit2: 1.9.6 (sys:0.21.0 vendored)\nlibcurl: 8.21.0-DEV (sys:0.4.90+curl-8.21.0 vendored ssl:OpenSSL/3.6.3)\nssl: OpenSSL 3.6.3 9 Jun 2026\nos: Ubuntu 26.4.0 (resolute) [64-bit]",
+      "executable": "/var/tmp/public-qualification-20261206/qualification-work/rust/provision/setups/setup-20261206T211935Z-068935-p646745-1/standalone/con-ron",
+      "lock_sha256": "a19397f28ed3c9f03477d3923f0239ca7b33cc637627434ecaf4363c4473cfb9",
+      "revision": "6fd8fee454dd71398ed7975ff3517058b5f5d8b6",
+      "rust_toolchain": "stable",
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+      "sha256": "2fb7d50ad1d791833cec86e4daab3e3db58649abb08f70504066a76e1434783f",
+      "source": "/var/tmp/public-qualification-20261206/qualification-work/rust/provision/setups/setup-20261206T211935Z-068935-p646745-1/checker-sources/con-ron",
+      "url": "https://github.com/leanprover/con-ron.git"
+    }
+  },
+  "commands_journal_sha256": "3556844cb35c7142611a28a2d7976c5995cfc89b4c8ef676ebb75df1e351b413",
+  "commands_sha256": "11d3d76ed67a2ca652ddd688da72253251629b53dd2b66ad6ae66c90b2887ec6",
+  "lean": "Lean (version 4.36.0, aarch64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_prefix": "/var/tmp/public-qualification-20261206/qualification-work/rust/provision/setups/setup-20261206T211935Z-068935-p646745-1/elan-home/toolchains/leanprover--lean4---v4.36.0",
+  "mathlib_manifest_sha256": "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5",
+  "mathlib_source_build": false,
+  "package_revisions": {
+    "Cli": "50810f72af7618bee62fe9800dc26e806c188703",
+    "LeanSearchClient": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+    "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+    "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+    "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+    "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+    "proofwidgets": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+  },
+  "package_root": "/var/tmp/public-qualification-20261206/qualification-work/rust/provision/setups/setup-20261206T211935Z-068935-p646745-1/packages",
+  "platform": {
+    "machine": "aarch64",
+    "node": "lima-lean-436-round2",
+    "release": "7.0.0-28-generic",
+    "system": "Linux",
+    "version": "#28-Ubuntu SMP PREEMPT_DYNAMIC Sun Jun 21 00:50:10 UTC 2026"
+  },
+  "rust_toolchain": "stable",
+  "schema_version": 2,
+  "toolchain_sha256": {
+    "con-leche": "693af3d33db20de2ed6ea945d45ded97c7a7a9ffcd8c88d90b40c837d5a85a98",
+    "con-ron": "79cea62c1a96e4b11320e8e8c08319e4f332fb82c073c53347f75e75d57c03ff",
+    "lake": "8b03b3e2a1efe10044dfe1f73faace7bb514c721936997bcf6ad55dd87e4a9fa",
+    "lean": "7b4cb514b778abaf46e1b79f2514754e45b0d9afa31af9ed87aa9865d3dc9219",
+    "lean4lean": "4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285",
+    "leanchecker": "a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06",
+    "leanchecker-paranoid": "6f816aaf66c8d2299530cc63c288bf90dbed9b627478da61c51988f1deccf268",
+    "leanexport": "0d918179573ee9cfe9c353d96c1c487790f739c3d5a83f790f278c7d23a25053",
+    "nanoda_bin": "836a984eddb61a853b5a41ec5e71434ad7753fcfa2fa21d3e8237c56fa16974c"
+  },
+  "utc": "2026-12-06T21:23:56.600528+00:00",
+  "verifier": {
+    "executable": "/var/tmp/public-qualification-20261206/qualification-work/cargo-target/release/zygmund-verify",
+    "name": "zygmund-verify",
+    "sha256": "be7bc38b403210d7ac59f2fc732948d900c21f32e5c2a719d0c7d13346d62ad7",
+    "version": "0.1.0"
+  }
+}

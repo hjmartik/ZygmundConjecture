@@ -1,0 +1,37 @@
+{
+  "bubblewrap": {
+    "path": "/usr/local/bin/bwrap",
+    "sha256": "25f0a841a09d27ff43cfc6b9676a4ff2b0448917816b65a876c101c414fa6a57",
+    "version": "bubblewrap 0.12.0"
+  },
+  "installation": "808f8c6940ae3007d5fb868e0e60cf09541b4503feeb658f5a04bb1cebc15e85",
+  "provisioning_script_sha256": null,
+  "run_kind": "native-linux",
+  "standalone": {
+    "con-leche": {
+      "revision": "bc6676101c488e21ce71a317b33905534d497e14",
+      "sha256": "f9293f11f248791cf9914de3562ca246d099ee8d21b1ecc05f5163eac3175ff7"
+    },
+    "con-ron": {
+      "revision": "6fd8fee454dd71398ed7975ff3517058b5f5d8b6",
+      "sha256": "2fb7d50ad1d791833cec86e4daab3e3db58649abb08f70504066a76e1434783f"
+    }
+  },
+  "toolchain": {
+    "con-leche": "693af3d33db20de2ed6ea945d45ded97c7a7a9ffcd8c88d90b40c837d5a85a98",
+    "con-ron": "79cea62c1a96e4b11320e8e8c08319e4f332fb82c073c53347f75e75d57c03ff",
+    "lake": "8b03b3e2a1efe10044dfe1f73faace7bb514c721936997bcf6ad55dd87e4a9fa",
+    "lean": "7b4cb514b778abaf46e1b79f2514754e45b0d9afa31af9ed87aa9865d3dc9219",
+    "lean4lean": "4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285",
+    "leanchecker": "a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06",
+    "leanchecker-paranoid": "6f816aaf66c8d2299530cc63c288bf90dbed9b627478da61c51988f1deccf268",
+    "leanexport": "0d918179573ee9cfe9c353d96c1c487790f739c3d5a83f790f278c7d23a25053",
+    "nanoda_bin": "836a984eddb61a853b5a41ec5e71434ad7753fcfa2fa21d3e8237c56fa16974c"
+  },
+  "verifier": {
+    "executable": "/var/tmp/public-qualification-20261206/qualification-work/cargo-target/release/zygmund-verify",
+    "name": "zygmund-verify",
+    "sha256": "be7bc38b403210d7ac59f2fc732948d900c21f32e5c2a719d0c7d13346d62ad7",
+    "version": "0.1.0"
+  }
+}

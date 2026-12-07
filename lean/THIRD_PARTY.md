@@ -7,7 +7,7 @@ are distinct from the source adaptation below. Preserve the upstream licenses
 and notices when redistributing dependency sources.
 
 The private partial-integral helpers in
-[Geometry/ProductMean.lean](ReyZygmund/Geometry/ProductMean.lean) adapt the
+[DyadicGeometry/ProductMean.lean](Zygmund/DyadicGeometry/ProductMean.lean) adapt the
 finite-product decomposition in Mathlib's
 [MeasureTheory/Integral/Marginal.lean](https://github.com/leanprover-community/mathlib4/blob/5ed2965256430c3649e86755f9576b54eca72435/Mathlib/MeasureTheory/Integral/Marginal.lean),
 especially `lmarginal_singleton`, `lmarginal_union` and `lmarginal_insert`.
@@ -27,7 +27,7 @@ Mathlib's license is included in [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.t
 ## Carleson: proof-pattern acknowledgment
 
 The finite maximal-cube selection argument in
-[Geometry/FinitePartition.lean](ReyZygmund/Geometry/FinitePartition.lean) was
+[DyadicGeometry/FinitePartition.lean](Zygmund/DyadicGeometry/FinitePartition.lean) was
 informed by `Grid.maxCubes`, `exists_maximal_supercube` and
 `maxCubes_pairwiseDisjoint` in the Carleson project's
 [GridStructure.lean](https://github.com/fpvandoorn/carleson/blob/affd6dda5d4b97ef2ca68148a5bd5c906d828a6c/Carleson/GridStructure.lean).

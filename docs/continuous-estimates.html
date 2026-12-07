@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dyadic reduction and continuous rectangle families · Zygmund and Rey in Lean</title>
+<meta name="description" content="Lean 4 formalization of proofs of the Zygmund conjecture and Rey’s exponential integrability conjecture, with theorem statements and reproducible verification.">
+<link rel="stylesheet" href="style.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'local'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head><body><header><nav aria-label="Main navigation">
+<a href="index.html">Overview</a><a href="main-statements.html">Main theorems</a>
+<a href="supporting-statements.html">Supporting results</a>
+<a href="definitions.html">Reading the Lean definitions</a>
+<a href="verifying.html">Verification</a>
+</nav></header><main><h1 id="dyadic-reduction-and-continuous-rectangle-families">Dyadic reduction and continuous rectangle families</h1>
+<p>Write <span class="math-inline">\(\mathcal R(S)\)</span> for the open rectangles with side lengths in <span class="math-inline">\(S\subset(0,\infty)^m\)</span>. The reduction transfers estimates for dyadic families with prescribed exclusions to <span class="math-inline">\(\mathcal R(S)\)</span> when <span class="math-inline">\(\mu(2R)\le D\mu(R)\)</span> for every <span class="math-inline">\(R\in\mathcal R(S)\)</span>. For sharpness, free coordinates supply Lebesgue lower bounds directly.</p>
+<p><a href="supporting-statements.html#topic-continuous-models">Supporting results</a> · <a href="supporting-statements.html#topic-fixed-family-estimates">Endpoint and strong estimates</a> · <a href="supporting-statements.html#covering-selection-and-slicing">Slice-weight hypothesis</a></p>
+<h2 id="coverings-and-transfer">Coverings and transfer</h2>
+<p><a id="result-prescribed-cover"></a>
+<a id="prescribed-scale-covering"></a></p>
+<p><a id="lemma-dyadic-covering-at-a-prescribed-scale"></a></p>
+<h3 id="dyadic-covering-at-a-prescribed-scale">Dyadic covering at a prescribed scale</h3>
+<p>For a side length <span class="math-inline">\(\sigma&gt;0\)</span>, define its rounded scale by</p>
+<div class="math-display">\[n(\sigma)=\lceil\log_2\sigma\rceil+2,\qquad 4\sigma\leq2^{n(\sigma)}&lt;8\sigma.\]</div>
+<p>For each <span class="math-inline">\(i\)</span>, there are <span class="math-inline">\(3^{d_i}\)</span> dyadic cube grids
+<span class="math-inline">\(\mathcal{D}^{i,a}\)</span>, indexed by <span class="math-inline">\(a\in\{0,1/3,2/3\}^{d_i}\)</span>, such that
+every axis-parallel cube <span class="math-inline">\(Q\subset\mathbb{R}^{d_i}\)</span> of side length <span class="math-inline">\(\sigma\)</span>
+is contained in a cube <span class="math-inline">\(P\)</span> from one of these grids with
+<span class="math-inline">\(\ell(P)=2^{n(\sigma)}\)</span>.</p>
+<p>In each coordinate factor, use the <span class="math-inline">\(3^{d_i}\)</span> dyadic grids</p>
+<div class="math-display">\[\mathcal D^{i,a}
+ =\{2^k([0,1)^{d_i}+z+(-1)^ka):k\in\mathbb Z,\ z\in\mathbb Z^{d_i}\},
+\qquad a\in\{0,1/3,2/3\}^{d_i}.\]</div>
+<p><a href="source/lean/Zygmund/Specification/PrescribedCover.lean.html#L23">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Geometry/DyadicGrids.lean.html#L69">Proof</a></p>
+<h4 id="rounded-families-and-slices">Rounded families and slices</h4>
+<p>The slice at height <span class="math-inline">\(t\)</span> consists of the projections of the rectangles whose last factor contains <span class="math-inline">\(t\)</span>.</p>
+<p>Take the <span class="math-inline">\(3^d\)</span> product grids
+<span class="math-inline">\(\mathcal{D}_\tau=\mathcal{D}^{1,\tau_1}\times\cdots\times\mathcal{D}^{m,\tau_m}\)</span>
+from the lemma, where <span class="math-inline">\(\tau=(\tau_1,\ldots,\tau_m)\)</span> and
+<span class="math-inline">\(\tau_i\in\{0,1/3,2/3\}^{d_i}\)</span>. In each grid define the
+<em>rounded family</em></p>
+<div class="math-display">\[\mathcal E^\tau(S)=\bigl\{I\in\mathcal{D}_\tau \colon \ell(I^i)=2^{n(s_i)},\
+1\le i\le m,\text{ for some }(s_1,\ldots,s_m)\in S\bigr\}. \tag{7.1}\]</div>
+<p><a id="result-rounding-exclusions"></a></p>
+<p><a id="lemma-rounding-preserves-exclusions"></a></p>
+<h3 id="rounding-preserves-exclusions">Rounding preserves exclusions</h3>
+<p>Let <span class="math-inline">\(m\ge1\)</span> and <span class="math-inline">\(S\subset(0,\infty)^m\)</span>. If <span class="math-inline">\(S\)</span> excludes a pattern on a set of coordinates, then
+<span class="math-inline">\(\mathcal E^\tau(S)\)</span> excludes that pattern for every <span class="math-inline">\(\tau\)</span>.</p>
+<p><a href="source/lean/Zygmund/Specification/PrescribedCover.lean.html#L32">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Geometry/DyadicGrids.lean.html#L77">Proof</a></p>
+<p><a id="result-continuous-comparison"></a></p>
+<p><a id="proposition-transfer-of-dyadic-maximal-estimates"></a></p>
+<h3 id="transfer-of-dyadic-maximal-estimates">Transfer of dyadic maximal estimates</h3>
+<p>Let <span class="math-inline">\(m\ge1\)</span> and <span class="math-inline">\(S\subset(0,\infty)^m\)</span>. Suppose that <span class="math-inline">\(\mu\)</span> is a locally finite Borel measure, doubling on <span class="math-inline">\(\mathcal R(S)\)</span> in the sense that</p>
+<div class="math-display">\[\mu(2R)\le C_{\mathrm{dbl}}\mu(R),\qquad R\in\mathcal R(S), \tag{7.2}\]</div>
+<p>where <span class="math-inline">\(2R\)</span> is the concentric dilation by two. Then</p>
+<div class="math-display">\[M_{\mathcal R(S),\mu} f\le K\max_\tau M_{\mathcal E^\tau(S),\mu}f,
+\qquad K=K(d,C_{\mathrm{dbl}}). \tag{7.3}\]</div>
+<p>Let <span class="math-inline">\(\Theta\colon[0,\infty)\to[0,\infty)\)</span> be nondecreasing and doubling,
+with <span class="math-inline">\(\Theta(2t)\le D_\Theta\Theta(t)\)</span> for all <span class="math-inline">\(t&gt;0\)</span>. If every rounded family satisfies</p>
+<div class="math-display">\[\mu(\{M_{\mathcal E^\tau(S),\mu}f&gt;\lambda\})
+\le C_0\int_{\mathbb{R}^d}\Theta(|f|/\lambda)\,\mathrm{d}\mu ,\]</div>
+<p>then <span class="math-inline">\(\mathcal R(S)\)</span> satisfies the same estimate with constant
+<span class="math-inline">\(C_0 C(d,C_{\mathrm{dbl}},D_\Theta)\)</span>.
+For <span class="math-inline">\(1&lt;p&lt;\infty\)</span>, the operator norms satisfy</p>
+<div class="math-display">\[\|M_{\mathcal R(S),\mu}\|_{L^p(\mu)\to L^p(\mu)}
+\le 3^{d/p}K\max_\tau
+\|M_{\mathcal E^\tau(S),\mu}\|_{L^p(\mu)\to L^p(\mu)} .\]</div>
+<p>In particular, a uniform dyadic endpoint or <span class="math-inline">\(L^p\)</span> estimate for families
+excluding prescribed patterns applies with the same power to
+<span class="math-inline">\(\mathcal R(S)\)</span> whenever <span class="math-inline">\(S\)</span> excludes those patterns.</p>
+<p><a href="source/lean/Zygmund/Specification/ContinuousTransfer.lean.html#L45">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/ContinuousTransfer.lean.html#L99">Proof</a></p>
+<h2 id="monotone-graphs-and-dependent-sides">Monotone graphs and dependent sides</h2>
+<p><a id="result-continuous-zygmund"></a>
+<a id="theorem-maximal-estimates-for-separately-monotone-maps"></a></p>
+<p>For separately monotone graphs see <a href="main-statements.html#separately-monotone-maximal-estimates">The strengthened Zygmund conjecture</a>.</p>
+<p><a id="result-continuous-slicing"></a>
+<a id="corollary-the-endpoint-under-the-slice-weight-hypothesis"></a></p>
+<p>For a singleton sign see <a href="main-statements.html#zygmund-endpoint-with-slice-weights">Zygmund endpoint with slice weights</a>.</p>
+<p><a id="result-continuous-projection-strong"></a></p>
+<p><a id="corollary-lp-bound-from-exclusions-on-every-set-of-k1-coordinates"></a></p>
+<h3 id="lp-bound-from-exclusions-on-every-set-of-k1-coordinates"><span class="math-inline">\(L^p\)</span> bound from exclusions on every set of <span class="math-inline">\(k+1\)</span> coordinates</h3>
+<p>Let <span class="math-inline">\(m\ge2\)</span>, <span class="math-inline">\(S\subset(0,\infty)^m\)</span>, and <span class="math-inline">\(1\le k\le m\)</span>. If <span class="math-inline">\(k&lt;m\)</span>, suppose
+<span class="math-inline">\(S\)</span> excludes a pattern on every set of <span class="math-inline">\(k+1\)</span> coordinates.
+Then for <span class="math-inline">\(\,\mathrm{d}\mu=\varrho\,\mathrm{d} x\)</span> with <span class="math-inline">\(\varrho\)</span> in rectangular
+<span class="math-inline">\(A_\infty\)</span>, the maximal operator satisfies</p>
+<div class="math-display">\[\|M_{\mathcal R(S),\mu}f\|_{L^p(\mu)}
+\le C_\mu(p')^k\|f\|_{L^p(\mu)},\qquad 1&lt;p&lt;\infty.\]</div>
+<p><a href="source/lean/Zygmund/Specification/DependentSides.lean.html#L19">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/ProjectionExclusions.lean.html#L96">Proof</a></p>
+<p><a id="result-continuous-two-coordinates"></a></p>
+<p><a id="corollary-endpoint-with-two-distinguished-side-lengths"></a></p>
+<h3 id="endpoint-with-two-distinguished-side-lengths">Endpoint with two distinguished side lengths</h3>
+<p>Let <span class="math-inline">\(m\ge4\)</span> and suppose the set <span class="math-inline">\(S\subset(0,\infty)^m\)</span>
+satisfies the two exclusions in the <a href="counting-principle.html#result-soria-count">incomparable-vector count</a> for some
+distinct coordinates <span class="math-inline">\(i,j\)</span>. Let <span class="math-inline">\(\,\mathrm{d}\mu=\varrho\,\mathrm{d} x\)</span>
+with <span class="math-inline">\(\varrho\)</span> in rectangular <span class="math-inline">\(A_\infty\)</span>. For every
+<span class="math-inline">\(f\in L^1_{\mathrm{loc}}(\mu)\)</span> and <span class="math-inline">\(\lambda&gt;0\)</span> the maximal operator satisfies</p>
+<div class="math-display">\[\mu(\{M_{\mathcal R(S),\mu}f&gt;\lambda\})
+\le C_\mu\int_{\mathbb{R}^d}\frac{|f|}{\lambda}
+\left[\log\!\left(e+\frac{|f|}{\lambda}\right)\right]^{m-5/2}\,\mathrm{d}\mu .\]</div>
+<p><a href="source/lean/Zygmund/Specification/DependentSides.lean.html#L29">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/ContinuousTransfer.lean.html#L57">Proof</a></p>
+<p><a id="result-continuous-independent-factor"></a></p>
+<p><a id="corollary-adjoining-an-independent-side"></a></p>
+<h3 id="adjoining-an-independent-side">Adjoining an independent side</h3>
+<p>Fix integers <span class="math-inline">\(m\ge3\)</span> and <span class="math-inline">\(1\le k&lt;m-1\)</span>. Suppose <span class="math-inline">\(S'\subset(0,\infty)^{m-1}\)</span>
+excludes a pattern on every set of <span class="math-inline">\(k+1\)</span> coordinates.
+Assume that <span class="math-inline">\(\,\mathrm{d}\mu=\varrho\,\mathrm{d} x\)</span> satisfies the slice condition
+<a href="supporting-statements.html#eq-slice-weight">(4.42)</a> with <span class="math-inline">\(j=m\)</span> and the
+doubling condition (7.2) on
+<span class="math-inline">\(\mathcal R(S'\times(0,\infty))\)</span>. Then <span class="math-inline">\(M_{\mathcal R(S'\times(0,\infty)),\mu}\)</span> satisfies
+the weak <span class="math-inline">\(L(\log L)^k(\mu)\)</span> endpoint estimate with a constant depending
+only on <span class="math-inline">\(m,d,s,k\)</span>, the essential supremum in <a href="supporting-statements.html#eq-slice-weight">(4.42)</a> and the doubling constant.</p>
+<p><a href="source/lean/Zygmund/Specification/DependentSides.lean.html#L39">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/ContinuousTransfer.lean.html#L151">Proof</a></p>
+<p><a id="result-soria-independent"></a></p>
+<p><a id="corollary-k-free-sides-and-successive-monotone-dependence"></a></p>
+<h3 id="k-free-sides-and-successive-monotone-dependence"><span class="math-inline">\(k\)</span> free sides and successive monotone dependence</h3>
+<p>Let <span class="math-inline">\(k\ge2\)</span> and <span class="math-inline">\(r\ge1\)</span>. Suppose <span class="math-inline">\(\phi\colon(0,\infty)^k\to(0,\infty)\)</span>
+and <span class="math-inline">\(\chi_j\colon(0,\infty)^2\to(0,\infty)\)</span>, <span class="math-inline">\(2\le j\le r\)</span>, are nondecreasing
+in each variable. For <span class="math-inline">\(s=(s_1,\ldots,s_{k-1})\)</span> and <span class="math-inline">\(t&gt;0\)</span>, put</p>
+<div class="math-display">\[c_1=\phi(s,t),\qquad c_j=\chi_j(c_{j-1},t)\quad(2\le j\le r).\]</div>
+<p>Let <span class="math-inline">\(S=\{(s_1,\ldots,s_{k-1},t,c_1,\ldots,c_r)\colon (s,t)\in(0,\infty)^k\}\)</span>.
+In each estimate let <span class="math-inline">\(\,\mathrm{d}\mu=\varrho\,\mathrm{d} x\)</span> with
+<span class="math-inline">\(\varrho\)</span> in rectangular <span class="math-inline">\(A_\infty\)</span> on the corresponding product space.</p>
+<p><strong>(1)</strong> For every <span class="math-inline">\(1&lt;p&lt;\infty\)</span>, the strong norm satisfies</p>
+<div class="math-display">\[\|M_{\mathcal R(S),\mu}\|_{L^p(\mu)\to L^p(\mu)}
+\le C_\mu(p')^k .\]</div>
+<p><strong>(2)</strong> For <span class="math-inline">\(r=2\)</span>, <span class="math-inline">\(M_{\mathcal R(S),\mu}\)</span> satisfies the endpoint
+estimate <a href="supporting-statements.html#eq-family-endpoint">(3.1)</a> with <span class="math-inline">\(\alpha=k-\tfrac12\)</span>.</p>
+<p><strong>(3)</strong> For every <span class="math-inline">\(r\ge1\)</span>, the operator <span class="math-inline">\(M_{\mathcal R(S\times(0,\infty)),\mu}\)</span>
+obtained by adjoining an independent side satisfies <a href="supporting-statements.html#eq-family-endpoint">(3.1)</a>
+with <span class="math-inline">\(\alpha=k\)</span> and the strong estimate <a href="supporting-statements.html#eq-family-strong">(3.2)</a> with <span class="math-inline">\(\beta=k+1\)</span>.</p>
+<p>The constants are independent of <span class="math-inline">\(\phi\)</span> and the <span class="math-inline">\(\chi_j\)</span>. Taking <span class="math-inline">\(k=r=2\)</span> gives the upper bounds in parts (1) and (2) of <a href="main-statements.html#dependent-side-estimates">Several dependent sides</a>.</p>
+<p><a href="source/lean/Zygmund/Specification/DependentSides.lean.html#L83">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/SuccessiveSides.lean.html#L391">Proof</a></p>
+<p><a id="result-monomial-strong"></a></p>
+<p><a id="corollary-monomial-families-with-k-free-sides"></a></p>
+<h3 id="monomial-families-with-k-free-sides">Monomial families with <span class="math-inline">\(k\)</span> free sides</h3>
+<p>Fix <span class="math-inline">\(1\le k&lt;m\)</span>. For real exponents <span class="math-inline">\(a_{ji}\)</span>, <span class="math-inline">\(1\le i\le k&lt;j\le m\)</span>, put</p>
+<div class="math-display">\[S=\left\{s\in(0,\infty)^m \colon s_j=\prod_{i=1}^k s_i^{a_{ji}},\ k&lt;j\le m\right\}.\]</div>
+<p>Let <span class="math-inline">\(\,\mathrm{d}\mu=\varrho\,\mathrm{d} x\)</span> with <span class="math-inline">\(\varrho\)</span> in rectangular <span class="math-inline">\(A_\infty\)</span>.
+The following bounds are uniform in the exponents.</p>
+<p><strong>(1)</strong> For <span class="math-inline">\(1&lt;p&lt;\infty\)</span> the strong norm satisfies</p>
+<div class="math-display">\[\|M_{\mathcal R(S),\mu}\|_{L^p(\mu)\to L^p(\mu)}
+\lesssim_\mu(p')^k .\]</div>
+<p><strong>(2)</strong> If <span class="math-inline">\(k\ge2\)</span>, <span class="math-inline">\(m=k+2\)</span> and all <span class="math-inline">\(a_{ji}\ge0\)</span>, the endpoint
+estimate <a href="supporting-statements.html#eq-family-endpoint">(3.1)</a> holds with <span class="math-inline">\(\alpha=k-\tfrac12\)</span>.</p>
+<p><strong>(3)</strong> If <span class="math-inline">\(k\ge2\)</span> and some <span class="math-inline">\(i\le k\)</span> satisfies <span class="math-inline">\(a_{ji}=0\)</span> for every <span class="math-inline">\(j&gt;k\)</span>,
+the endpoint estimate holds with <span class="math-inline">\(\alpha=k-1\)</span>.</p>
+<p><strong>(4)</strong> For integer exponents, the estimates in parts (1)–(3)
+also hold in each product grid for the family <span class="math-inline">\(\mathcal{D}_\Gamma\)</span> with</p>
+<div class="math-display">\[\Gamma=\bigl\{v\in\mathbb{Z}^m\colon v_j=\textstyle\sum_{i=1}^k a_{ji}v_i,\
+k&lt;j\le m\bigr\}.\]</div>
+<p>The strong bound in (1) is the upper bound in part (3) of <a href="main-statements.html#dependent-side-estimates">Several dependent sides</a>.</p>
+<p><a href="source/lean/Zygmund/Specification/DependentSides.lean.html#L113">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/MonomialBounds.lean.html#L283">Proof</a></p>
+<h4 id="two-five-side-families">Two five-side families</h4>
+<p>Consider the endpoint estimates for</p>
+<div class="math-display">\[(s,t,st,st^2,u)\qquad\text{and}\qquad (s,t,u,X,Y),\quad X=stu,\quad Y=st^2u^3.\]</div>
+<p>For Lebesgue measure the first family has sharp endpoint power <span class="math-inline">\(2\)</span>. For the second, the endpoint power is at least <span class="math-inline">\(2\)</span> and at most <span class="math-inline">\(5/2\)</span>.</p>
+<p><a href="source/lean/Zygmund/Specification/DependentSideExamples.lean.html#L118">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/EndpointExamples.lean.html#L131">Proof</a></p>
+<p><a id="result-free-scale-lower"></a></p>
+<p><a id="lemma-lower-bound-from-the-free-sides"></a></p>
+<h3 id="lower-bound-from-the-free-sides">Lower bound from the free sides</h3>
+<p>Let <span class="math-inline">\(1\le k&lt;m\)</span> and <span class="math-inline">\(\sigma\colon(2^\mathbb{Z})^k\to(2^\mathbb{Z})^{m-k}\)</span>.
+Let <span class="math-inline">\(\mathcal E\)</span> consist of all rectangles in <span class="math-inline">\(\mathcal{D}\)</span> with side lengths
+<span class="math-inline">\((s,\sigma(s))\)</span>, <span class="math-inline">\(s\in(2^\mathbb{Z})^k\)</span>. Then for Lebesgue measure</p>
+<div class="math-display">\[\|M_{\mathcal E}\|_{p\to p}\gtrsim(p')^k,\qquad 1&lt;p&lt;\infty.\]</div>
+<p>Consequently, if <span class="math-inline">\(M_{\mathcal E}\)</span> satisfies a weak <span class="math-inline">\(L(\log L)^\alpha\)</span> endpoint estimate, then <span class="math-inline">\(\alpha\ge k-1\)</span>.</p>
+<p>Both lower bounds also hold for the family of all rectangles
+with sides <span class="math-inline">\((s,\sigma(s))\)</span>, <span class="math-inline">\(s\in(2^\mathbb{Z})^k\)</span>, for any
+<span class="math-inline">\(\sigma\colon(2^\mathbb{Z})^k\to(0,\infty)^{m-k}\)</span>.</p>
+<p><a href="source/lean/Zygmund/Statements/SupportingEstimates.lean.html#L47">Dyadic statement</a> · <a href="source/lean/Zygmund/Specification/DependentSides.lean.html#L154">Continuous statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/FreeSideNormLowerBounds.lean.html#L68">Proof of both statements</a></p>
+</main><footer>Henri Martikainen · Lean 4 and Mathlib · <a href="third-party.html">Apache-2.0 &amp; acknowledgments</a></footer></body></html>

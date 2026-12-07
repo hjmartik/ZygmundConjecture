@@ -1,0 +1,165 @@
+{
+  "comparator-admitted-proof": {
+    "challenge_sha256": "8231d72da99a0e3d3eb9b901aa8ed0501ca6b6634b571b8cedf9ed2823d0dc5d",
+    "kernels": {
+      "Lean default": false,
+      "Lean paranoid": false,
+      "con-leche": false,
+      "con-ron": false,
+      "lean4lean": false,
+      "nanoda": false
+    },
+    "rejection": "error: Illegal axiom detected: 'sorryAx'",
+    "solution_sha256": "8231d72da99a0e3d3eb9b901aa8ed0501ca6b6634b571b8cedf9ed2823d0dc5d"
+  },
+  "comparator-definition-mismatch": {
+    "challenge_sha256": "9603ae25daf912496410dc4323b5253b97cedcf4eb294df1b5f1cf24cbb51721",
+    "kernels": {
+      "Lean default": false,
+      "Lean paranoid": false,
+      "con-leche": false,
+      "con-ron": false,
+      "lean4lean": false,
+      "nanoda": false
+    },
+    "rejection": "error: Const does not match between challenge and target 'compareFixtureValue'",
+    "solution_sha256": "c31036ac678c45dd112a325689f1c9ae43e9a2c2eafbf05b2921e0d658e52088"
+  },
+  "comparator-positive": {
+    "challenge_sha256": "8231d72da99a0e3d3eb9b901aa8ed0501ca6b6634b571b8cedf9ed2823d0dc5d",
+    "kernels": {
+      "Lean default": true,
+      "Lean paranoid": true,
+      "con-leche": true,
+      "con-ron": true,
+      "lean4lean": true,
+      "nanoda": true
+    },
+    "solution_sha256": "540200e4c8c228e12499c4029337dc63f8ae47c5a8003151bb69d66b45e53a88"
+  },
+  "comparator-process-failure-con-leche": {
+    "challenge_sha256": "8231d72da99a0e3d3eb9b901aa8ed0501ca6b6634b571b8cedf9ed2823d0dc5d",
+    "kernels": {
+      "Lean default": true,
+      "Lean paranoid": true,
+      "con-leche": false,
+      "con-ron": true,
+      "lean4lean": true,
+      "nanoda": true
+    },
+    "solution_sha256": "540200e4c8c228e12499c4029337dc63f8ae47c5a8003151bb69d66b45e53a88"
+  },
+  "comparator-process-failure-con-ron": {
+    "challenge_sha256": "8231d72da99a0e3d3eb9b901aa8ed0501ca6b6634b571b8cedf9ed2823d0dc5d",
+    "kernels": {
+      "Lean default": true,
+      "Lean paranoid": true,
+      "con-leche": true,
+      "con-ron": false,
+      "lean4lean": true,
+      "nanoda": true
+    },
+    "solution_sha256": "540200e4c8c228e12499c4029337dc63f8ae47c5a8003151bb69d66b45e53a88"
+  },
+  "comparator-process-failure-lean4lean": {
+    "challenge_sha256": "8231d72da99a0e3d3eb9b901aa8ed0501ca6b6634b571b8cedf9ed2823d0dc5d",
+    "kernels": {
+      "Lean default": true,
+      "Lean paranoid": true,
+      "con-leche": true,
+      "con-ron": true,
+      "lean4lean": false,
+      "nanoda": true
+    },
+    "solution_sha256": "540200e4c8c228e12499c4029337dc63f8ae47c5a8003151bb69d66b45e53a88"
+  },
+  "comparator-process-failure-leanchecker-paranoid": {
+    "challenge_sha256": "8231d72da99a0e3d3eb9b901aa8ed0501ca6b6634b571b8cedf9ed2823d0dc5d",
+    "kernels": {
+      "Lean default": true,
+      "Lean paranoid": false,
+      "con-leche": true,
+      "con-ron": true,
+      "lean4lean": true,
+      "nanoda": true
+    },
+    "solution_sha256": "540200e4c8c228e12499c4029337dc63f8ae47c5a8003151bb69d66b45e53a88"
+  },
+  "comparator-process-failure-nanoda_bin": {
+    "challenge_sha256": "8231d72da99a0e3d3eb9b901aa8ed0501ca6b6634b571b8cedf9ed2823d0dc5d",
+    "kernels": {
+      "Lean default": true,
+      "Lean paranoid": true,
+      "con-leche": true,
+      "con-ron": true,
+      "lean4lean": true,
+      "nanoda": false
+    },
+    "solution_sha256": "540200e4c8c228e12499c4029337dc63f8ae47c5a8003151bb69d66b45e53a88"
+  },
+  "comparator-statement-mismatch": {
+    "challenge_sha256": "8231d72da99a0e3d3eb9b901aa8ed0501ca6b6634b571b8cedf9ed2823d0dc5d",
+    "kernels": {
+      "Lean default": false,
+      "Lean paranoid": false,
+      "con-leche": false,
+      "con-ron": false,
+      "lean4lean": false,
+      "nanoda": false
+    },
+    "rejection": "error: Challenge and solution theorem statement do not match: 'addition_commutes'",
+    "solution_sha256": "c3aa4f363bd9c98374a6ace395ee818bad40a0b71e70e512db306d1518b35063"
+  },
+  "con-leche-admitted-proof": {
+    "challenge_sha256": "8231d72da99a0e3d3eb9b901aa8ed0501ca6b6634b571b8cedf9ed2823d0dc5d",
+    "exit": 2,
+    "justified": [],
+    "solution_sha256": "8231d72da99a0e3d3eb9b901aa8ed0501ca6b6634b571b8cedf9ed2823d0dc5d"
+  },
+  "con-leche-definition-mismatch": {
+    "challenge_sha256": "9603ae25daf912496410dc4323b5253b97cedcf4eb294df1b5f1cf24cbb51721",
+    "exit": 1,
+    "justified": [],
+    "solution_sha256": "c31036ac678c45dd112a325689f1c9ae43e9a2c2eafbf05b2921e0d658e52088"
+  },
+  "con-leche-positive": {
+    "challenge_sha256": "8231d72da99a0e3d3eb9b901aa8ed0501ca6b6634b571b8cedf9ed2823d0dc5d",
+    "exit": 0,
+    "justified": [
+      "addition_commutes"
+    ],
+    "solution_sha256": "540200e4c8c228e12499c4029337dc63f8ae47c5a8003151bb69d66b45e53a88"
+  },
+  "con-leche-statement-mismatch": {
+    "challenge_sha256": "8231d72da99a0e3d3eb9b901aa8ed0501ca6b6634b571b8cedf9ed2823d0dc5d",
+    "exit": 1,
+    "justified": [],
+    "solution_sha256": "c3aa4f363bd9c98374a6ace395ee818bad40a0b71e70e512db306d1518b35063"
+  },
+  "con-ron-admitted-proof": {
+    "challenge_sha256": "8231d72da99a0e3d3eb9b901aa8ed0501ca6b6634b571b8cedf9ed2823d0dc5d",
+    "exit": 2,
+    "justified": [],
+    "solution_sha256": "8231d72da99a0e3d3eb9b901aa8ed0501ca6b6634b571b8cedf9ed2823d0dc5d"
+  },
+  "con-ron-definition-mismatch": {
+    "challenge_sha256": "9603ae25daf912496410dc4323b5253b97cedcf4eb294df1b5f1cf24cbb51721",
+    "exit": 1,
+    "justified": [],
+    "solution_sha256": "c31036ac678c45dd112a325689f1c9ae43e9a2c2eafbf05b2921e0d658e52088"
+  },
+  "con-ron-positive": {
+    "challenge_sha256": "8231d72da99a0e3d3eb9b901aa8ed0501ca6b6634b571b8cedf9ed2823d0dc5d",
+    "exit": 0,
+    "justified": [
+      "addition_commutes"
+    ],
+    "solution_sha256": "540200e4c8c228e12499c4029337dc63f8ae47c5a8003151bb69d66b45e53a88"
+  },
+  "con-ron-statement-mismatch": {
+    "challenge_sha256": "8231d72da99a0e3d3eb9b901aa8ed0501ca6b6634b571b8cedf9ed2823d0dc5d",
+    "exit": 1,
+    "justified": [],
+    "solution_sha256": "c3aa4f363bd9c98374a6ace395ee818bad40a0b71e70e512db306d1518b35063"
+  }
+}

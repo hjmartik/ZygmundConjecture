@@ -6,13 +6,12 @@ authors:
   - family-names: Martikainen
     given-names: Henri
 license: Apache-2.0
-abstract: "Lean 4 formalization of proofs of the Zygmund conjecture and Rey’s exponential integrability conjecture, together with the underlying weakly incomparable maximal estimate and related dyadic, overlap, square-function, projection and sharpness results. Includes an independent specification rebuilt from Mathlib primitives and instructions for reproducing verification with Lean, Comparator, Nanoda and con-ron."
+abstract: "Lean 4 formalization of the Zygmund and Rey conjectures and maximal estimates for multiparameter rectangle families. Includes an independent specification rebuilt from Mathlib primitives, proof sources and verification instructions."
 preferred-citation:
-  type: article
-  title: "The Zygmund conjecture and Rey's exponential integrability conjecture"
+  type: generic
+  title: "The Zygmund conjecture and the geometry of multiparameter maximal operators"
   authors:
     - family-names: Martikainen
       given-names: Henri
-  year: 2026
-  journal: arXiv
   url: "https://arxiv.org/abs/2609.23895"
+  year: 2026

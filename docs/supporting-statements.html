@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Supporting and additional results · Zygmund and Rey in Lean</title>
+<title>Supporting results · Zygmund and Rey in Lean</title>
 <meta name="description" content="Lean 4 formalization of proofs of the Zygmund conjecture and Rey’s exponential integrability conjecture, with theorem statements and reproducible verification.">
 <link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'local'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
@@ -8,272 +8,497 @@
 </head><body><header><nav aria-label="Main navigation">
 <a href="index.html">Overview</a><a href="main-statements.html">Main theorems</a>
 <a href="supporting-statements.html">Supporting results</a>
-<a href="mathlib-only.html">Specification and definitions</a>
-<a href="verifying.html">Verification</a><a href="https://arxiv.org/abs/2609.23895">Paper ↗</a>
-</nav></header><main><h1 id="supporting-and-additional-results">Supporting and additional results</h1>
-<p>These results complement the three <a href="main-statements.html">main theorems</a>.
-Each result links to its independent Lean statement, the definitions it uses
-and a proof.</p>
-<p>We use the <a href="main-statements.html#setting-and-notation">setting and notation</a>
-of the main theorems. The weighted estimates and projection identities use the finite
-setting defined below.</p>
-<h2 id="square-function-estimates">Square-function estimates</h2>
-<h3 id="averages-and-martingale-differences">Averages and martingale differences</h3>
-<p>For a cube <span class="math-inline">\(Q\)</span>, let <span class="math-inline">\(\mathrm{ch}(Q)\)</span> be its dyadic children,
-obtained by halving each side. Define</p>
-<div class="math-display">\[\langle u\rangle_Q=\frac1{|Q|}\int_Q u,
-\qquad E_Q u=\mathbf1_Q\langle u\rangle_Q,
-\qquad \Delta_Q u=\sum_{J\in\mathrm{ch}(Q)}E_Ju-E_Qu.\]</div>
-<p>On the product space, the operators act in the indicated coordinate.
-For <span class="math-inline">\(I=I^1\times\cdots\times I^m\)</span>, put
-<span class="math-inline">\(E_I=\prod_iE_{I^i}\)</span> and <span class="math-inline">\(\Delta_I=\prod_i\Delta_{I^i}\)</span>,
-where products of operators mean composition.</p>
-<h3 id="maximalsquare-function-estimate">Maximal–square-function estimate</h3>
-<p>Let <span class="math-inline">\(m\geq1\)</span>. Define</p>
-<div class="math-display">\[\mathcal M_{\mathcal D}g(x)
- =\sup_{\substack{I\in\mathcal D\\x\in I}}|\langle g\rangle_I|,
-\qquad
-S_{\mathcal D}g(x)
- =\left(\sum_{I\in\mathcal D}|\Delta_Ig(x)|^2\right)^{1/2}.\]</div>
-<p>Here the absolute value in <span class="math-inline">\(\mathcal M_{\mathcal D}\)</span> is taken after the
-average. Suppose that <span class="math-inline">\(g=\sum_{I\in\mathcal H}\Delta_Ig\)</span> for a finite
-<span class="math-inline">\(\mathcal H\subset\mathcal D\)</span>. Then</p>
-<div class="math-display">\[\|\mathcal M_{\mathcal D}g\|_p
- \leq 2^{6d+10}\|S_{\mathcal D}g\|_p,
- \qquad 1\leq p\leq\frac32.\]</div>
-<p>Lean: <a href="source/lean/ReyZygmund/MathlibOnly/SupportingStatements.lean.html#L34">Independent statement</a> · <a href="mathlib-only.html#maximal-square-function-estimate">Definitions</a> · <a href="source/lean/ReyZygmund/MathlibOnly/Proof/MaximalSquareSolution.lean.html#L47">Proof</a> · <a href="source/lean/ReyZygmund/Maximal/GlobalSquare.lean.html#L43">Library theorem</a>.</p>
-<h3 id="scalar-estimate">Scalar estimate</h3>
-<p>For <span class="math-inline">\(a\in\mathbb R\)</span> and <span class="math-inline">\(b&gt;0\)</span>, set <span class="math-inline">\(\Psi_p(a,b)=a^2/b^{2-p}\)</span>.
-Let <span class="math-inline">\(1&lt;p\leq2\)</span>, <span class="math-inline">\(a,h,\eta\in\mathbb R\)</span>, and <span class="math-inline">\(b&gt;0\)</span> with
-<span class="math-inline">\(b+\eta&gt;0\)</span>. Then</p>
-<div class="math-display">\[\Psi_p(a+h,b+\eta)-\Psi_p(a,b)
- -\frac{2ah}{b^{2-p}}+\frac{(2-p)a^2\eta}{b^{3-p}}
- \geq\frac{p-1}{3-p}\frac{h^2}{\max\{b,b+\eta\}^{2-p}}.\]</div>
-<p>Lean: <a href="source/lean/ReyZygmund/MathlibOnly/SupportingStatements.lean.html#L47">Independent statement</a> · <a href="mathlib-only.html#scalar-estimate">Definitions</a> · <a href="source/lean/ReyZygmund/MathlibOnly/Proof/SquareSolutions.lean.html#L20">Proof</a> · <a href="source/lean/ReyZygmund/Weighted/Scalar.lean.html#L166">Library theorem</a>.</p>
-<h3 id="finite-dyadic-setting">Finite dyadic setting</h3>
-<p>Let <span class="math-inline">\(m\geq2\)</span>. Fix <span class="math-inline">\(I_0\in\mathcal D\)</span> and <span class="math-inline">\(k\in\mathbb Z\)</span> with
-<span class="math-inline">\(2^{-k}\leq\ell(I_0^i)\)</span> for every <span class="math-inline">\(i\)</span>. Set</p>
-<div class="math-display">\[\mathcal D_0^i
- =\{Q\in\mathcal D^i:Q\subset I_0^i,\ \ell(Q)\geq2^{-k}\},
-\qquad
-(\mathcal D_0^i)^\circ
- =\{Q\in\mathcal D_0^i:\ell(Q)&gt;2^{-k}\}.\]</div>
-<p>The smallest cubes have side length <span class="math-inline">\(2^{-k}\)</span>. For a coordinate set <span class="math-inline">\(A\)</span>,
-write <span class="math-inline">\(\mathcal D_0^A=\prod_{i\in A}\mathcal D_0^i\)</span> and
-<span class="math-inline">\((\mathcal D_0^A)^\circ=\prod_{i\in A}(\mathcal D_0^i)^\circ\)</span>,
-omitting <span class="math-inline">\(A\)</span> when it contains all coordinates. Put
-<span class="math-inline">\(E_{K^A}=\prod_{i\in A}E_{K^i}\)</span> and
-<span class="math-inline">\(\Delta_{K^A}=\prod_{i\in A}\Delta_{K^i}\)</span>.
-These operators leave the other coordinates unchanged. For <span class="math-inline">\(A=\varnothing\)</span>,
-both products are the identity operator.</p>
-<h3 id="one-coordinate-weighted-square-function-estimate">One-coordinate weighted square-function estimate</h3>
-<p>Fix <span class="math-inline">\(i\)</span>; the estimate uses only this coordinate grid. Let <span class="math-inline">\(u,v\)</span> be
-functions on <span class="math-inline">\(I_0^i\)</span>, with <span class="math-inline">\(v&gt;0\)</span>, both
-constant on every <span class="math-inline">\(Q\in\mathcal D_0^i\)</span> with <span class="math-inline">\(\ell(Q)=2^{-k}\)</span>. Then</p>
-<div class="math-display">\[\sum_{Q\in(\mathcal D_0^i)^\circ}\int_Q
- \frac{|\Delta_Q u|^2}{\langle v\rangle_Q^{2-p}}
- \leq 2^{d_i(2-p)}\frac{3-p}{p-1}
-       \int_{I_0^i}\frac{|u|^2}{v^{2-p}},
- \qquad 1&lt;p\leq2.\]</div>
-<p>Lean: <a href="source/lean/ReyZygmund/MathlibOnly/SupportingStatements.lean.html#L55">Independent statement</a> · <a href="mathlib-only.html#one-coordinate-weighted-square-function-estimate">Definitions</a> · <a href="source/lean/ReyZygmund/MathlibOnly/Proof/SquareSolutions.lean.html#L25">Proof</a> · <a href="source/lean/ReyZygmund/Weighted/OneCoordinate.lean.html#L295">Library theorem</a>.</p>
-<h3 id="product-weighted-square-function-estimate">Product weighted square-function estimate</h3>
-<p>Let <span class="math-inline">\(f\)</span> be supported on <span class="math-inline">\(I_0\)</span>, strictly positive there, and constant on
-every product of smallest cubes, one of side length <span class="math-inline">\(2^{-k}\)</span> in each
-coordinate. For every nonempty coordinate set <span class="math-inline">\(A\)</span>,</p>
-<div class="math-display">\[\sum_{K^A\in(\mathcal D_0^A)^\circ}\int_{K^A\times I_0^{A^c}}
- \frac{|\Delta_{K^A}f|^2}{(E_{K^A}f)^{2-p}}
- \leq 2^{(2-p)\sum_{i\in A}d_i}
-       \left(\frac{3-p}{p-1}\right)^{|A|}\|f\|_p^p,
- \qquad 1&lt;p\leq2.\]</div>
-<p>Here <span class="math-inline">\(A^c\)</span> is the complement of <span class="math-inline">\(A\)</span> among the coordinate factors.
-The region <span class="math-inline">\(K^A\times I_0^{A^c}\)</span> uses the factor <span class="math-inline">\(K^i\)</span> for <span class="math-inline">\(i\in A\)</span>
-and <span class="math-inline">\(I_0^i\)</span> otherwise.</p>
-<p>Lean: <a href="source/lean/ReyZygmund/MathlibOnly/SupportingStatements.lean.html#L72">Independent statement</a> · <a href="mathlib-only.html#product-weighted-square-function-estimate">Definitions</a> · <a href="source/lean/ReyZygmund/MathlibOnly/Proof/ProductSquareSolution.lean.html#L22">Proof</a> · <a href="source/lean/ReyZygmund/Weighted/Product.lean.html#L191">Library theorem</a>.</p>
-<h2 id="projection-identities-and-estimates">Projection identities and estimates</h2>
-<h3 id="the-projection">The projection</h3>
-<p>In the <a href="#finite-dyadic-setting">finite dyadic setting</a>, let <span class="math-inline">\(f\)</span> be supported
-on <span class="math-inline">\(I_0\)</span>, strictly positive there, and constant on every product of smallest
-cubes. Let <span class="math-inline">\(\mathcal G\subset\mathcal D_0\)</span> be arbitrary. Define</p>
-<div class="math-display">\[F_{\mathcal G}
- =f-\sum_{\substack{L\in\mathcal D_0^\circ\\
-                   L\subset I\text{ for some }I\in\mathcal G}}\Delta_Lf.\]</div>
-<p>The following projection identities and estimates use this setting.</p>
-<h3 id="preserved-averages">Preserved averages</h3>
-<p>If <span class="math-inline">\(\mathcal G\)</span> is weakly incomparable, then</p>
-<div class="math-display">\[E_Rf=E_RF_{\mathcal G},\qquad R\in\mathcal G.\]</div>
-<p>Lean: <a href="source/lean/ReyZygmund/MathlibOnly/SupportingStatements.lean.html#L94">Independent statement</a> · <a href="mathlib-only.html#preserved-averages">Definitions</a> · <a href="source/lean/ReyZygmund/MathlibOnly/Proof/ProjectionAverageSolutions.lean.html#L21">Proof</a>.</p>
-<h3 id="averages-in-fewer-coordinates">Averages in fewer coordinates</h3>
-<p>For every <span class="math-inline">\(\mathcal G\subset\mathcal D_0\)</span>, <span class="math-inline">\(R\in\mathcal G\)</span> and <span class="math-inline">\(x\in R\)</span>,</p>
-<div class="math-display">\[E_RF_{\mathcal G}(x)
- =\sum_{B\subsetneq\{1,\ldots,m\}}
-       (-1)^{m+1+|B|}\left(\prod_{i\in B}E_{R^i}\right)F_{\mathcal G}(x).\]</div>
-<p>No incomparability assumption is needed.</p>
-<p>Lean: <a href="source/lean/ReyZygmund/MathlibOnly/SupportingStatements.lean.html#L109">Independent statement</a> · <a href="mathlib-only.html#averages-in-fewer-coordinates">Definitions</a> · <a href="source/lean/ReyZygmund/MathlibOnly/Proof/ProjectionAverageSolutions.lean.html#L57">Proof</a>.</p>
-<h3 id="cross-coordinate-averages">Cross-coordinate averages</h3>
-<p>For <span class="math-inline">\(j\in\{1,\ldots,m\}\)</span>, put <span class="math-inline">\(A_j=\{1,\ldots,m\}\setminus\{j\}\)</span>.
-For <span class="math-inline">\(K^{A_j}\in\mathcal D_0^{A_j}\)</span>, set</p>
-<div class="math-display">\[\mathcal A_{K^{A_j}}
- =\{I^j:I\in\mathcal G,\ K^{A_j}\subset I^{A_j}\}
-   \cup\{Q^j\in\mathcal D_0^j:\ell(Q^j)=2^{-k}\}.\]</div>
-<p>Let <span class="math-inline">\(\mathcal P_{K^{A_j}}\)</span> consist of the maximal cubes of
-<span class="math-inline">\(\mathcal A_{K^{A_j}}\)</span>. These cubes partition <span class="math-inline">\(I_0^j\)</span>. Define</p>
-<div class="math-display">\[X_{K^{A_j}}g=\sum_{P^j\in\mathcal P_{K^{A_j}}}E_{P^j}g,\]</div>
-<p>acting in coordinate <span class="math-inline">\(j\)</span>.</p>
-<h3 id="differences-of-the-projected-function">Differences of the projected function</h3>
-<p>For every <span class="math-inline">\(j\in\{1,\ldots,m\}\)</span> and <span class="math-inline">\(K^{A_j}\in\mathcal D_0^{A_j}\)</span>,</p>
-<div class="math-display">\[\Delta_{K^{A_j}}F_{\mathcal G}
- =X_{K^{A_j}}\Delta_{K^{A_j}}f.\]</div>
-<p>This is a pointwise identity of functions, with no incomparability assumption.</p>
-<p>Lean: <a href="source/lean/ReyZygmund/MathlibOnly/SupportingStatements.lean.html#L126">Independent statement</a> · <a href="mathlib-only.html#differences-of-the-projected-function">Definitions</a> · <a href="source/lean/ReyZygmund/MathlibOnly/Proof/ProjectionDifferencesSolution.lean.html#L22">Proof</a>.</p>
-<h3 id="averaging-rectangles">Averaging rectangles</h3>
-<p>In the <a href="#finite-dyadic-setting">finite setting</a>, with the cross partitions
-defined above, put</p>
-<div class="math-display">\[\mathcal B
- =\bigcup_{j=1}^m
-   \{K^{A_j}\times P^j:K^{A_j}\in\mathcal D_0^{A_j},
-                         P^j\in\mathcal P_{K^{A_j}}\},
-\qquad
-\widehat{\mathcal G}=\mathcal G\cup\mathcal B.\]</div>
-<p>The rectangles in <span class="math-inline">\(\mathcal B\)</span> cover <span class="math-inline">\(I_0\)</span>.</p>
-<h3 id="unchanged-projection-and-weak-incomparability">Unchanged projection and weak incomparability</h3>
-<p>For every <span class="math-inline">\(\mathcal G\subset\mathcal D_0\)</span>,</p>
-<div class="math-display">\[F_{\widehat{\mathcal G}}=F_{\mathcal G}.\]</div>
-<p>If <span class="math-inline">\(\mathcal G\)</span> is weakly incomparable, then so is
-<span class="math-inline">\(\widehat{\mathcal G}\)</span>.</p>
-<p>Lean: <a href="source/lean/ReyZygmund/MathlibOnly/SupportingStatements.lean.html#L143">Independent statement</a> · <a href="mathlib-only.html#unchanged-projection-and-weak-incomparability">Definitions</a> · <a href="source/lean/ReyZygmund/MathlibOnly/Proof/AveragingFamilySolutions.lean.html#L21">Proof</a>.</p>
-<h3 id="representation-of-the-averages">Representation of the averages</h3>
-<p>Suppose <span class="math-inline">\(\mathcal G\)</span> is weakly incomparable. For every
-<span class="math-inline">\(R\in\widehat{\mathcal G}\)</span> and <span class="math-inline">\(x\in R\)</span>,</p>
-<div class="math-display">\[E_Rf(x)
- =\sum_{B\subsetneq\{1,\ldots,m\}}
-   (-1)^{m+1+|B|}\left(\prod_{i\in B}E_{R^i}\right)F_{\mathcal G}(x).\]</div>
-<p>Lean: <a href="source/lean/ReyZygmund/MathlibOnly/SupportingStatements.lean.html#L160">Independent statement</a> · <a href="mathlib-only.html#representation-of-the-averages">Definitions</a> · <a href="source/lean/ReyZygmund/MathlibOnly/Proof/AveragingFamilySolutions.lean.html#L64">Proof</a>.</p>
-<h3 id="square-functions-of-the-projection">Square functions of the projection</h3>
-<p>Write <span class="math-inline">\(F=F_{\mathcal G}\)</span>. For <span class="math-inline">\(j=1,\ldots,m\)</span>, define</p>
-<div class="math-display">\[S_{A_j}F
- =\left(\sum_{K^{A_j}\in(\mathcal D_0^{A_j})^\circ}
-                   |\Delta_{K^{A_j}}F|^2\right)^{1/2},
-\qquad
-WF=\left(\sum_{j=1}^m(S_{A_j}F)^2\right)^{1/2}.\]</div>
-<h3 id="reduction-to-square-functions">Reduction to square functions</h3>
-<p>If <span class="math-inline">\(\mathcal G\)</span> is weakly incomparable, then</p>
-<div class="math-display">\[\|M_{\widehat{\mathcal G}}f\|_p
- \leq C_{m,d}(p')^{m-2}\|f\|_p+C_{m,d}\|WF\|_p,
- \qquad 1&lt;p\leq\frac32.\]</div>
-<p>The constant depends only on <span class="math-inline">\(m\)</span> and <span class="math-inline">\(d\)</span>.</p>
-<p>Lean: <a href="source/lean/ReyZygmund/MathlibOnly/SupportingStatements.lean.html#L179">Independent statement</a> · <a href="mathlib-only.html#reduction-to-square-functions">Definitions</a> · <a href="source/lean/ReyZygmund/MathlibOnly/Proof/ProjectedSquareSolutions.lean.html#L28">Proof</a>.</p>
-<h3 id="square-function-estimate-for-the-projected-function">Square-function estimate for the projected function</h3>
-<p>For every <span class="math-inline">\(\mathcal G\subset\mathcal D_0\)</span>,</p>
-<div class="math-display">\[\int_{I_0}\frac{(WF)^2}{(M_{\mathcal B}f)^{2-p}}
- \leq C_{m,d}(p')^{m-1}\|f\|_p^p,
- \qquad 1&lt;p\leq2.\]</div>
-<p>The constant depends only on <span class="math-inline">\(m\)</span> and <span class="math-inline">\(d\)</span>. No incomparability assumption
-is needed.</p>
-<p>Lean: <a href="source/lean/ReyZygmund/MathlibOnly/SupportingStatements.lean.html#L200">Independent statement</a> · <a href="mathlib-only.html#square-function-estimate-for-the-projected-function">Definitions</a> · <a href="source/lean/ReyZygmund/MathlibOnly/Proof/ProjectedSquareSolutions.lean.html#L135">Proof</a>.</p>
-<h2 id="covering-selection-and-slicing">Covering, selection and slicing</h2>
-<h3 id="prescribed-scale-covering">Prescribed-scale covering</h3>
-<p>For <span class="math-inline">\(s&gt;0\)</span>, set <span class="math-inline">\(\rho(s)=\lceil\log_2s\rceil+2\)</span>. In each
-coordinate factor, use the <span class="math-inline">\(3^{d_i}\)</span> dyadic grids</p>
-<div class="math-display">\[\mathcal D^{i,a}
- =\{2^k([0,1)^{d_i}+z+(-1)^ka):k\in\mathbb Z,\ z\in\mathbb Z^{d_i}\},
-\qquad a\in\{0,1/3,2/3\}^{d_i}.\]</div>
-<p>Every closed axis-parallel cube <span class="math-inline">\(Q\subset\mathbb R^{d_i}\)</span> of side length
-<span class="math-inline">\(s\)</span> is contained in a cube <span class="math-inline">\(P\)</span> from one of these grids with
-<span class="math-inline">\(\ell(P)=2^{\rho(s)}\)</span>.</p>
-<p>Lean: <a href="source/lean/ReyZygmund/MathlibOnly/SupportingStatements.lean.html#L224">Independent statement</a> · <a href="mathlib-only.html#prescribed-scale-covering">Definitions</a> · <a href="source/lean/ReyZygmund/MathlibOnly/Proof/CoveringSolution.lean.html#L15">Proof</a> · <a href="source/lean/ReyZygmund/Geometry/PrescribedCover.lean.html#L77">Library theorem</a>.</p>
-<h3 id="córdobafefferman-selection">Córdoba–Fefferman selection</h3>
-<p>Let <span class="math-inline">\(\mathcal F\)</span> be a finite family in a product of <span class="math-inline">\(m\geq1\)</span>
-dyadic cube grids. There is a <span class="math-inline">\(\mathcal G\subset\mathcal F\)</span> such that</p>
-<div class="math-display">\[|\mathrm{sh}(\mathcal F)|\leq C_m|\mathrm{sh}(\mathcal G)|,
-\qquad
-|I\cap\mathrm{sh}(\mathcal G\setminus\{I\})|\leq\tfrac12|I|
-\quad(I\in\mathcal G).\]</div>
-<p>The constant depends only on the number <span class="math-inline">\(m\)</span> of factors.</p>
-<p>Lean: <a href="source/lean/ReyZygmund/MathlibOnly/SupportingStatements.lean.html#L238">Independent statement</a> · <a href="mathlib-only.html#córdoba-fefferman-selection">Definitions</a> · <a href="source/lean/ReyZygmund/MathlibOnly/Proof/SelectionSolution.lean.html#L19">Proof</a> · <a href="source/lean/ReyZygmund/Selection/Shadow.lean.html#L126">Library theorem</a>.</p>
-<h3 id="rounded-families-and-slices">Rounded families and slices</h3>
-<p>Let <span class="math-inline">\(m\geq3\)</span> and let
-<span class="math-inline">\(\phi:(0,\infty)^{m-1}\to(0,\infty)\)</span> be coordinatewise nondecreasing.
-With the rounding rule and shifted grids above, put</p>
-<div class="math-display">\[\Gamma_\phi=
-\{(\rho(s_1),\ldots,\rho(s_{m-1}),\rho(\phi(s))):
-                       s\in(0,\infty)^{m-1}\}.\]</div>
-<p>For <span class="math-inline">\(\tau=(\tau_1,\ldots,\tau_m)\)</span>, with
-<span class="math-inline">\(\tau_i\in\{0,1/3,2/3\}^{d_i}\)</span>, set</p>
-<div class="math-display">\[\mathcal D_\tau=\prod_{i=1}^m\mathcal D^{i,\tau_i},
-\qquad
-\mathcal E_\phi^\tau
-=\{I\in\mathcal D_\tau:
-    (\log_2\ell(I^1),\ldots,\log_2\ell(I^m))\in\Gamma_\phi\}.\]</div>
-<p>For a rectangle family <span class="math-inline">\(\mathcal G\)</span> and <span class="math-inline">\(t\in\mathbb R^{d_m}\)</span>,
-its slice is</p>
-<div class="math-display">\[\mathcal G_t=\{I^1\times\cdots\times I^{m-1}:
-                   I\in\mathcal G,\ t\in I^m\}.\]</div>
+<a href="definitions.html">Reading the Lean definitions</a>
+<a href="verifying.html">Verification</a>
+</nav></header><main><h1 id="supporting-results">Supporting results</h1>
+<p>The lemmas and propositions used in the proofs are grouped by main result. They include both new results proved along the way and well-known results in harmonic analysis, such as the Córdoba–Fefferman selection lemma. We also give fuller statements where the main page presents a special case. For instance, the four-side estimate there is part of a result for any number of successively dependent sides.</p>
+<p>We use the <a href="main-statements.html#setting-and-notation">setting and notation of the main theorems</a>.</p>
+<p>For a rectangular <span class="math-inline">\(A_\infty\)</span> density <span class="math-inline">\(\varrho\in A_s\)</span> with <span class="math-inline">\(s&gt;1\)</span>, a subscript <span class="math-inline">\(\mu\)</span> on a constant allows dependence on <span class="math-inline">\(m,d,s\)</span> and the rectangular characteristic <span class="math-inline">\([\varrho]_{A_s}\)</span>. Under a slice hypothesis the weight dependence is through <span class="math-inline">\(s\)</span> and the essential supremum of the complementary-slice characteristics.</p>
+<ul>
+<li><a href="#dyadic-containment-and-monotone-graphs">Dyadic containment and monotone graphs</a></li>
+<li><a href="#topic-fixed-family-estimates">Endpoint, strong and sparse overlap estimates for a fixed family</a></li>
+<li><a href="#change-of-measure-for-dyadic-maximal-operators">Change of measure for dyadic maximal operators</a></li>
+<li><a href="#topic-maximal-estimates-and-slicing">Rey’s conjecture by martingale differences</a></li>
+<li><a href="#covering-selection-and-slicing">The dyadic Zygmund endpoint by slicing</a></li>
+<li><a href="#topic-counting-principle">A counting principle for geometric maximal operators</a></li>
+<li><a href="#topic-continuous-models">Continuous rectangle families</a></li>
+<li><a href="#topic-lacunary-ratios">Volume-one rectangles with a lacunary ratio</a></li>
+<li><a href="#topic-sparse-overlap-sharpness">Sharpness of the sparse overlap estimate</a></li>
+<li><a href="#integer-powers">Integer powers in the strong <span class="math-inline">\(L^p\)</span> estimate</a></li>
+</ul>
+<h2 id="dyadic-containment-and-monotone-graphs">Dyadic containment and monotone graphs</h2>
+<p><a id="result-signed-graph"></a></p>
+<p><a id="lemma-one-monotone-relation"></a></p>
+<h3 id="one-monotone-relation">One monotone relation</h3>
+<p>For <span class="math-inline">\(m\ge2\)</span>, fix a partition <span class="math-inline">\(A_+\sqcup A_-=\{1,\ldots,m-1\}\)</span>. Suppose that <span class="math-inline">\(\Phi\)</span> is real-valued
+on <span class="math-inline">\(\mathbb{Z}^{m-1}\)</span> or <span class="math-inline">\((0,\infty)^{m-1}\)</span>, nondecreasing in the variables of
+<span class="math-inline">\(A_+\)</span> and nonincreasing in those of <span class="math-inline">\(A_-\)</span>. For this choice of signs, set</p>
+<div class="math-display">\[P_+(\Phi)=A_+,\qquad P_-(\Phi)=A_-\cup\{m\}.\]</div>
+<p>Then the tuples <span class="math-inline">\((a,\Phi(a))\)</span> exclude the pattern <span class="math-inline">\((P_+(\Phi),P_-(\Phi))\)</span>.
+In particular, for <span class="math-inline">\(\Phi\colon\mathbb{Z}^{m-1}\to\mathbb{Z}\)</span>, the family <span class="math-inline">\(\mathcal Z_\Phi\)</span>
+is weakly incomparable with these signs.</p>
+<p><a href="source/lean/Zygmund/Specification/DyadicContainment.lean.html#L47">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Geometry/MonotoneGraphs.lean.html#L53">Proof</a></p>
+<p><a id="topic-fixed-family-estimates"></a></p>
+<h2 id="endpoint-strong-and-sparse-overlap-estimates-for-a-fixed-family">Endpoint, strong and sparse overlap estimates for a fixed family</h2>
+<p>Let <span class="math-inline">\(\mu\)</span> be a locally finite Borel measure on <span class="math-inline">\(\mathbb{R}^d\)</span> and let <span class="math-inline">\(\mathcal E\)</span> be a family of rectangles in <span class="math-inline">\(m\ge1\)</span> parameters. Assume that <span class="math-inline">\(\mathcal E\)</span> is countable or consists of open rectangles.</p>
+<p>The endpoint and strong estimates are</p>
+<p><a id="eq-family-endpoint"></a></p>
+<div class="math-display">\[\mu(\{M_{\mathcal E,\mu}f&gt;\lambda\})
+\le C\int_{\mathbb{R}^d}\frac{|f|}{\lambda}
+\left[\log\!\left(e+\frac{|f|}{\lambda}\right)\right]^\alpha\,\mathrm{d}\mu,
+\qquad \lambda&gt;0, \tag{3.1}\]</div>
+<p><a id="eq-family-strong"></a></p>
+<div class="math-display">\[\|M_{\mathcal E,\mu} f\|_{L^p(\mu)}
+\le C(p')^\beta\|f\|_{L^p(\mu)},\qquad 1&lt;p&lt;\infty . \tag{3.2}\]</div>
+<p>For every <span class="math-inline">\(1/2\)</span>-sparse <span class="math-inline">\(\mathcal G\subset\mathcal E\)</span>, we ask for the exponential overlap estimate</p>
+<div class="math-display">\[\int_{\mathrm{sh}(\mathcal G)}\exp\!\left(c h_{\mathcal G}^{1/\gamma}\right)
+\,\mathrm{d}\mu\le C\mu(\mathrm{sh}(\mathcal G)). \tag{3.3}\]</div>
+<p>Here <span class="math-inline">\(\alpha,\beta\ge0\)</span> and <span class="math-inline">\(\gamma&gt;0\)</span>.
+For a class of families the constants are uniform over the class.</p>
+<p>The implications from sparse overlap to strong and endpoint estimates use the halo bound</p>
+<div class="math-display">\[\mu(\{M_{\mathcal E,\mu}\mathbf{1}_U\ge1/2\})\le K\mu(U)
+\qquad\text{for every finite union }U\text{ of members of }\mathcal E. \tag{3.4}\]</div>
+<p><a id="result-fixed-endpoint-strong"></a></p>
+<p><a id="lemma-from-the-endpoint-to-strong-lp"></a></p>
+<h3 id="from-the-endpoint-to-strong-lp">From the endpoint to strong <span class="math-inline">\(L^p\)</span></h3>
+<p>Let <span class="math-inline">\(\mu\)</span> be a locally finite Borel measure on <span class="math-inline">\(\mathbb{R}^d\)</span>.
+Suppose <span class="math-inline">\(M_{\mathcal E,\mu}\)</span> satisfies the endpoint estimate
+(3.1) with power <span class="math-inline">\(\alpha\ge0\)</span> and constant <span class="math-inline">\(A\)</span>.
+Then</p>
+<div class="math-display">\[\|M_{\mathcal E,\mu}f\|_{L^p(\mu)}
+\le C_\alpha A^{1/p}(p')^{\alpha+1}\|f\|_{L^p(\mu)},\qquad
+f\in L^p(\mu),\quad 1&lt;p&lt;\infty.\]</div>
+<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L67">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L83">Proof</a></p>
+<p><a id="result-moments-exponential"></a></p>
+<p><a id="lemma-moments-and-exponential-integrability"></a></p>
+<h3 id="moments-and-exponential-integrability">Moments and exponential integrability</h3>
+<p>Let <span class="math-inline">\(\mu\)</span> be a locally finite Borel measure on <span class="math-inline">\(\mathbb{R}^d\)</span> and let
+<span class="math-inline">\(\Omega\subset\mathbb{R}^d\)</span> be measurable with <span class="math-inline">\(\mu(\Omega)&lt;\infty\)</span>.
+Let <span class="math-inline">\(H\ge0\)</span> be measurable on <span class="math-inline">\(\Omega\)</span> and let <span class="math-inline">\(\gamma&gt;0\)</span>.</p>
+<p><strong>(1)</strong> If <span class="math-inline">\(\|H\|_{L^q(\Omega,\mu)}\le B q^\gamma\mu(\Omega)^{1/q}\)</span>
+for some <span class="math-inline">\(B&gt;0\)</span> and every <span class="math-inline">\(q\ge2\)</span>, then</p>
+<div class="math-display">\[\int_{\Omega}\exp(cH^{1/\gamma})\,\mathrm{d}\mu\le(e+1)\mu(\Omega),
+\qquad c=\tfrac12(eB)^{-1/\gamma}.\]</div>
+<p><strong>(2)</strong> If <span class="math-inline">\(\int_{\Omega}\exp(cH^{1/\gamma})\,\mathrm{d}\mu\le C\mu(\Omega)\)</span> for some <span class="math-inline">\(c,C&gt;0\)</span>, then</p>
+<div class="math-display">\[\|H\|_{L^q(\Omega,\mu)}
+\le \max(1,C)\left(\frac{\gamma}{ec}\right)^\gamma
+q^\gamma\mu(\Omega)^{1/q},\qquad q\ge1.\]</div>
+<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L75">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L229">Proof</a></p>
+<p><a id="result-fixed-strong-overlap"></a></p>
+<p><a id="lemma-from-strong-lp-to-sparse-overlap"></a></p>
+<h3 id="from-strong-lp-to-sparse-overlap">From strong <span class="math-inline">\(L^p\)</span> to sparse overlap</h3>
+<p>Let <span class="math-inline">\(\mu\)</span> be a locally finite Borel measure on <span class="math-inline">\(\mathbb{R}^d\)</span>.
+Suppose <span class="math-inline">\(M_{\mathcal E,\mu}\)</span> satisfies the strong estimate
+(3.2) with power <span class="math-inline">\(\beta\ge0\)</span> and constant <span class="math-inline">\(B&gt;0\)</span>.
+Then for every <span class="math-inline">\(0&lt;\eta\le1\)</span> and every <span class="math-inline">\(\eta\)</span>-sparse
+<span class="math-inline">\(\mathcal G\subset\mathcal E\)</span> we have</p>
+<div class="math-display">\[\|\eta h_{\mathcal G}\|_{L^q(\mu)}
+\le B q^\beta \mu(\mathrm{sh}(\mathcal G))^{1/q},\qquad 1\le q&lt;\infty.\]</div>
+<p>If <span class="math-inline">\(\beta&gt;0\)</span>, then with <span class="math-inline">\(c=\tfrac12(eB)^{-1/\beta}\)</span> we have</p>
+<div class="math-display">\[\int_{\mathrm{sh}(\mathcal G)}\exp\!\left(c(\eta h_{\mathcal G})^{1/\beta}\right)\,\mathrm{d}\mu
+\le (e+1)\mu(\mathrm{sh}(\mathcal G)).\]</div>
+<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L92">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L291">Proof</a></p>
+<p><a id="result-fixed-selection"></a></p>
+<p><a id="lemma-selection-in-a-prescribed-order"></a></p>
+<h3 id="selection-in-a-prescribed-order">Selection in a prescribed order</h3>
+<p>Let <span class="math-inline">\(\mu\)</span> be a locally finite Borel measure on <span class="math-inline">\(\mathbb{R}^d\)</span>. Given <span class="math-inline">\(I_1,\ldots,I_N\in\mathcal E\)</span>,
+start with <span class="math-inline">\(U_0=\varnothing\)</span> and choose <span class="math-inline">\(\mathcal G\)</span> successively by</p>
+<div class="math-display">\[I_j\in\mathcal G\quad\Longleftrightarrow\quad
+\mu(I_j\cap U_{j-1})\le\tfrac12\mu(I_j),
+\qquad U_j=\bigcup_{\substack{i\le j\\I_i\in\mathcal G}}I_i .\]</div>
+<p>Then <span class="math-inline">\(\mathcal G\)</span> is <span class="math-inline">\(1/2\)</span>-sparse. For <span class="math-inline">\(1\le n\le N\)</span> we have</p>
+<div class="math-display">\[\bigcup_{\substack{j\le n\\\mu(I_j)&gt;0}}I_j
+\subset\{M_{\mathcal E,\mu}\mathbf{1}_{U_n}\ge1/2\}.\]</div>
+<p>In particular, under (3.4),
+<span class="math-inline">\(\mu(\bigcup_{j\le n}I_j)\le K\mu(U_n)\)</span>.</p>
+<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L109">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L109">Proof</a></p>
+<p><a id="result-fixed-finite-reduction"></a></p>
+<p><a id="lemma-reduction-to-finite-families"></a></p>
+<h3 id="reduction-to-finite-families">Reduction to finite families</h3>
+<p>Let <span class="math-inline">\(\mu\)</span> be a locally finite Borel measure on <span class="math-inline">\(\mathbb{R}^d\)</span>, and let <span class="math-inline">\(f\)</span> be
+<span class="math-inline">\(\mu\)</span>-measurable. If <span class="math-inline">\(\mathcal E\)</span> is a countable family of rectangles or
+a family of open rectangles, there are increasing finite
+<span class="math-inline">\(\mathcal F_n\subset\mathcal E\)</span> such that
+<span class="math-inline">\(M_{\mathcal F_n,\mu}f\uparrow M_{\mathcal E,\mu}f\)</span> pointwise.
+In particular, uniform endpoint and strong estimates for the finite
+subfamilies pass to <span class="math-inline">\(\mathcal E\)</span>.</p>
+<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L126">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L95">Proof</a></p>
+<p><a id="result-fixed-overlap-strong"></a></p>
+<p><a id="proposition-from-sparse-overlap-to-strong-lp"></a></p>
+<h3 id="from-sparse-overlap-to-strong-lp">From sparse overlap to strong <span class="math-inline">\(L^p\)</span></h3>
+<p>Let <span class="math-inline">\(\mu\)</span> be a locally finite Borel measure on <span class="math-inline">\(\mathbb{R}^d\)</span> and assume
+(3.4) for <span class="math-inline">\(\mathcal E\)</span> with constant <span class="math-inline">\(K\)</span>. Fix <span class="math-inline">\(1&lt;p&lt;\infty\)</span>.
+Suppose that, for some <span class="math-inline">\(A&gt;0\)</span>, every finite <span class="math-inline">\(1/2\)</span>-sparse <span class="math-inline">\(\mathcal G\subset\mathcal E\)</span> satisfies</p>
+<div class="math-display">\[\|h_{\mathcal G}\|_{L^{2p'}(\mu)}\le A\mu(\mathrm{sh}(\mathcal G))^{1/(2p')} .\]</div>
+<p>Then</p>
+<div class="math-display">\[\|M_{\mathcal E,\mu}\|_{L^p(\mu)\to L^p(\mu)}\le 4K^{1/p}A .\]</div>
+<p>Taking <span class="math-inline">\(A=B(2p')^\gamma\)</span> gives the corresponding strong estimate of power <span class="math-inline">\(\gamma\)</span>.</p>
+<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L140">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L184">Proof</a></p>
+<p><a id="result-selected-pairing"></a></p>
+<p><a id="lemma-pairing-on-a-selected-family"></a></p>
+<h3 id="pairing-on-a-selected-family">Pairing on a selected family</h3>
+<p>Let <span class="math-inline">\(\mu\)</span> be a locally finite Borel measure on <span class="math-inline">\(\mathbb{R}^d\)</span>, and let <span class="math-inline">\(\mathcal G\)</span>
+be a countable family of rectangles with <span class="math-inline">\(\mu(\mathrm{sh}(\mathcal G))&lt;\infty\)</span>.
+Suppose <span class="math-inline">\(f\ge0\)</span>, <span class="math-inline">\(\lambda&gt;0\)</span> and <span class="math-inline">\(\langle f\rangle_I^\mu&gt;\lambda\)</span>
+for every <span class="math-inline">\(I\in\mathcal G\)</span>, where <span class="math-inline">\(\langle f\rangle_I^\mu\)</span> denotes the <span class="math-inline">\(\mu\)</span>-average of <span class="math-inline">\(f\)</span> over <span class="math-inline">\(I\)</span>.
+If for some <span class="math-inline">\(c,C,\gamma&gt;0\)</span> we have</p>
+<div class="math-display">\[\int_{\mathrm{sh}(\mathcal G)} e^{c h_{\mathcal G}^{1/\gamma}}\,\mathrm{d}\mu
+\le C\mu(\mathrm{sh}(\mathcal G)),\]</div>
+<p>then</p>
+<div class="math-display">\[\mu(\mathrm{sh}(\mathcal G))\lesssim_{c,C,\gamma}
+\int_{\mathrm{sh}(\mathcal G)}\frac f\lambda
+[\log(e+f/\lambda)]^\gamma\,\mathrm{d}\mu .\]</div>
+<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L151">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L191">Proof</a></p>
+<p><a id="result-fixed-overlap-endpoint"></a></p>
+<p><a id="proposition-from-sparse-overlap-to-the-endpoint"></a></p>
+<h3 id="from-sparse-overlap-to-the-endpoint">From sparse overlap to the endpoint</h3>
+<p>Let <span class="math-inline">\(\mu\)</span> be a locally finite Borel measure on <span class="math-inline">\(\mathbb{R}^d\)</span> and assume
+(3.4) for <span class="math-inline">\(\mathcal E\)</span>. Suppose that for some <span class="math-inline">\(\gamma&gt;0\)</span> every
+finite <span class="math-inline">\(1/2\)</span>-sparse <span class="math-inline">\(\mathcal G\subset\mathcal E\)</span> satisfies (3.3)
+with the same constants <span class="math-inline">\(c,C&gt;0\)</span>. Then <span class="math-inline">\(M_{\mathcal E,\mu}\)</span> satisfies
+(3.1) with <span class="math-inline">\(\alpha=\gamma\)</span> and a constant depending
+only on <span class="math-inline">\(\gamma,c,C\)</span> and <span class="math-inline">\(K\)</span>.</p>
+<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L167">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L203">Proof</a></p>
+<h3 id="the-optimal-powers-for-a-fixed-family">The optimal powers for a fixed family</h3>
+<p>Assume the halo bound (3.4). Let <span class="math-inline">\(\alpha,\beta,\gamma\)</span> be the infima of the admissible powers in the endpoint estimate (3.1), the strong estimate (3.2) and the sparse overlap estimate (3.3), respectively. Whenever these infima are finite,</p>
+<div class="math-display">\[\alpha\le\beta=\gamma\le\alpha+1.\]</div>
+<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L175">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L250">Proof</a></p>
+<h2 id="change-of-measure-for-dyadic-maximal-operators">Change of measure for dyadic maximal operators</h2>
+<p><a id="result-weighted-maximal-transfer"></a></p>
+<p><a id="proposition-change-of-measure"></a></p>
+<h3 id="change-of-measure">Change of measure</h3>
+<p>Let <span class="math-inline">\(m\ge1\)</span> and <span class="math-inline">\(\mathcal G\subset\mathcal{D}\)</span>. Suppose that for some <span class="math-inline">\(\beta\geq0\)</span> and <span class="math-inline">\(C_0&lt;\infty\)</span> we have</p>
+<div class="math-display">\[\|M_{\mathcal G}f\|_p\leq C_0(p')^\beta\|f\|_p,
+\qquad 1&lt;p\leq2.\]</div>
+<p>Then for every <span class="math-inline">\(\,\mathrm{d}\mu=\varrho\,\mathrm{d} x\)</span> with <span class="math-inline">\(\varrho\in A_\infty\)</span> we have</p>
+<div class="math-display">\[\|M_{\mathcal G,\mu}f\|_{L^p(\mu)}
+\lesssim_{\mu,C_0,\beta}(p')^\beta\|f\|_{L^p(\mu)},
+\qquad 1&lt;p&lt;\infty.\]</div>
+<p><a href="source/lean/Zygmund/Specification/WeaklyIncomparable.lean.html#L22">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/FullGridBounds.lean.html#L116">Proof</a></p>
+<p><a id="result-weighted-maximal-comparison"></a></p>
+<p><a id="lemma-comparison-of-weighted-and-lebesgue-maximal-operators"></a></p>
+<h3 id="comparison-of-weighted-and-lebesgue-maximal-operators">Comparison of weighted and Lebesgue maximal operators</h3>
+<p>Let <span class="math-inline">\(\mathcal G\subset\mathcal{D}\)</span> in <span class="math-inline">\(m\ge1\)</span> parameters, and let
+<span class="math-inline">\(\,\mathrm{d}\mu=\varrho\,\mathrm{d} x\)</span> with <span class="math-inline">\(\varrho\in A_\infty\)</span>.
+Then</p>
+<div class="math-display">\[\|M_{\mathcal G,\mu}f\|_{L^p(\mu)}
+\lesssim_\mu\|\varrho^{-1}M_{\mathcal G}(\varrho f)\|_{L^p(\mu)},
+\qquad 1&lt;p&lt;\infty.\]</div>
+<p><a href="source/lean/Zygmund/Specification/WeightedComparison.lean.html#L16">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/MeasureComparison.lean.html#L27">Proof</a></p>
+<p><a id="topic-maximal-estimates-and-slicing"></a>
+<a id="maximal-estimates-and-sparse-overlap"></a>
+<a id="result-maximal"></a>
+<a id="theorem-maximal-estimate"></a>
+<a id="result-weighted-maximal"></a>
+<a id="corollary-uniform-weighted-bounds-from-the-lebesgue-maximal-estimate"></a>
+<a id="result-overlap"></a>
+<a id="theorem-sparse-overlap"></a>
+<a id="square-function-estimates"></a>
+<a id="averages-and-martingale-differences"></a>
+<a id="result-square"></a>
+<a id="maximalsquare-function-estimate"></a>
+<a id="maximal-square-function-estimate"></a>
+<a id="lemma-product-maximal-square-function-estimate"></a>
+<a id="result-scalar-estimate"></a>
+<a id="scalar-estimate"></a>
+<a id="lemma-a-scalar-estimate"></a>
+<a id="result-weighted-square"></a>
+<a id="one-coordinate-weighted-square-function-estimate"></a>
+<a id="lemma-a-weighted-square-function-estimate"></a>
+<a id="result-product-square"></a>
+<a id="product-weighted-square-function-estimate"></a>
+<a id="corollary-a-product-square-function-estimate"></a>
+<a id="cross-coordinate-averaging-and-the-projection"></a>
+<a id="projection-identities-and-estimates"></a>
+<a id="finite-dyadic-setting"></a>
+<a id="result-projection"></a>
+<a id="the-projection"></a>
+<a id="definition-the-martingale-projection"></a>
+<a id="result-lower-coordinate-averages"></a>
+<a id="averages-in-fewer-coordinates"></a>
+<a id="lemma-formula-in-fewer-coordinates"></a>
+<a id="cross-coordinate-averages"></a>
+<a id="result-cross"></a>
+<a id="differences-of-the-projected-function"></a>
+<a id="lemma-differences-of-the-projected-function"></a>
+<a id="result-averaging-rectangles"></a>
+<a id="averaging-rectangles"></a>
+<a id="definition-averaging-rectangles"></a>
+<a id="result-averaging-rectangle-containment"></a>
+<a id="lemma-containment-of-averaging-rectangles"></a>
+<a id="result-averaging-geometry"></a>
+<a id="unchanged-projection-and-weak-incomparability"></a>
+<a id="lemma-geometry-of-the-enlarged-family"></a>
+<a id="result-representation"></a>
+<a id="representation-of-the-averages"></a>
+<a id="lemma-formula-in-fewer-coordinates-on-the-enlarged-family"></a>
+<a id="estimates-for-the-projected-function"></a>
+<a id="square-functions-of-the-projection"></a>
+<a id="result-maximal-to-square"></a>
+<a id="reduction-to-square-functions"></a>
+<a id="lemma-reduction-to-square-functions"></a>
+<a id="result-projected-square"></a>
+<a id="square-function-estimate-for-the-projected-function"></a>
+<a id="lemma-a-square-function-estimate-for-the-projected-function"></a>
+<a id="result-projected-maximal"></a>
+<a id="lemma-maximal-estimate-for-the-projected-function"></a>
+<a id="result-preserved-averages"></a>
+<a id="preserved-averages"></a>
+<a id="lemma-preserved-averages"></a>
+<a id="result-represented-bound"></a>
+<a id="corollary-finite-maximal-estimate"></a></p>
+<h2 id="reys-conjecture-by-martingale-differences">Rey’s conjecture by martingale differences</h2>
+<p>The <a href="main-statements.html#rey-maximal-sparse-overlap">main theorem</a> gives the weighted maximal and sparse overlap estimates for weakly incomparable families. The <a href="martingale-estimates.html">lemmas for the martingale proof</a> cover square-function estimates and the martingale projection that preserves averages over the rectangles.</p>
+<p><a id="result-rounded-endpoint"></a>
+<a id="endpoint-overlap-and-sharpness-results"></a>
+<a id="endpoint-estimate-for-the-rounded-dyadic-families"></a>
+<a id="rounded-dyadic-endpoint-estimate"></a>
+<a id="result-dyadic-zygmund"></a>
+<a id="dyadic-zygmund-conjecture"></a>
+<a id="theorem-the-weighted-dyadic-zygmund-endpoint"></a>
+<a id="corollary-dyadic-zygmund-estimate-by-slicing"></a>
+<a id="the-dyadic-zygmund-estimate-by-slicing"></a></p>
+<p><a id="covering-selection-and-slicing"></a></p>
+<h2 id="the-dyadic-zygmund-endpoint-by-slicing">The dyadic Zygmund endpoint by slicing</h2>
+<p>Write <span class="math-inline">\(t=x_j\)</span> and let <span class="math-inline">\(x'\)</span> denote the complementary coordinates. For
+<span class="math-inline">\(\,\mathrm{d}\mu=\varrho\,\mathrm{d} x\)</span> with <span class="math-inline">\(\varrho&gt;0\)</span> locally integrable, put
+<span class="math-inline">\(\,\mathrm{d}\mu_t(x')=\varrho(x',t)\,\mathrm{d} x'\)</span>. For some <span class="math-inline">\(s&gt;1\)</span>, assume that the rectangular <span class="math-inline">\(A_s\)</span> characteristics of the complementary slices are essentially bounded:</p>
+<p><a id="eq-slice-weight"></a></p>
+<div class="math-display">\[A=\mathop{\mathrm{ess\,sup}}_{t\in\mathbb R^{d_j}}
+[\varrho(\cdot,t)]_{A_s(\mathbb R^{d-d_j})}&lt;\infty. \tag{4.42}\]</div>
+<p>Write <span class="math-inline">\(\mathcal{D}'=\mathcal{D}^1\times\cdots\times\mathcal{D}^{m-1}\)</span> and, for <span class="math-inline">\(I\in\mathcal{D}\)</span>,
+let <span class="math-inline">\(I'=I^1\times\cdots\times I^{m-1}\in\mathcal{D}'\)</span>.
+For <span class="math-inline">\(\mathcal F\subset\mathcal{D}\)</span> and <span class="math-inline">\(t\in\mathbb{R}^{d_m}\)</span>, define</p>
+<div class="math-display">\[\mathcal F_t=\{I' \colon I\in\mathcal F,\ t\in I^m\}\subset\mathcal{D}'.\]</div>
+<p><a id="result-selection"></a>
+<a id="córdoba–fefferman-selection"></a>
+<a id="córdobafefferman-selection"></a>
+<a id="córdoba-fefferman-selection"></a>
+<a id="half-sparsity-of-slices"></a></p>
+<p><a id="lemma-córdobafefferman-selection"></a></p>
+<h3 id="córdobafefferman-selection-lemma">Córdoba–Fefferman selection lemma</h3>
+<p>Let <span class="math-inline">\(m\ge2\)</span> and let <span class="math-inline">\(\mathcal F\subset\mathcal{D}\)</span> be finite. There is an incomparable
+<span class="math-inline">\(1/2\)</span>-sparse <span class="math-inline">\(\mathcal G\subset\mathcal F\)</span> such that for each
+<span class="math-inline">\(t\in\mathbb{R}^{d_m}\)</span>, <span class="math-inline">\(\mathcal G_t\)</span> is <span class="math-inline">\(1/2\)</span>-sparse and</p>
+<div class="math-display">\[\mathrm{sh}(\mathcal F_t)\subset
+\{M_{\mathcal{D}'}\mathbf{1}_{\mathrm{sh}(\mathcal G_t)}\ge\tfrac12\}. \tag{4.43}\]</div>
+<p><a href="source/lean/Zygmund/Specification/Slicing.lean.html#L51">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/SliceEndpoints.lean.html#L38">Proof</a></p>
+<p><a id="result-selected-slice-endpoint"></a></p>
+<p><a id="lemma-endpoint-from-overlap-on-the-selected-slices"></a></p>
+<h3 id="endpoint-from-overlap-on-the-selected-slices">Endpoint from overlap on the selected slices</h3>
+<p>Let <span class="math-inline">\(m\ge2\)</span>, <span class="math-inline">\(\mathcal E\subset\mathcal{D}\)</span>, and suppose that <span class="math-inline">\(\,\mathrm{d}\mu=\varrho\,\mathrm{d} x\)</span>
+satisfies (4.42) with <span class="math-inline">\(j=m\)</span>. For each finite
+<span class="math-inline">\(\mathcal F\subset\mathcal E\)</span>, take the selection <span class="math-inline">\(\mathcal G\)</span> given by
+the <a href="#result-selection">ordered selection algorithm</a>. For almost every <span class="math-inline">\(t\)</span>, its slice <span class="math-inline">\(\mathcal G_t\)</span>
+is <span class="math-inline">\(\eta\)</span>-sparse for <span class="math-inline">\(\mu_t\)</span>, where <span class="math-inline">\(\eta=2^{-s}A^{-1}\)</span>.</p>
+<p>Suppose that for some <span class="math-inline">\(B&gt;0\)</span> and <span class="math-inline">\(\beta\ge0\)</span>, every such selection satisfies</p>
+<div class="math-display">\[\|h_{\mathcal G_t}\|_{L^q(\mu_t)}
+\le Bq^\beta\mu_t(\mathrm{sh}(\mathcal G_t))^{1/q},
+\qquad 2\le q&lt;\infty, \tag{4.44}\]</div>
+<p>for almost every <span class="math-inline">\(t\)</span>. Then <span class="math-inline">\(M_{\mathcal E,\mu}\)</span> satisfies
+(3.1) with <span class="math-inline">\(\alpha=\beta\)</span> and constant depending
+only on <span class="math-inline">\(m,d,s,B,\beta\)</span> and the essential supremum in (4.42).</p>
+<p><a href="source/lean/Zygmund/Specification/Slicing.lean.html#L87">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/OrderedSliceSelection.lean.html#L340">Proof</a></p>
+<p><a id="result-rounded-slices"></a></p>
+<p><a id="lemma-weak-incomparability-of-slices"></a></p>
 <h3 id="weak-incomparability-of-slices">Weak incomparability of slices</h3>
-<p>Fix <span class="math-inline">\(\tau\)</span>, and let <span class="math-inline">\(\mathcal G\subset\mathcal E_\phi^\tau\)</span>
-be incomparable. For every <span class="math-inline">\(t\in\mathbb R^{d_m}\)</span>, the family
-<span class="math-inline">\(\mathcal G_t\)</span> is weakly incomparable. Each member of <span class="math-inline">\(\mathcal G_t\)</span>
-is the projection of exactly one <span class="math-inline">\(I\in\mathcal G\)</span> with <span class="math-inline">\(t\in I^m\)</span>,
-and</p>
-<div class="math-display">\[h_{\mathcal G}(x,t)=h_{\mathcal G_t}(x),
-\qquad x\in\mathbb R^{d_1}\times\cdots\times\mathbb R^{d_{m-1}}.\]</div>
-<p>Lean: <a href="source/lean/ReyZygmund/MathlibOnly/SupportingStatements.lean.html#L251">Independent statement</a> · <a href="mathlib-only.html#weak-incomparability-of-slices">Definitions</a> · <a href="source/lean/ReyZygmund/MathlibOnly/Proof/SliceSolutions.lean.html#L20">Proof</a> · <a href="source/lean/ReyZygmund/Geometry/RoundedSlicesIco.lean.html">Library proofs</a>.</p>
-<h3 id="half-sparsity-of-slices">Half-sparsity of slices</h3>
-<p>Let <span class="math-inline">\(m\geq2\)</span> and let <span class="math-inline">\(\mathcal G\subset\mathcal D\)</span> be finite.
-Suppose that</p>
-<div class="math-display">\[|I\cap\mathrm{sh}(\mathcal G\setminus\{I\})|\leq\tfrac12|I|,
-\qquad I\in\mathcal G.\]</div>
-<p>Then <span class="math-inline">\(\mathcal G_t\)</span> is <span class="math-inline">\(1/2\)</span>-sparse for every
-<span class="math-inline">\(t\in\mathbb R^{d_m}\)</span>.</p>
-<p>Lean: <a href="source/lean/ReyZygmund/MathlibOnly/SupportingStatements.lean.html#L267">Independent statement</a> · <a href="mathlib-only.html#half-sparsity-of-slices">Definitions</a> · <a href="source/lean/ReyZygmund/MathlibOnly/Proof/SliceSolutions.lean.html#L37">Proof</a> · <a href="source/lean/ReyZygmund/Selection/SliceSparsity.lean.html#L94">Library theorem</a>.</p>
-<h2 id="endpoint-overlap-and-sharpness-results">Endpoint, overlap and sharpness results</h2>
-<p>These results use the <a href="main-statements.html#setting-and-notation">global setting</a>
-of the main theorems.</p>
-<p><a id="endpoint-estimate-for-the-rounded-dyadic-families"></a></p>
-<h3 id="rounded-dyadic-endpoint-estimate">Rounded dyadic endpoint estimate</h3>
-<p>For the <a href="#rounded-families-and-slices">rounded family</a> <span class="math-inline">\(\mathcal E_\phi^\tau\)</span>,
-for every <span class="math-inline">\(f\in L^1_{\mathrm{loc}}(\mathbb R^d)\)</span> and every <span class="math-inline">\(\lambda&gt;0\)</span>,</p>
-<div class="math-display">\[|\{x:M_{\mathcal E_\phi^\tau}f(x)&gt;\lambda\}|
-\leq C_{m,d}\int_{\mathbb R^d}\frac{|f(x)|}{\lambda}
-\left[\log\!\left(e+\frac{|f(x)|}{\lambda}\right)\right]^{m-2}dx.\]</div>
-<p>The constant depends only on <span class="math-inline">\(m\)</span> and <span class="math-inline">\(d\)</span>, not on <span class="math-inline">\(\phi\)</span> or <span class="math-inline">\(\tau\)</span>.</p>
-<p>Lean: <a href="source/lean/ReyZygmund/MathlibOnly/SupportingStatements.lean.html#L281">Independent statement</a> · <a href="mathlib-only.html#rounded-dyadic-endpoint">Definitions</a> · <a href="source/lean/ReyZygmund/MathlibOnly/Solutions.lean.html#L68">Proof</a> · <a href="source/lean/ReyZygmund/Main/Endpoints.lean.html#L19">Theorem in the main development</a>.</p>
-<h3 id="dyadic-zygmund-conjecture">Dyadic Zygmund conjecture</h3>
-<p>Let <span class="math-inline">\(m\geq3\)</span> and let <span class="math-inline">\(\Phi:\mathbb Z^{m-1}\to\mathbb Z\)</span> be
-coordinatewise nondecreasing. Let <span class="math-inline">\(\mathcal Z_\Phi\subset\mathcal D\)</span>
-be the family of rectangles with side-length tuple</p>
-<div class="math-display">\[\bigl(2^{k_1},\ldots,2^{k_{m-1}},
-                 2^{\Phi(k_1,\ldots,k_{m-1})}\bigr),
-\qquad (k_1,\ldots,k_{m-1})\in\mathbb Z^{m-1}.\]</div>
-<p>For every <span class="math-inline">\(f\in L^1_{\mathrm{loc}}(\mathbb R^d)\)</span> and <span class="math-inline">\(\lambda&gt;0\)</span>,</p>
-<div class="math-display">\[|\{x:M_{\mathcal Z_\Phi}f(x)&gt;\lambda\}|
- \leq C_{m,d}\int_{\mathbb R^d}\frac{|f(x)|}{\lambda}
- \left[\log\!\left(e+\frac{|f(x)|}{\lambda}\right)\right]^{m-2}dx.\]</div>
-<p>The constant depends only on <span class="math-inline">\(m\)</span> and <span class="math-inline">\(d\)</span>, not on <span class="math-inline">\(\Phi\)</span> or the grids.</p>
-<p>Lean: <a href="source/lean/ReyZygmund/MathlibOnly/SupportingStatements.lean.html#L296">Independent statement</a> · <a href="mathlib-only.html#dyadic-zygmund-conjecture">Definitions</a> · <a href="source/lean/ReyZygmund/MathlibOnly/Proof/DyadicEndpointSolution.lean.html#L18">Proof</a> · <a href="source/lean/ReyZygmund/Continuous/DyadicEndpoint.lean.html#L21">Library theorem</a>.</p>
-<p><a id="sparse-overlap-with-a-monotone-zygmund-scale-relation"></a></p>
-<h3 id="sparse-φ-zygmund-overlap-estimate">Sparse Φ-Zygmund overlap estimate</h3>
-<p>If <span class="math-inline">\(\mathcal G\subset\mathcal Z_\Phi\)</span> is <span class="math-inline">\(\eta\)</span>-sparse with finite
-shadow, where <span class="math-inline">\(0&lt;\eta\leq1\)</span>, then</p>
+<p>Let <span class="math-inline">\(m\ge2\)</span> and suppose <span class="math-inline">\(\mathcal E\subset\mathcal{D}\)</span> is weakly incomparable with signs
+<span class="math-inline">\((\{1,\ldots,m-1\},\{m\})\)</span>. Let <span class="math-inline">\(\mathcal G\subset\mathcal E\)</span> be incomparable. For every <span class="math-inline">\(t\in\mathbb{R}^{d_m}\)</span> the slice <span class="math-inline">\(\mathcal G_t\)</span>
+is weakly incomparable.</p>
+<p><a href="source/lean/Zygmund/Specification/Slicing.lean.html#L101">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/SliceEndpoints.lean.html#L47">Proof</a></p>
+<p><a id="result-phi-sparse"></a>
+<a id="sparse-overlap-with-a-monotone-zygmund-scale-relation"></a>
+<a id="sparse-φ-zygmund-overlap-estimate"></a></p>
+<p><a id="corollary-sparse-overlap-under-the-slice-condition"></a></p>
+<h3 id="sparse-overlap-under-the-slice-condition">Sparse overlap under the slice condition</h3>
+<p>Let <span class="math-inline">\(m\ge3\)</span> and suppose <span class="math-inline">\(\mathcal E\subset\mathcal D\)</span> is weakly incomparable with signs <span class="math-inline">\((P_+,P_-)\)</span>, where <span class="math-inline">\(P_+=\{j\}\)</span> or <span class="math-inline">\(P_-=\{j\}\)</span>. Assume (4.42) on the slices <span class="math-inline">\(x_j=t\)</span> and let <span class="math-inline">\(\mathcal G\subset\mathcal E\)</span> be
+<span class="math-inline">\(\eta\)</span>-sparse with respect to <span class="math-inline">\(\mu\)</span>, <span class="math-inline">\(0&lt;\eta\le1\)</span>. Then</p>
 <div class="math-display">\[\int_{\mathrm{sh}(\mathcal G)}
-\exp\!\left(c h_{\mathcal G}^{1/(m-1)}\right)dx
-\leq C|\mathrm{sh}(\mathcal G)|,\]</div>
-<p>where <span class="math-inline">\(c,C&gt;0\)</span> depend only on <span class="math-inline">\(m\)</span>, <span class="math-inline">\(d\)</span> and <span class="math-inline">\(\eta\)</span>, not on <span class="math-inline">\(\Phi\)</span>
-or the dyadic grids.</p>
-<p>The implication from the Zygmund estimate to this overlap bound is due to Rey.</p>
-<p>Lean: <a href="source/lean/ReyZygmund/MathlibOnly/SupportingStatements.lean.html#L308">Independent statement</a> · <a href="mathlib-only.html#sparse-φ-zygmund-overlap">Definitions</a> · <a href="source/lean/ReyZygmund/MathlibOnly/Solutions.lean.html#L77">Proof</a> · <a href="source/lean/ReyZygmund/Main/PhiSparse.lean.html#L21">Theorem in the main development</a>.</p>
-<p><a id="sharpness-for-sparse-incomparable-zygmund-families"></a></p>
-<h3 id="sharpness-for-the-classical-dyadic-zygmund-family">Sharpness for the classical dyadic Zygmund family</h3>
+\exp\!\left(c(\eta h_{\mathcal G})^{1/(m-1)}\right)\,\mathrm{d}\mu
+\leq C\mu(\mathrm{sh}(\mathcal G)), \tag{4.48}\]</div>
+<p>where <span class="math-inline">\(c,C&gt;0\)</span> depend only on <span class="math-inline">\(m,d,s\)</span> and the essential supremum in (4.42).</p>
+<p><a href="source/lean/Zygmund/Specification/Slicing.lean.html#L129">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/SliceEndpoints.lean.html#L109">Proof</a></p>
+<p><a id="result-independent-factor"></a></p>
+<h3 id="adjoining-an-independent-side">Adjoining an independent side</h3>
+<p>Let <span class="math-inline">\(m\ge2\)</span>, <span class="math-inline">\(\mathcal E'\subset\mathcal{D}^1\times\cdots\times\mathcal{D}^{m-1}\)</span> and
+<span class="math-inline">\(\beta\ge0\)</span>. Suppose that for some <span class="math-inline">\(B&lt;\infty\)</span> the Lebesgue maximal operator satisfies</p>
+<div class="math-display">\[\|M_{\mathcal E'}\|_{L^p\to L^p}\le B(p')^\beta,\qquad 1&lt;p\le2 . \tag{4.49}\]</div>
+<p>Then for every <span class="math-inline">\(\,\mathrm{d}\mu=\varrho\,\mathrm{d} x\)</span> satisfying (4.42)
+with <span class="math-inline">\(j=m\)</span>, every <span class="math-inline">\(f\in L^1_{\mathrm{loc}}(\mu)\)</span> and every <span class="math-inline">\(\lambda&gt;0\)</span> we have</p>
+<div class="math-display">\[\mu(\{M_{\mathcal E'\times\mathcal{D}^m,\,\mu}f&gt;\lambda\})
+\le C\int_{\mathbb{R}^d}\frac{|f|}{\lambda}
+\left[\log\!\left(e+\frac{|f|}{\lambda}\right)\right]^\beta\,\mathrm{d}\mu,\]</div>
+<p>where <span class="math-inline">\(C\)</span> depends only on <span class="math-inline">\(m,d,s,B,\beta\)</span> and the essential supremum in (4.42).</p>
+<p><a href="source/lean/Zygmund/Specification/Slicing.lean.html#L139">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/SliceEndpoints.lean.html#L144">Proof</a></p>
+<p><a id="topic-counting-principle"></a>
+<a id="result-label-counts"></a>
+<a id="theorem-a-counting-principle-for-geometric-maximal-operators"></a>
+<a id="result-basic-label-counts"></a>
+<a id="lemma-comparison-and-projection-of-label-counts"></a>
+<a id="result-uniform-exclusion-counts"></a>
+<a id="lemma-uniform-counts-under-pattern-exclusions"></a>
+<a id="result-label-growth"></a>
+<a id="corollary-power-and-logarithmic-bounds-for-the-counts"></a>
+<a id="result-label-local-width"></a>
+<a id="lemma-local-overlap-under-small-mutual-overlap"></a>
+<a id="result-label-tail"></a>
+<a id="lemma-from-local-overlap-to-lq"></a>
+<a id="result-label-local-sparse"></a>
+<a id="lemma-local-overlap-for-sparse-families"></a>
+<a id="result-density-stops"></a>
+<a id="lemma-overlap-of-stopping-cubes"></a>
+<a id="result-density-shadow"></a>
+<a id="lemma-fibre-densities-on-a-rectangular-shadow"></a>
+<a id="power-and-logarithmic-bounds-for-the-counts"></a>
+<a id="lemmas-in-the-counting-proof"></a>
+<a id="topic-containment-patterns"></a>
+<a id="result-dyadic-classes"></a>
+<a id="result-weak-label-count"></a>
+<a id="lemma-weak-incomparability-with-signs"></a>
+<a id="result-signed-count"></a>
+<a id="lemma-weak-incomparability-with-mixed-signs"></a>
+<a id="result-counting-weak-maximal"></a>
+<a id="corollary-maximal-estimate-for-all-signs"></a>
+<a id="result-signed-dyadic"></a>
+<a id="proposition-dyadic-endpoint-under-weak-incomparability-with-mixed-signs"></a>
+<a id="result-dyadic-zygmund-counting"></a>
+<a id="corollary-dyadic-zygmund-estimate-by-counting"></a>
+<a id="result-signed-all-minus"></a>
+<a id="proposition-volume-one-rectangles"></a>
+<a id="sharpness-for-a-fixed-choice-of-signs"></a>
+<a id="result-signed-overlap"></a>
+<a id="corollary-sparse-overlap-for-mixed-signs"></a>
+<a id="topic-soria-families"></a>
+<a id="result-label-projections"></a>
+<a id="lemma-exclusions-on-every-set-of-k1-coordinates"></a>
+<a id="result-soria-count"></a>
+<a id="lemma-incomparable-vectors-with-two-distinguished-coordinates"></a>
+<a id="result-projection-strong"></a>
+<a id="corollary-lp-bound-from-exclusions-on-every-set-of-k1-coordinates"></a>
+<a id="result-dyadic-soria"></a>
+<a id="corollary-endpoint-with-two-distinguished-coordinates"></a>
+<a id="result-common-pattern"></a>
+<a id="corollary-a-common-excluded-pattern"></a>
+<a id="result-coupled-graph"></a>
+<a id="lemma-a-common-exclusion-from-successive-monotone-dependence"></a>
+<a id="example-the-dyadic-soria-family-with-sides-ststst2"></a>
+<a id="result-ordered-coordinate-pair"></a>
+<a id="remark-two-coordinates-ordered-together"></a>
+<a id="result-monomial-exclusions"></a>
+<a id="lemma-exclusions-for-monomial-sides"></a>
+<a id="result-soria-count-lower"></a>
+<a id="lemma-sharpness-of-the-incomparable-count-for-ststst2"></a>
+<a id="counting-under-signed-containment-exclusions"></a>
+<a id="dyadic-soria-and-related-families"></a></p>
+<h2 id="a-counting-principle-for-geometric-maximal-operators">A counting principle for geometric maximal operators</h2>
+<p>The <a href="main-statements.html#maximal-counting-principle">counting principle</a> gives the endpoint estimate in terms of the number of incomparable labels and the strong estimate in terms of the number of distinct labels. The <a href="counting-principle.html">counting guide</a> gives the local overlap lemmas used in the proof and the corollary for power and logarithmic growth. It also gives the label counts for families weakly incomparable with signs, the dyadic Soria family and related families with dependent sides.</p>
+<p><a id="topic-continuous-models"></a>
+<a id="result-prescribed-cover"></a>
+<a id="prescribed-scale-covering"></a>
+<a id="lemma-dyadic-covering-at-a-prescribed-scale"></a>
+<a id="rounded-families-and-slices"></a>
+<a id="result-rounding-exclusions"></a>
+<a id="lemma-rounding-preserves-exclusions"></a>
+<a id="result-continuous-comparison"></a>
+<a id="proposition-transfer-of-dyadic-maximal-estimates"></a>
+<a id="result-continuous-zygmund"></a>
+<a id="theorem-maximal-estimates-for-separately-monotone-maps"></a>
+<a id="result-continuous-slicing"></a>
+<a id="corollary-the-endpoint-under-the-slice-weight-hypothesis"></a>
+<a id="result-continuous-projection-strong"></a>
+<a id="corollary-lp-bound-from-exclusions-on-every-set-of-k1-coordinates-1"></a>
+<a id="result-continuous-two-coordinates"></a>
+<a id="corollary-endpoint-with-two-distinguished-side-lengths"></a>
+<a id="result-continuous-independent-factor"></a>
+<a id="corollary-adjoining-an-independent-side"></a>
+<a id="result-soria-independent"></a>
+<a id="corollary-k-free-sides-and-successive-monotone-dependence"></a>
+<a id="result-monomial-strong"></a>
+<a id="corollary-monomial-families-with-k-free-sides"></a>
+<a id="two-five-side-families"></a>
+<a id="result-free-scale-lower"></a>
+<a id="lemma-lower-bound-from-the-free-sides"></a>
+<a id="transfer-to-continuous-families-and-lower-bounds-from-free-sides"></a></p>
+<h2 id="continuous-rectangle-families">Continuous rectangle families</h2>
+<p>The <a href="continuous-estimates.html">dyadic reduction</a> transfers endpoint and strong <span class="math-inline">\(L^p\)</span> estimates to continuous rectangle families when the measure is doubling on those rectangles. The same guide gives the full statements for successive monotone dependence and monomial sides, and the lower bounds from the free sides for Lebesgue measure.</p>
+<p><a id="topic-lacunary-ratios"></a></p>
+<h2 id="volume-one-rectangles-with-a-lacunary-ratio">Volume-one rectangles with a lacunary ratio</h2>
+<p>The logarithms of the side lengths <span class="math-inline">\((rs,s/r,s^{-2})\)</span> are
+<span class="math-inline">\((z+\delta,z-\delta,-2z)\)</span>, where <span class="math-inline">\(z=\log_2 s\)</span> and <span class="math-inline">\(\delta=\log_2 r\)</span>.
+For fixed <span class="math-inline">\(\delta\)</span> these triples trace a line in the plane <span class="math-inline">\(x_1+x_2+x_3=0\)</span>.
+We count the cells of an incomparable collection that meet the union of
+these lines over <span class="math-inline">\(\delta\in2^\mathbb{Z}\)</span>.</p>
+<p><a id="result-iterated-log-count"></a></p>
+<p><a id="lemma-incomparable-cells-for-a-lacunary-log-ratio"></a></p>
+<h3 id="incomparable-cells-for-a-lacunary-log-ratio">Incomparable cells for a lacunary log-ratio</h3>
+<p>Let <span class="math-inline">\(T\ge0\)</span> be an integer. For <span class="math-inline">\(i=1,2,3\)</span>, let</p>
+<div class="math-display">\[\mathbb{R}=\bigsqcup_{j=0}^{T}I^i_j,\qquad
+\sup I^i_j\le\inf I^i_{j+1}\quad(0\le j&lt;T)\]</div>
+<p>be a partition into intervals. Put</p>
+<div class="math-display">\[\begin{aligned}
+B_u &amp; =I^1_{u_1}\times I^2_{u_2}\times I^3_{u_3},
+\qquad u\in\{0,\ldots,T\}^3, \\
+\Gamma &amp; =\{(z+\delta,z-\delta,-2z)\colon z\in\mathbb{R},\ \delta\in2^\mathbb{Z}\}.
+\end{aligned}\]</div>
+<p>Then for every incomparable <span class="math-inline">\(\mathcal A\subset\{0,\ldots,T\}^3\)</span> we have</p>
+<div class="math-display">\[\#\{u\in\mathcal A\colon B_u\cap\Gamma\ne\varnothing\}
+\lesssim(1+T)\log(e+T).\]</div>
+<p><a href="source/lean/Zygmund/Specification/Lacunary.lean.html#L47">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Lacunary/PaddedCellCounts.lean.html#L15">Proof</a></p>
+<p><a id="result-iterated-log"></a>
+<a id="theorem-sharp-endpoint-for-a-lacunary-ratio"></a></p>
+<p>The resulting maximal estimate and its sharpness are stated in <a href="main-statements.html#lacunary-iterated-logarithm">A sharp iterated logarithm</a>.</p>
+<p><a id="topic-sparse-overlap-sharpness"></a></p>
+<h2 id="sharpness-of-the-sparse-overlap-estimate">Sharpness of the sparse overlap estimate</h2>
+<p>For Lebesgue measure, Rey&#39;s simplex example shows that the power <span class="math-inline">\(1/(m-1)\)</span> is sharp for sparse incomparable families. For <span class="math-inline">\(m\ge3\)</span> it is sharp even for such families contained in <span class="math-inline">\(\mathcal Z_\Phi\)</span> with <span class="math-inline">\(\Phi(k)=k_1+\cdots+k_{m-1}\)</span>.</p>
+<p><a id="result-phi-sparse-sharpness"></a>
+<a id="sharpness-for-sparse-incomparable-zygmund-families"></a>
+<a id="sharpness-for-the-classical-dyadic-zygmund-family"></a></p>
+<p><a id="theorem-sharpness-under-incomparability"></a></p>
+<h3 id="sharpness-under-incomparability">Sharpness under incomparability</h3>
 <p>Let <span class="math-inline">\(m\geq3\)</span>, <span class="math-inline">\(0&lt;\eta&lt;1\)</span>, and set</p>
 <div class="math-display">\[\Phi(k_1,\ldots,k_{m-1})=k_1+\cdots+k_{m-1}.\]</div>
-<p>For every choice of the dyadic grids, there are finite incomparable
-<span class="math-inline">\(\eta\)</span>-sparse families
+<p>There are finite incomparable <span class="math-inline">\(\eta\)</span>-sparse families
 <span class="math-inline">\(\mathcal G_N\subset\mathcal Z_\Phi\)</span>, <span class="math-inline">\(N\geq2\)</span>, with
 <span class="math-inline">\(|\mathrm{sh}(\mathcal G_N)|=1\)</span>, such that</p>
 <div class="math-display">\[\lim_{N\to\infty}
 \int_{\mathrm{sh}(\mathcal G_N)}
-\exp\!\left(c h_{\mathcal G_N}^{\beta}\right)dx
+\exp(c h_{\mathcal G_N}^{\xi})\,\mathrm{d} x
 =\infty
-\quad\text{for every }c&gt;0,\quad\beta&gt;\frac1{m-1}.\]</div>
-<p>The same sequence works for every such <span class="math-inline">\(c\)</span> and <span class="math-inline">\(\beta\)</span>.</p>
-<p>Lean: <a href="source/lean/ReyZygmund/MathlibOnly/SupportingStatements.lean.html#L324">Independent statement</a> · <a href="mathlib-only.html#sharpness-for-the-classical-dyadic-zygmund-family">Definitions</a> · <a href="source/lean/ReyZygmund/MathlibOnly/Solutions.lean.html#L94">Proof</a> · <a href="source/lean/ReyZygmund/Main/Sharpness.lean.html#L24">Theorem in the main development</a>.</p>
+\qquad\text{for every }c&gt;0,\quad\xi&gt;\frac1{m-1}.\]</div>
+<p>The same sequence works for every such <span class="math-inline">\(c\)</span> and <span class="math-inline">\(\xi\)</span>.</p>
+<p><a href="source/lean/Zygmund/Specification/WeaklyIncomparable.lean.html#L49">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/AdditiveGraphSharpness.lean.html#L13">Proof</a></p>
+<p><a id="integer-powers"></a></p>
+<h2 id="integer-powers-in-the-strong-lp-estimate">Integer powers in the strong <span class="math-inline">\(L^p\)</span> estimate</h2>
+<p><strong>Additional result.</strong> The paper mentions the integer power of the strong norm after the theorem on <a href="main-statements.html#dependent-side-estimates">several dependent sides</a>. The general statement and its proof are included here.</p>
+<p>For Lebesgue measure and every nonempty translation-invariant family <span class="math-inline">\(\mathcal E\)</span> of axis-parallel rectangles in <span class="math-inline">\(\mathbb R^m\)</span>, there is an integer <span class="math-inline">\(0\le k\le m\)</span> for which</p>
+<div class="math-display">\[\|M_{\mathcal E}\|_{L^p\to L^p}\sim_{\mathcal E}(p')^k,\qquad 1&lt;p&lt;\infty.\]</div>
+<p>The integer is determined by the side lengths. The constants in the comparison may depend on the family.</p>
+<p><a href="source/lean/Zygmund/Statements/StrongGrowth.lean.html#L21">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/IntegerPowers.lean.html#L41">Proof</a></p>
+<p>Write <span class="math-inline">\([q]=\{0,\ldots,q-1\}\)</span>. Let <span class="math-inline">\(V\subset\mathbb{Z}^m\)</span> and fix a nonempty set
+<span class="math-inline">\(A\subset\{1,\ldots,m\}\)</span> of coordinates. For nondecreasing coordinate
+labels <span class="math-inline">\(\lambda_i\colon\mathbb{Z}\to[q]\)</span>, <span class="math-inline">\(i\in A\)</span>, write</p>
+<div class="math-display">\[\lambda_A(V)=\{(\lambda_i(v_i))_{i\in A}\colon v\in V\}.\]</div>
+<p>When <span class="math-inline">\(A\)</span> consists of all <span class="math-inline">\(m\)</span> coordinates, we write <span class="math-inline">\(\lambda(V)\)</span>.
+For infinite <span class="math-inline">\(\Gamma\subset\mathbb{Z}^m\)</span>, let <span class="math-inline">\(k(\Gamma)\)</span> be the largest <span class="math-inline">\(\#A\)</span>
+such that for every <span class="math-inline">\(q\ge2\)</span> there are nondecreasing coordinate labels with</p>
+<div class="math-display">\[\lambda_A(\Gamma)=[q]^A.\]</div>
+<p>For finite <span class="math-inline">\(\Gamma\)</span> put <span class="math-inline">\(k(\Gamma)=0\)</span>.</p>
+<p><a id="lemma-counting-points-when-a-label-vector-is-missing"></a></p>
+<h3 id="counting-points-when-a-label-vector-is-missing">Counting points when a label vector is missing</h3>
+<p>Let <span class="math-inline">\(n\ge1\)</span>, <span class="math-inline">\(q\ge2\)</span> and <span class="math-inline">\(0\le k&lt;m\)</span> be integers, and let <span class="math-inline">\(V\subset[n]^m\)</span>.
+Suppose that for each set <span class="math-inline">\(A\)</span> of <span class="math-inline">\(k+1\)</span> coordinates and every choice of
+nondecreasing labels <span class="math-inline">\(\lambda_i\colon\mathbb{Z}\to[q]\)</span>, <span class="math-inline">\(i\in A\)</span>, we have</p>
+<div class="math-display">\[\lambda_A(V)\ne[q]^A.\]</div>
+<p>Then <span class="math-inline">\(\#V\lesssim_{m,q}n^k\)</span>.</p>
+<p><a href="source/lean/Zygmund/Statements/IntegerPowers.lean.html#L34">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/IntegerPowers/FiniteBlockBounds.lean.html#L128">Proof</a></p>
+<p><a id="theorem-the-strong-power-of-a-family-of-side-lengths"></a></p>
+<h3 id="the-strong-power-of-a-family-of-side-lengths">The strong power of a family of side lengths</h3>
+<p>Let <span class="math-inline">\(m\ge1\)</span>, <span class="math-inline">\(T\ge0\)</span> and <span class="math-inline">\(1&lt;p&lt;\infty\)</span>.
+For <span class="math-inline">\(\varnothing\ne\Gamma\subset\mathbb{Z}^m\)</span>, in every product dyadic grid we have</p>
+<div class="math-display">\[N_{\mathcal{D}_\Gamma}(T)\sim_\Gamma(1+T)^{k(\Gamma)},\qquad
+\|M_{\mathcal{D}_\Gamma}\|_{L^p\to L^p}\sim_\Gamma(p')^{k(\Gamma)}.\]</div>
+<p>For <span class="math-inline">\(\varnothing\ne S\subset(0,\infty)^m\)</span> and
+<span class="math-inline">\(\Gamma=\{(\lceil\log_2 s_i\rceil)_{i=1}^m\colon s\in S\}\)</span> we have</p>
+<div class="math-display">\[\|M_{\mathcal R(S)}\|_{L^p\to L^p}\sim_\Gamma(p')^{k(\Gamma)}.\]</div>
+<p><a href="source/lean/Zygmund/Statements/IntegerPowers.lean.html#L45">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/IntegerPowers.lean.html#L34">Proof</a></p>
 </main><footer>Henri Martikainen · Lean 4 and Mathlib · <a href="third-party.html">Apache-2.0 &amp; acknowledgments</a></footer></body></html>

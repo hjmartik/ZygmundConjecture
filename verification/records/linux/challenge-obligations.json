@@ -1,0 +1,1106 @@
+{
+  "ZygmundChecked.AdditiveGraphSparseSharpness": {
+    "column": 15,
+    "line": 16
+  },
+  "ZygmundChecked.ClassicalSparseOverlap": {
+    "column": 15,
+    "line": 18
+  },
+  "ZygmundChecked.ClassicalStrongMaximalBounds": {
+    "column": 15,
+    "line": 20
+  },
+  "ZygmundChecked.CommonPatternLabelCount": {
+    "column": 15,
+    "line": 22
+  },
+  "ZygmundChecked.ContainmentClassRelations": {
+    "column": 15,
+    "line": 24
+  },
+  "ZygmundChecked.ContinuousFixedSideProjectionSharpness": {
+    "column": 15,
+    "line": 26
+  },
+  "ZygmundChecked.ContinuousIndependentSideCountingEndpoint": {
+    "column": 15,
+    "line": 28
+  },
+  "ZygmundChecked.ContinuousIndependentSideEndpoint": {
+    "column": 15,
+    "line": 30
+  },
+  "ZygmundChecked.ContinuousProjectionStrong": {
+    "column": 15,
+    "line": 32
+  },
+  "ZygmundChecked.ContinuousSliceWeightBounds": {
+    "column": 15,
+    "line": 34
+  },
+  "ZygmundChecked.ContinuousSoriaExamples": {
+    "column": 15,
+    "line": 36
+  },
+  "ZygmundChecked.ContinuousSoriaIndependentExamples": {
+    "column": 15,
+    "line": 38
+  },
+  "ZygmundChecked.ContinuousTransfer": {
+    "column": 15,
+    "line": 40
+  },
+  "ZygmundChecked.ContinuousTransfer.strong": {
+    "column": 15,
+    "line": 42
+  },
+  "ZygmundChecked.ContinuousTwoCoordinateEndpoint": {
+    "column": 15,
+    "line": 44
+  },
+  "ZygmundChecked.CoordinateAntitone": {
+    "column": 15,
+    "line": 46
+  },
+  "ZygmundChecked.CoordinateMonotone": {
+    "column": 15,
+    "line": 48
+  },
+  "ZygmundChecked.CountingLevelDecomposition": {
+    "column": 15,
+    "line": 50
+  },
+  "ZygmundChecked.Density.ComparableLabelLoss": {
+    "column": 15,
+    "line": 52
+  },
+  "ZygmundChecked.Density.FibreLabelsAndParents": {
+    "column": 15,
+    "line": 54
+  },
+  "ZygmundChecked.Density.FibreLabelsMeasurable": {
+    "column": 15,
+    "line": 56
+  },
+  "ZygmundChecked.Density.FibreUpperComparison": {
+    "column": 15,
+    "line": 58
+  },
+  "ZygmundChecked.Density.IntegratedFibreLabelTail": {
+    "column": 15,
+    "line": 60
+  },
+  "ZygmundChecked.Density.RectangularShadowFibreBound": {
+    "column": 15,
+    "line": 62
+  },
+  "ZygmundChecked.Density.RectangularWeightOnEachFibre": {
+    "column": 15,
+    "line": 64
+  },
+  "ZygmundChecked.Density.StoppingForestProperties": {
+    "column": 15,
+    "line": 66
+  },
+  "ZygmundChecked.Density.StoppingOverlapTail": {
+    "column": 15,
+    "line": 68
+  },
+  "ZygmundChecked.Density.competitorIntersections": {
+    "column": 15,
+    "line": 70
+  },
+  "ZygmundChecked.Density.fibreDensityGoodSet": {
+    "column": 15,
+    "line": 72
+  },
+  "ZygmundChecked.Density.fibreMeasure": {
+    "column": 15,
+    "line": 74
+  },
+  "ZygmundChecked.Density.fibreSet": {
+    "column": 15,
+    "line": 76
+  },
+  "ZygmundChecked.Density.generation": {
+    "column": 15,
+    "line": 78
+  },
+  "ZygmundChecked.Density.manyComparableLabels": {
+    "column": 15,
+    "line": 80
+  },
+  "ZygmundChecked.Density.rectangleLabel": {
+    "column": 15,
+    "line": 82
+  },
+  "ZygmundChecked.Density.rectangleStoppingParent": {
+    "column": 15,
+    "line": 84
+  },
+  "ZygmundChecked.Density.stoppingChildren": {
+    "column": 15,
+    "line": 86
+  },
+  "ZygmundChecked.Density.stoppingOverlap": {
+    "column": 15,
+    "line": 88
+  },
+  "ZygmundChecked.Density.stoppingParent": {
+    "column": 15,
+    "line": 90
+  },
+  "ZygmundChecked.Density.stops": {
+    "column": 15,
+    "line": 92
+  },
+  "ZygmundChecked.DyadicFullGridSliceL2": {
+    "column": 15,
+    "line": 94
+  },
+  "ZygmundChecked.DyadicGraphSlicingEndpoint": {
+    "column": 15,
+    "line": 96
+  },
+  "ZygmundChecked.DyadicProjectionStrong": {
+    "column": 15,
+    "line": 98
+  },
+  "ZygmundChecked.DyadicTwoCoordinateEndpoint": {
+    "column": 15,
+    "line": 100
+  },
+  "ZygmundChecked.EndpointEstimate": {
+    "column": 15,
+    "line": 102
+  },
+  "ZygmundChecked.EndpointToStrong": {
+    "column": 15,
+    "line": 104
+  },
+  "ZygmundChecked.ExcludesContainmentPattern": {
+    "column": 15,
+    "line": 106
+  },
+  "ZygmundChecked.ExclusionReverses": {
+    "column": 15,
+    "line": 108
+  },
+  "ZygmundChecked.FamilyDoubling": {
+    "column": 15,
+    "line": 110
+  },
+  "ZygmundChecked.FamilyRealizes": {
+    "column": 15,
+    "line": 112
+  },
+  "ZygmundChecked.FiniteCoordinateSeparators": {
+    "column": 15,
+    "line": 114
+  },
+  "ZygmundChecked.FiniteRectanglesCommonPoint": {
+    "column": 15,
+    "line": 116
+  },
+  "ZygmundChecked.FiveSideEndpointExamples": {
+    "column": 15,
+    "line": 118
+  },
+  "ZygmundChecked.FixedFamilyFiniteReduction": {
+    "column": 15,
+    "line": 120
+  },
+  "ZygmundChecked.FixedFamilyOptimalPowers": {
+    "column": 15,
+    "line": 122
+  },
+  "ZygmundChecked.FixedRectangleFamily": {
+    "column": 15,
+    "line": 124
+  },
+  "ZygmundChecked.FixedSideProjectionSharpness": {
+    "column": 15,
+    "line": 126
+  },
+  "ZygmundChecked.FreeSideLowerBounds.continuous": {
+    "column": 15,
+    "line": 128
+  },
+  "ZygmundChecked.FullVolumeOneBenchmark": {
+    "column": 15,
+    "line": 130
+  },
+  "ZygmundChecked.GraphSideLengthExclusion": {
+    "column": 15,
+    "line": 132
+  },
+  "ZygmundChecked.GreedySliceSelection": {
+    "column": 15,
+    "line": 134
+  },
+  "ZygmundChecked.HalfOpenGrid": {
+    "column": 15,
+    "line": 136
+  },
+  "ZygmundChecked.HalfSparseExponential": {
+    "column": 15,
+    "line": 138
+  },
+  "ZygmundChecked.HaloBound": {
+    "column": 15,
+    "line": 140
+  },
+  "ZygmundChecked.HaloFromL2": {
+    "column": 15,
+    "line": 142
+  },
+  "ZygmundChecked.Incomparable": {
+    "column": 15,
+    "line": 144
+  },
+  "ZygmundChecked.IndependentFactorEndpoint": {
+    "column": 15,
+    "line": 146
+  },
+  "ZygmundChecked.IndependentSideWidthCount": {
+    "column": 15,
+    "line": 148
+  },
+  "ZygmundChecked.IntersectionsDetermineScaleSigns": {
+    "column": 15,
+    "line": 150
+  },
+  "ZygmundChecked.IsMixedPattern": {
+    "column": 15,
+    "line": 152
+  },
+  "ZygmundChecked.IsPatternOn": {
+    "column": 15,
+    "line": 154
+  },
+  "ZygmundChecked.IteratedLogDoubling": {
+    "column": 15,
+    "line": 156
+  },
+  "ZygmundChecked.LabelCountComparison": {
+    "column": 15,
+    "line": 158
+  },
+  "ZygmundChecked.LabelCountRescaling": {
+    "column": 15,
+    "line": 160
+  },
+  "ZygmundChecked.LabelCounts.AdmissiblePairwiseLabels": {
+    "column": 15,
+    "line": 162
+  },
+  "ZygmundChecked.LabelCounts.labelImage": {
+    "column": 15,
+    "line": 164
+  },
+  "ZygmundChecked.LabelCounts.labelVector": {
+    "column": 15,
+    "line": 166
+  },
+  "ZygmundChecked.LabelVectorsInheritExclusions": {
+    "column": 15,
+    "line": 168
+  },
+  "ZygmundChecked.LacunaryCellCount": {
+    "column": 15,
+    "line": 170
+  },
+  "ZygmundChecked.LacunaryCornerTest": {
+    "column": 15,
+    "line": 172
+  },
+  "ZygmundChecked.LacunaryDistanceCases": {
+    "column": 15,
+    "line": 174
+  },
+  "ZygmundChecked.LacunaryDistanceCrossings": {
+    "column": 15,
+    "line": 176
+  },
+  "ZygmundChecked.LacunaryDyadicEndpoint": {
+    "column": 15,
+    "line": 178
+  },
+  "ZygmundChecked.LacunaryLocalCellCount": {
+    "column": 15,
+    "line": 180
+  },
+  "ZygmundChecked.LacunaryRoundedWidth": {
+    "column": 15,
+    "line": 182
+  },
+  "ZygmundChecked.LacunarySharpnessExtended": {
+    "column": 15,
+    "line": 184
+  },
+  "ZygmundChecked.LacunarySideLengthGeometry": {
+    "column": 15,
+    "line": 186
+  },
+  "ZygmundChecked.LacunaryWindowSelection": {
+    "column": 15,
+    "line": 188
+  },
+  "ZygmundChecked.LebesgueLocalWidthOverlap": {
+    "column": 15,
+    "line": 190
+  },
+  "ZygmundChecked.LebesgueReyMaximalAndSparseOverlap.overlapSharp": {
+    "column": 15,
+    "line": 380
+  },
+  "ZygmundChecked.LebesgueReyMaximalAndSparseOverlap.strongSharp": {
+    "column": 15,
+    "line": 382
+  },
+  "ZygmundChecked.LocalOverlapToMoments": {
+    "column": 15,
+    "line": 192
+  },
+  "ZygmundChecked.LocalSparseOverlap": {
+    "column": 15,
+    "line": 194
+  },
+  "ZygmundChecked.LocalWidthOverlap": {
+    "column": 15,
+    "line": 196
+  },
+  "ZygmundChecked.Martingale.AverageOfDifference": {
+    "column": 15,
+    "line": 198
+  },
+  "ZygmundChecked.Martingale.AveragingFamilyGeometry": {
+    "column": 15,
+    "line": 200
+  },
+  "ZygmundChecked.Martingale.AveragingRectangleContainment": {
+    "column": 15,
+    "line": 202
+  },
+  "ZygmundChecked.Martingale.AveragingRectanglesDescription": {
+    "column": 15,
+    "line": 204
+  },
+  "ZygmundChecked.Martingale.ConstantOnBottomRectangles": {
+    "column": 15,
+    "line": 206
+  },
+  "ZygmundChecked.Martingale.CrossAverageDenominator": {
+    "column": 15,
+    "line": 208
+  },
+  "ZygmundChecked.Martingale.CrossPartitionCovers": {
+    "column": 15,
+    "line": 210
+  },
+  "ZygmundChecked.Martingale.FiniteMaximalEstimate": {
+    "column": 15,
+    "line": 212
+  },
+  "ZygmundChecked.Martingale.FiniteTestFunction": {
+    "column": 15,
+    "line": 214
+  },
+  "ZygmundChecked.Martingale.IsFiniteTop": {
+    "column": 15,
+    "line": 216
+  },
+  "ZygmundChecked.Martingale.MaximalSquareFunctionEstimate": {
+    "column": 15,
+    "line": 218
+  },
+  "ZygmundChecked.Martingale.MaximalSquareFunctionReduction": {
+    "column": 15,
+    "line": 220
+  },
+  "ZygmundChecked.Martingale.OrdinaryProductMaximalEstimate": {
+    "column": 15,
+    "line": 222
+  },
+  "ZygmundChecked.Martingale.OrthogonalDifferences": {
+    "column": 15,
+    "line": 224
+  },
+  "ZygmundChecked.Martingale.ProductWeightedSquareFunctionEstimate": {
+    "column": 15,
+    "line": 226
+  },
+  "ZygmundChecked.Martingale.ProjectedMaximalEstimate": {
+    "column": 15,
+    "line": 228
+  },
+  "ZygmundChecked.Martingale.ProjectedSquareFunctionEstimate": {
+    "column": 15,
+    "line": 230
+  },
+  "ZygmundChecked.Martingale.ProjectionDifferences": {
+    "column": 15,
+    "line": 232
+  },
+  "ZygmundChecked.Martingale.ProjectionFullSum": {
+    "column": 15,
+    "line": 234
+  },
+  "ZygmundChecked.Martingale.ProjectionPartialAverages": {
+    "column": 15,
+    "line": 236
+  },
+  "ZygmundChecked.Martingale.ProjectionPreservesAverages": {
+    "column": 15,
+    "line": 238
+  },
+  "ZygmundChecked.Martingale.ProjectionProperties": {
+    "column": 15,
+    "line": 240
+  },
+  "ZygmundChecked.Martingale.RepresentationOfAverages": {
+    "column": 15,
+    "line": 242
+  },
+  "ZygmundChecked.Martingale.ScalarEstimate": {
+    "column": 15,
+    "line": 244
+  },
+  "ZygmundChecked.Martingale.WeightedSquareFunctionEstimate": {
+    "column": 15,
+    "line": 246
+  },
+  "ZygmundChecked.Martingale.averagingRectangles": {
+    "column": 15,
+    "line": 248
+  },
+  "ZygmundChecked.Martingale.combinedSquareFunction": {
+    "column": 15,
+    "line": 250
+  },
+  "ZygmundChecked.Martingale.coordinateAverage": {
+    "column": 15,
+    "line": 252
+  },
+  "ZygmundChecked.Martingale.coordinateDifference": {
+    "column": 15,
+    "line": 254
+  },
+  "ZygmundChecked.Martingale.crossAverage": {
+    "column": 15,
+    "line": 256
+  },
+  "ZygmundChecked.Martingale.crossCandidates": {
+    "column": 15,
+    "line": 258
+  },
+  "ZygmundChecked.Martingale.crossPartition": {
+    "column": 15,
+    "line": 260
+  },
+  "ZygmundChecked.Martingale.finiteRectangles": {
+    "column": 15,
+    "line": 262
+  },
+  "ZygmundChecked.Martingale.fullAverage": {
+    "column": 15,
+    "line": 264
+  },
+  "ZygmundChecked.Martingale.fullDifference": {
+    "column": 15,
+    "line": 266
+  },
+  "ZygmundChecked.Martingale.partialSquareFunction": {
+    "column": 15,
+    "line": 268
+  },
+  "ZygmundChecked.Martingale.squareFunction": {
+    "column": 15,
+    "line": 270
+  },
+  "ZygmundChecked.MixedSignSmallOverlap": {
+    "column": 15,
+    "line": 272
+  },
+  "ZygmundChecked.MixedSignWidthLabelBound": {
+    "column": 15,
+    "line": 274
+  },
+  "ZygmundChecked.MomentsAndExponentialIntegrability": {
+    "column": 15,
+    "line": 276
+  },
+  "ZygmundChecked.MonomialExclusions": {
+    "column": 15,
+    "line": 278
+  },
+  "ZygmundChecked.MonomialMaximalBounds": {
+    "column": 15,
+    "line": 280
+  },
+  "ZygmundChecked.MonomialSideSharpness": {
+    "column": 15,
+    "line": 282
+  },
+  "ZygmundChecked.MonotoneGraphExcludesPattern": {
+    "column": 15,
+    "line": 284
+  },
+  "ZygmundChecked.MonotoneLabelsToIntervalCells": {
+    "column": 15,
+    "line": 286
+  },
+  "ZygmundChecked.OpenClosedMaximalAgreement": {
+    "column": 15,
+    "line": 288
+  },
+  "ZygmundChecked.OrderedCoordinatePairBounds": {
+    "column": 15,
+    "line": 290
+  },
+  "ZygmundChecked.OrderedSliceSelection": {
+    "column": 15,
+    "line": 292
+  },
+  "ZygmundChecked.OrderedSparseSelection": {
+    "column": 15,
+    "line": 294
+  },
+  "ZygmundChecked.OrdinaryDyadicEndpoint": {
+    "column": 15,
+    "line": 296
+  },
+  "ZygmundChecked.OrdinarySmallOverlapSharpPower": {
+    "column": 15,
+    "line": 298
+  },
+  "ZygmundChecked.OriginalSoriaSideLengths": {
+    "column": 15,
+    "line": 300
+  },
+  "ZygmundChecked.Point": {
+    "column": 15,
+    "line": 302
+  },
+  "ZygmundChecked.PositiveMonomialOrder": {
+    "column": 15,
+    "line": 304
+  },
+  "ZygmundChecked.PrescribedDyadicCover": {
+    "column": 15,
+    "line": 306
+  },
+  "ZygmundChecked.ProjectionLabelCount": {
+    "column": 15,
+    "line": 308
+  },
+  "ZygmundChecked.ReciprocalPairEndpoint": {
+    "column": 15,
+    "line": 310
+  },
+  "ZygmundChecked.Rectangle": {
+    "column": 15,
+    "line": 312
+  },
+  "ZygmundChecked.RectangularAInfty": {
+    "column": 15,
+    "line": 314
+  },
+  "ZygmundChecked.RectangularAp": {
+    "column": 15,
+    "line": 316
+  },
+  "ZygmundChecked.RectangularDensityComparison": {
+    "column": 15,
+    "line": 318
+  },
+  "ZygmundChecked.RectangularWeightFamilyDoubling": {
+    "column": 15,
+    "line": 320
+  },
+  "ZygmundChecked.RetainedPiecesIntegral": {
+    "column": 15,
+    "line": 322
+  },
+  "ZygmundChecked.RoundedFamilyExcludesPatterns": {
+    "column": 15,
+    "line": 324
+  },
+  "ZygmundChecked.RoundedIndependentSideCount": {
+    "column": 15,
+    "line": 326
+  },
+  "ZygmundChecked.RoundedOrderedPairLabelBound": {
+    "column": 15,
+    "line": 328
+  },
+  "ZygmundChecked.RoundedScaleBounds": {
+    "column": 15,
+    "line": 330
+  },
+  "ZygmundChecked.SelectedOverlapPairing": {
+    "column": 15,
+    "line": 332
+  },
+  "ZygmundChecked.SelectedSliceEndpoint": {
+    "column": 15,
+    "line": 334
+  },
+  "ZygmundChecked.SelectedSliceSparse": {
+    "column": 15,
+    "line": 336
+  },
+  "ZygmundChecked.SetSparse": {
+    "column": 15,
+    "line": 338
+  },
+  "ZygmundChecked.SideLengthMap": {
+    "column": 15,
+    "line": 340
+  },
+  "ZygmundChecked.SignedClassSharpPowers": {
+    "column": 15,
+    "line": 342
+  },
+  "ZygmundChecked.SignedDistinctLabelBound": {
+    "column": 15,
+    "line": 344
+  },
+  "ZygmundChecked.SignedWeaklyIncomparable": {
+    "column": 15,
+    "line": 346
+  },
+  "ZygmundChecked.SingletonSignedEndpoint": {
+    "column": 15,
+    "line": 348
+  },
+  "ZygmundChecked.SingletonSignedSparseOverlap": {
+    "column": 15,
+    "line": 350
+  },
+  "ZygmundChecked.SliceApBoundAt": {
+    "column": 15,
+    "line": 352
+  },
+  "ZygmundChecked.SmallMutualOverlap": {
+    "column": 15,
+    "line": 354
+  },
+  "ZygmundChecked.SmallMutualOverlapSelection": {
+    "column": 15,
+    "line": 356
+  },
+  "ZygmundChecked.SoriaCountLowerBound": {
+    "column": 15,
+    "line": 358
+  },
+  "ZygmundChecked.SoriaCounterexampleUpper": {
+    "column": 15,
+    "line": 360
+  },
+  "ZygmundChecked.SoriaSuccessiveRealizations": {
+    "column": 15,
+    "line": 362
+  },
+  "ZygmundChecked.SparseOverlapToEndpoint": {
+    "column": 15,
+    "line": 364
+  },
+  "ZygmundChecked.SparseOverlapToStrong": {
+    "column": 15,
+    "line": 366
+  },
+  "ZygmundChecked.Statements.CompressDyadicLabels": {
+    "column": 15,
+    "line": 394
+  },
+  "ZygmundChecked.Statements.ContinuousSeparatelyMonotoneMaximalBounds": {
+    "column": 15,
+    "line": 430
+  },
+  "ZygmundChecked.Statements.CoordinateHalfRetention": {
+    "column": 15,
+    "line": 396
+  },
+  "ZygmundChecked.Statements.CoordinatewiseNondecreasingEndpoint": {
+    "column": 15,
+    "line": 480
+  },
+  "ZygmundChecked.Statements.DependentSideMaximalBounds": {
+    "column": 15,
+    "line": 462
+  },
+  "ZygmundChecked.Statements.DependentSideMaximalBounds.successive": {
+    "column": 15,
+    "line": 464
+  },
+  "ZygmundChecked.Statements.DependentSideMaximalBounds.successiveSharpness": {
+    "column": 15,
+    "line": 466
+  },
+  "ZygmundChecked.Statements.DyadicEndpointBySlicing": {
+    "column": 15,
+    "line": 434
+  },
+  "ZygmundChecked.Statements.DyadicFreeSideLowerBounds": {
+    "column": 15,
+    "line": 400
+  },
+  "ZygmundChecked.Statements.DyadicLabelRootBound": {
+    "column": 15,
+    "line": 402
+  },
+  "ZygmundChecked.Statements.DyadicProductTest": {
+    "column": 15,
+    "line": 404
+  },
+  "ZygmundChecked.Statements.DyadicSoriaExample": {
+    "column": 15,
+    "line": 406
+  },
+  "ZygmundChecked.Statements.DyadicZygmundEndpoint": {
+    "column": 15,
+    "line": 444
+  },
+  "ZygmundChecked.Statements.IntegerPowers.MissingLabelBound": {
+    "column": 15,
+    "line": 410
+  },
+  "ZygmundChecked.Statements.IntegerPowers.SideLengthPowerTheorem": {
+    "column": 15,
+    "line": 412
+  },
+  "ZygmundChecked.Statements.IntegerStrongGrowth": {
+    "column": 15,
+    "line": 414
+  },
+  "ZygmundChecked.Statements.LabelCountGrowth": {
+    "column": 15,
+    "line": 416
+  },
+  "ZygmundChecked.Statements.LacunaryIteratedLogarithmAndStrongBounds": {
+    "column": 15,
+    "line": 422
+  },
+  "ZygmundChecked.Statements.LacunaryLabelConstruction": {
+    "column": 15,
+    "line": 418
+  },
+  "ZygmundChecked.Statements.LacunaryQuadraticLabelCount": {
+    "column": 15,
+    "line": 420
+  },
+  "ZygmundChecked.Statements.LacunaryVolumeOneMaximalBounds": {
+    "column": 15,
+    "line": 468
+  },
+  "ZygmundChecked.Statements.LacunaryVolumeOneMaximalBounds.strongLower": {
+    "column": 15,
+    "line": 470
+  },
+  "ZygmundChecked.Statements.LacunaryVolumeOneMaximalBounds.upper": {
+    "column": 15,
+    "line": 472
+  },
+  "ZygmundChecked.Statements.LacunaryVolumeOneMaximalBounds.youngLower": {
+    "column": 15,
+    "line": 474
+  },
+  "ZygmundChecked.Statements.LastNegativeSignDyadicEndpoint": {
+    "column": 15,
+    "line": 408
+  },
+  "ZygmundChecked.Statements.MaximalBoundsFromLabelCounts": {
+    "column": 15,
+    "line": 424
+  },
+  "ZygmundChecked.Statements.MaximalCountingPrinciple": {
+    "column": 15,
+    "line": 456
+  },
+  "ZygmundChecked.Statements.MaximalCountingPrinciple.lower": {
+    "column": 15,
+    "line": 458
+  },
+  "ZygmundChecked.Statements.MaximalCountingPrinciple.upper": {
+    "column": 15,
+    "line": 460
+  },
+  "ZygmundChecked.Statements.MinimumCoordinateLabelBound": {
+    "column": 15,
+    "line": 426
+  },
+  "ZygmundChecked.Statements.ReyMaximalAndSparseOverlap": {
+    "column": 15,
+    "line": 446
+  },
+  "ZygmundChecked.Statements.SeparatelyMonotoneMaximalBounds": {
+    "column": 15,
+    "line": 448
+  },
+  "ZygmundChecked.Statements.SeparatelyMonotoneMaximalBounds.endpointSharp": {
+    "column": 15,
+    "line": 450
+  },
+  "ZygmundChecked.Statements.SignedDyadicMaximalBounds": {
+    "column": 15,
+    "line": 452
+  },
+  "ZygmundChecked.Statements.SignedDyadicMaximalBounds.ordinaryObstruction": {
+    "column": 15,
+    "line": 454
+  },
+  "ZygmundChecked.Statements.SignedWeaklyIncomparableMaximalBounds": {
+    "column": 15,
+    "line": 432
+  },
+  "ZygmundChecked.Statements.SingletonSignDyadicEndpoint": {
+    "column": 15,
+    "line": 442
+  },
+  "ZygmundChecked.Statements.SuccessiveAndMonomialSideMaximalBounds": {
+    "column": 15,
+    "line": 398
+  },
+  "ZygmundChecked.Statements.UniformExclusionCounts": {
+    "column": 15,
+    "line": 476
+  },
+  "ZygmundChecked.Statements.WeaklyIncomparableMaximalAndSparseOverlap": {
+    "column": 15,
+    "line": 428
+  },
+  "ZygmundChecked.Statements.WeightedSignedMaximal": {
+    "column": 15,
+    "line": 478
+  },
+  "ZygmundChecked.Statements.ZygmundConjecture": {
+    "column": 15,
+    "line": 436
+  },
+  "ZygmundChecked.Statements.ZygmundConjecture.endpoint": {
+    "column": 15,
+    "line": 438
+  },
+  "ZygmundChecked.Statements.ZygmundConjecture.sharpness": {
+    "column": 15,
+    "line": 440
+  },
+  "ZygmundChecked.StrictLabelsGiveContainment": {
+    "column": 15,
+    "line": 368
+  },
+  "ZygmundChecked.StrongEstimate": {
+    "column": 15,
+    "line": 370
+  },
+  "ZygmundChecked.StrongToSparseOverlap": {
+    "column": 15,
+    "line": 372
+  },
+  "ZygmundChecked.SuccessiveSideExclusions": {
+    "column": 15,
+    "line": 374
+  },
+  "ZygmundChecked.SuccessiveSideMaximalBounds": {
+    "column": 15,
+    "line": 376
+  },
+  "ZygmundChecked.SuccessiveSideSharpness": {
+    "column": 15,
+    "line": 378
+  },
+  "ZygmundChecked.ThreeFreeMonomialPatterns": {
+    "column": 15,
+    "line": 384
+  },
+  "ZygmundChecked.ThreeFreeMonomialStrongBound": {
+    "column": 15,
+    "line": 386
+  },
+  "ZygmundChecked.TuplesExclude": {
+    "column": 15,
+    "line": 388
+  },
+  "ZygmundChecked.TwoCoordinateDyadicProjection": {
+    "column": 15,
+    "line": 390
+  },
+  "ZygmundChecked.TwoCoordinateLabelCount": {
+    "column": 15,
+    "line": 392
+  },
+  "ZygmundChecked.VolumeOneRectangles": {
+    "column": 15,
+    "line": 482
+  },
+  "ZygmundChecked.WeakIncomparabilityOfSlices": {
+    "column": 15,
+    "line": 484
+  },
+  "ZygmundChecked.WeaklyIncomparable": {
+    "column": 15,
+    "line": 486
+  },
+  "ZygmundChecked.WeaklyIncomparableMaximalEstimate": {
+    "column": 15,
+    "line": 488
+  },
+  "ZygmundChecked.WeaklyIncomparableOverlap": {
+    "column": 15,
+    "line": 490
+  },
+  "ZygmundChecked.WeaklyIncomparableWithMixedSigns": {
+    "column": 15,
+    "line": 492
+  },
+  "ZygmundChecked.WeightedFullGridEndpoint": {
+    "column": 15,
+    "line": 494
+  },
+  "ZygmundChecked.WeightedMaximalComparison": {
+    "column": 15,
+    "line": 496
+  },
+  "ZygmundChecked.WeightedMaximalTransfer": {
+    "column": 15,
+    "line": 498
+  },
+  "ZygmundChecked.WeightedMixedSignDyadicEndpoint": {
+    "column": 15,
+    "line": 500
+  },
+  "ZygmundChecked.WeightedMonotoneBounds": {
+    "column": 15,
+    "line": 502
+  },
+  "ZygmundChecked.WeightedMonotoneDyadicCountingEndpoint": {
+    "column": 15,
+    "line": 504
+  },
+  "ZygmundChecked.WeightedNonincreasingEndpoint": {
+    "column": 15,
+    "line": 506
+  },
+  "ZygmundChecked.WeightedWeaklyIncomparableMaximal": {
+    "column": 15,
+    "line": 508
+  },
+  "ZygmundChecked.cubeIco": {
+    "column": 15,
+    "line": 510
+  },
+  "ZygmundChecked.cubeRectangles": {
+    "column": 15,
+    "line": 512
+  },
+  "ZygmundChecked.densityMassSum": {
+    "column": 15,
+    "line": 514
+  },
+  "ZygmundChecked.densitySubfamily": {
+    "column": 15,
+    "line": 516
+  },
+  "ZygmundChecked.distinctCount": {
+    "column": 15,
+    "line": 518
+  },
+  "ZygmundChecked.dyadicScaleRectangles": {
+    "column": 15,
+    "line": 520
+  },
+  "ZygmundChecked.dyadicZygmundRectangles": {
+    "column": 15,
+    "line": 522
+  },
+  "ZygmundChecked.graphSideLengths": {
+    "column": 15,
+    "line": 524
+  },
+  "ZygmundChecked.gridChildren": {
+    "column": 15,
+    "line": 526
+  },
+  "ZygmundChecked.lacunaryLogLines": {
+    "column": 15,
+    "line": 528
+  },
+  "ZygmundChecked.lacunaryLogScales": {
+    "column": 15,
+    "line": 530
+  },
+  "ZygmundChecked.openRectangle": {
+    "column": 15,
+    "line": 532
+  },
+  "ZygmundChecked.rectangleChildren": {
+    "column": 15,
+    "line": 534
+  },
+  "ZygmundChecked.rectangleIco": {
+    "column": 15,
+    "line": 536
+  },
+  "ZygmundChecked.roundedRectangles": {
+    "column": 15,
+    "line": 538
+  },
+  "ZygmundChecked.rounding": {
+    "column": 15,
+    "line": 540
+  },
+  "ZygmundChecked.scaleRectangles": {
+    "column": 15,
+    "line": 542
+  },
+  "ZygmundChecked.setAverage": {
+    "column": 15,
+    "line": 544
+  },
+  "ZygmundChecked.setAverageMaximal": {
+    "column": 15,
+    "line": 546
+  },
+  "ZygmundChecked.setOverlap": {
+    "column": 15,
+    "line": 548
+  },
+  "ZygmundChecked.setShadow": {
+    "column": 15,
+    "line": 550
+  },
+  "ZygmundChecked.sliceFamilyIco": {
+    "column": 15,
+    "line": 552
+  },
+  "ZygmundChecked.sliceMeasure": {
+    "column": 15,
+    "line": 554
+  },
+  "ZygmundChecked.standardVolumeOneGraph": {
+    "column": 15,
+    "line": 556
+  },
+  "ZygmundChecked.volumeOneDyadicRectangles": {
+    "column": 15,
+    "line": 558
+  },
+  "ZygmundChecked.volumeOneOpenRectangles": {
+    "column": 15,
+    "line": 560
+  },
+  "ZygmundChecked.volumeOneScaleMap": {
+    "column": 15,
+    "line": 562
+  },
+  "ZygmundChecked.widthCount": {
+    "column": 15,
+    "line": 564
+  },
+  "ZygmundChecked.zygmundRectangles": {
+    "column": 15,
+    "line": 566
+  }
+}

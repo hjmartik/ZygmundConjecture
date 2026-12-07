@@ -1,88 +1,23 @@
-name = "rey_zygmund_v3"
+name = "zygmund"
 version = "0.1.0"
-defaultTargets = ["ReyZygmund.MainResults"]
+defaultTargets = ["Zygmund"]
+packagesDir = ".lake/packages"
+buildDir = ".lake/build"
 
 [leanOptions]
 autoImplicit = false
 
-# Pinned archive at SOURCE_LOCK.json; not a floating/local development dependency.
-# Run python3 -I -B tools/dependencies.py fetch from the repository root for the pinned sources.
 [[require]]
 name = "mathlib"
-path = ".lake/packages/mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
-name = "ReyZygmund"
+name = "Zygmund"
+roots = ["Zygmund"]
+globs = ["Zygmund", "Zygmund.+"]
 
 [[lean_lib]]
-name = "Solution"
-
-[[lean_lib]]
-name = "Challenge1"
-
-[[lean_lib]]
-name = "Challenge2"
-
-[[lean_lib]]
-name = "Challenge3"
-
-[[lean_lib]]
-name = "Challenge4"
-
-[[lean_lib]]
-name = "Challenge5"
-
-[[lean_lib]]
-name = "Challenge6"
-
-[[lean_lib]]
-name = "Challenge7"
-
-[[lean_lib]]
-name = "Challenge8"
-
-[[lean_lib]]
-name = "Challenge9"
-
-[[lean_lib]]
-name = "Challenge10"
-
-[[lean_lib]]
-name = "Challenge11"
-
-[[lean_lib]]
-name = "Challenge12"
-
-[[lean_lib]]
-name = "Challenge13"
-
-[[lean_lib]]
-name = "Challenge14"
-
-[[lean_lib]]
-name = "Challenge15"
-
-[[lean_lib]]
-name = "Challenge16"
-
-[[lean_lib]]
-name = "Challenge17"
-
-[[lean_lib]]
-name = "Challenge18"
-
-[[lean_lib]]
-name = "Challenge19"
-
-[[lean_lib]]
-name = "Challenge20"
-
-[[lean_lib]]
-name = "Challenge21"
-
-[[lean_lib]]
-name = "Challenge22"
-
-[[lean_lib]]
-name = "Verification"
-globs = ["Verification.+"]
+name = "ZygmundExamples"
+roots = ["ZygmundExamples"]
+globs = ["ZygmundExamples", "ZygmundExamples.+"]

@@ -8,15 +8,15 @@
 </head><body><header><nav aria-label="Main navigation">
 <a href="index.html">Overview</a><a href="main-statements.html">Main theorems</a>
 <a href="supporting-statements.html">Supporting results</a>
-<a href="mathlib-only.html">Specification and definitions</a>
-<a href="verifying.html">Verification</a><a href="https://arxiv.org/abs/2609.23895">Paper ↗</a>
+<a href="definitions.html">Reading the Lean definitions</a>
+<a href="verifying.html">Verification</a>
 </nav></header><main><h1 id="third-party-sources-and-acknowledgments">Third-party sources and acknowledgments</h1>
 <h2 id="mathlib-dependency-and-adapted-helpers">Mathlib: dependency and adapted helpers</h2>
 <p>This formalization uses Lean and Mathlib. Ordinary imports of their declarations
 are distinct from the source adaptation below. Preserve the upstream licenses
 and notices when redistributing dependency sources.</p>
 <p>The private partial-integral helpers in
-<a href="source/lean/ReyZygmund/Geometry/ProductMean.lean.html">Geometry/ProductMean.lean</a> adapt the
+<a href="source/lean/Zygmund/DyadicGeometry/ProductMean.lean.html">DyadicGeometry/ProductMean.lean</a> adapt the
 finite-product decomposition in Mathlib&#39;s
 <a href="https://github.com/leanprover-community/mathlib4/blob/5ed2965256430c3649e86755f9576b54eca72435/Mathlib/MeasureTheory/Integral/Marginal.lean">MeasureTheory/Integral/Marginal.lean</a>,
 especially <code>lmarginal_singleton</code>, <code>lmarginal_union</code> and <code>lmarginal_insert</code>.</p>
@@ -33,7 +33,7 @@ the exact upstream revision and the modification summary. A verbatim copy of
 Mathlib&#39;s license is included in <a href="files/lean/LICENSES/Apache-2.0.txt">LICENSES/Apache-2.0.txt</a>.</p>
 <h2 id="carleson-proof-pattern-acknowledgment">Carleson: proof-pattern acknowledgment</h2>
 <p>The finite maximal-cube selection argument in
-<a href="source/lean/ReyZygmund/Geometry/FinitePartition.lean.html">Geometry/FinitePartition.lean</a> was
+<a href="source/lean/Zygmund/DyadicGeometry/FinitePartition.lean.html">DyadicGeometry/FinitePartition.lean</a> was
 informed by <code>Grid.maxCubes</code>, <code>exists_maximal_supercube</code> and
 <code>maxCubes_pairwiseDisjoint</code> in the Carleson project&#39;s
 <a href="https://github.com/fpvandoorn/carleson/blob/affd6dda5d4b97ef2ca68148a5bd5c906d828a6c/Carleson/GridStructure.lean">GridStructure.lean</a>.

@@ -19,8 +19,10 @@ fs.mkdirSync(out, {recursive:true});
 const pages = new Map([
   ['README.md', 'index.html'], ['MAIN-STATEMENTS.md', 'main-statements.html'],
   ['SUPPORTING-STATEMENTS.md', 'supporting-statements.html'],
-  ['lean/ReyZygmund/MathlibOnly/README.md', 'mathlib-only.html'],
-  ['lean/ReyZygmund/MathlibOnly/DEFINITIONS.md', 'definitions.html'],
+  ['supporting/MARTINGALE.md', 'martingale-estimates.html'],
+  ['supporting/COUNTING.md', 'counting-principle.html'],
+  ['supporting/CONTINUOUS.md', 'continuous-estimates.html'],
+  ['lean/Zygmund/Statements/DEFINITIONS.md', 'definitions.html'],
   ['VERIFYING.md', 'verifying.html'], ['verification/LINUX-SETUP.md', 'linux-setup.html'],
   ['verification/PACKAGING-TESTS.md', 'packaging-tests.html'],
   ['lean/THIRD_PARTY.md', 'third-party.html'], ['SITE.md', 'site.html']
@@ -51,8 +53,8 @@ const shell = (title, content, prefix='') => `<!doctype html>
 </head><body><header><nav aria-label="Main navigation">
 <a href="${prefix}index.html">Overview</a><a href="${prefix}main-statements.html">Main theorems</a>
 <a href="${prefix}supporting-statements.html">Supporting results</a>
-<a href="${prefix}mathlib-only.html">Specification and definitions</a>
-<a href="${prefix}verifying.html">Verification</a><a href="https://arxiv.org/abs/2609.23895">Paper ↗</a>
+<a href="${prefix}definitions.html">Reading the Lean definitions</a>
+<a href="${prefix}verifying.html">Verification</a>
 </nav></header><main>${content}</main><footer>Henri Martikainen · Lean 4 and Mathlib · <a href="${prefix}third-party.html">Apache-2.0 &amp; acknowledgments</a></footer></body></html>\n`;
 
 const inventory = JSON.parse(fs.readFileSync(path.join(root, 'verification/SOURCE-MANIFEST.json'), 'utf8')).sha256;
@@ -87,20 +89,20 @@ for (const [source, destination] of pages) {
   const equations = [];
   let text = fs.readFileSync(path.join(root, source), 'utf8');
   // Protect GitHub's math fences and inline delimiters before parsing Markdown.
-  // Ordinary code fences/spans stay literal; legacy dollar math is still supported.
+  // Leave code fences and spans literal. Also recognize dollar-delimited math.
   text = text.replace(
     /^```([^\n]*)\n([\s\S]*?)^```[ \t]*$|\$\$([\s\S]*?)\$\$|\$`([^`\n]+)`\$|(`[^`\n]*`)|\$([^$\n]+)\$/gm,
-    (whole, language, fenced, legacyDisplay, protectedInline, code, inline) => {
+    (whole, language, fenced, dollarDisplay, protectedInline, code, inline) => {
       if (language !== undefined && language.trim() !== 'math' || code !== undefined) return whole;
-      const display = fenced !== undefined || legacyDisplay !== undefined;
-      const value = fenced ?? legacyDisplay ?? protectedInline ?? inline;
+      const display = fenced !== undefined || dollarDisplay !== undefined;
+      const value = fenced ?? dollarDisplay ?? protectedInline ?? inline;
       const id = equations.length;
       equations.push({value, display});
       return display ? `\n\nRZMATH${id}END\n\n` : `RZMATH${id}END`;
     }
   );
   const parser = new Marked({gfm:true, renderer:{
-    heading(token) {const content=this.parser.parseInline(token.tokens); return `<h${token.depth} id="${slug(token.text)}">${content}</h${token.depth}>\n`;},
+    heading(token) {const content=this.parser.parseInline(token.tokens); return `<h${token.depth} id="${slug(token.text.replace(/RZMATH(\d+)END/g, (_, i) => equations[Number(i)].value))}">${content}</h${token.depth}>\n`;},
     link(token) {return `<a href="${escape(localLink(token.href, source))}">${this.parser.parseInline(token.tokens)}</a>`;}
   }});
   let html = parser.parse(text);
@@ -113,6 +115,11 @@ for (const [source, destination] of pages) {
   const title = fs.readFileSync(path.join(root, source), 'utf8').match(/^# (.+)$/m)[1];
   fs.writeFileSync(path.join(out, destination), shell(title, html));
 }
+// Preserve the published address of the former specification index.
+fs.writeFileSync(path.join(out, 'mathlib-only.html'), `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Reading the Lean definitions</title>
+<meta http-equiv="refresh" content="0; url=definitions.html"></head>
+<body><a href="definitions.html">Reading the Lean definitions</a></body></html>\n`);
 for (const relative of Object.keys(inventory)) {
   const filename = 'source/' + relative + '.html';
   const destination = path.join(out, filename);

@@ -1,0 +1,1366 @@
+{
+  "ZygmundChecked.AdditiveGraphSparseSharpness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.ClassicalSparseOverlap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.ClassicalStrongMaximalBounds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.CommonPatternLabelCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.ContainmentClassRelations": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.ContinuousFixedSideProjectionSharpness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.ContinuousIndependentSideCountingEndpoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.ContinuousIndependentSideEndpoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.ContinuousProjectionStrong": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.ContinuousSliceWeightBounds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.ContinuousSoriaExamples": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.ContinuousSoriaIndependentExamples": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.ContinuousTransfer": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.ContinuousTransfer.strong": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.ContinuousTwoCoordinateEndpoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.CoordinateAntitone": [],
+  "ZygmundChecked.CoordinateMonotone": [],
+  "ZygmundChecked.CountingLevelDecomposition": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Density.ComparableLabelLoss": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Density.FibreLabelsAndParents": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Density.FibreLabelsMeasurable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Density.FibreUpperComparison": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Density.IntegratedFibreLabelTail": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Density.RectangularShadowFibreBound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Density.RectangularWeightOnEachFibre": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Density.StoppingForestProperties": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Density.StoppingOverlapTail": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Density.competitorIntersections": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Density.fibreDensityGoodSet": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Density.fibreMeasure": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Density.fibreSet": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Density.generation": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Density.manyComparableLabels": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Density.rectangleLabel": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Density.rectangleStoppingParent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Density.stoppingChildren": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Density.stoppingOverlap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Density.stoppingParent": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Density.stops": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.DyadicFullGridSliceL2": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.DyadicGraphSlicingEndpoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.DyadicProjectionStrong": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.DyadicTwoCoordinateEndpoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.EndpointEstimate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.EndpointToStrong": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.ExcludesContainmentPattern": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.ExclusionReverses": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.FamilyDoubling": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.FamilyRealizes": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.FiniteCoordinateSeparators": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.FiniteRectanglesCommonPoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.FiveSideEndpointExamples": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.FixedFamilyFiniteReduction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.FixedFamilyOptimalPowers": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.FixedRectangleFamily": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.FixedSideProjectionSharpness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.FreeSideLowerBounds.continuous": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.FullVolumeOneBenchmark": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.GraphSideLengthExclusion": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.GreedySliceSelection": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.HalfOpenGrid": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.HalfSparseExponential": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.HaloBound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.HaloFromL2": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Incomparable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.IndependentFactorEndpoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.IndependentSideWidthCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.IntersectionsDetermineScaleSigns": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.IsMixedPattern": [],
+  "ZygmundChecked.IsPatternOn": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.IteratedLogDoubling": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.LabelCountComparison": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.LabelCountRescaling": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.LabelCounts.AdmissiblePairwiseLabels": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.LabelCounts.labelImage": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.LabelCounts.labelVector": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.LabelVectorsInheritExclusions": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.LacunaryCellCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.LacunaryCornerTest": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.LacunaryDistanceCases": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.LacunaryDistanceCrossings": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.LacunaryDyadicEndpoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.LacunaryLocalCellCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.LacunaryRoundedWidth": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.LacunarySharpnessExtended": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.LacunarySideLengthGeometry": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.LacunaryWindowSelection": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.LebesgueLocalWidthOverlap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.LebesgueReyMaximalAndSparseOverlap.overlapSharp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.LebesgueReyMaximalAndSparseOverlap.strongSharp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.LocalOverlapToMoments": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.LocalSparseOverlap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.LocalWidthOverlap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.AverageOfDifference": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.AveragingFamilyGeometry": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.AveragingRectangleContainment": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.AveragingRectanglesDescription": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.ConstantOnBottomRectangles": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.CrossAverageDenominator": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.CrossPartitionCovers": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.FiniteMaximalEstimate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.FiniteTestFunction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.IsFiniteTop": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.MaximalSquareFunctionEstimate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.MaximalSquareFunctionReduction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.OrdinaryProductMaximalEstimate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.OrthogonalDifferences": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.ProductWeightedSquareFunctionEstimate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.ProjectedMaximalEstimate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.ProjectedSquareFunctionEstimate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.ProjectionDifferences": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.ProjectionFullSum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.ProjectionPartialAverages": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.ProjectionPreservesAverages": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.ProjectionProperties": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.RepresentationOfAverages": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.ScalarEstimate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.WeightedSquareFunctionEstimate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.averagingRectangles": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.combinedSquareFunction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.coordinateAverage": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.coordinateDifference": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.crossAverage": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.crossCandidates": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.crossPartition": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.finiteRectangles": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.fullAverage": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.fullDifference": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.partialSquareFunction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Martingale.squareFunction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.MixedSignSmallOverlap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.MixedSignWidthLabelBound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.MomentsAndExponentialIntegrability": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.MonomialExclusions": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.MonomialMaximalBounds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.MonomialSideSharpness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.MonotoneGraphExcludesPattern": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.MonotoneLabelsToIntervalCells": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.OpenClosedMaximalAgreement": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.OrderedCoordinatePairBounds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.OrderedSliceSelection": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.OrderedSparseSelection": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.OrdinaryDyadicEndpoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.OrdinarySmallOverlapSharpPower": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.OriginalSoriaSideLengths": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Point": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.PositiveMonomialOrder": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.PrescribedDyadicCover": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.ProjectionLabelCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.ReciprocalPairEndpoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Rectangle": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.RectangularAInfty": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.RectangularAp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.RectangularDensityComparison": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.RectangularWeightFamilyDoubling": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.RetainedPiecesIntegral": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.RoundedFamilyExcludesPatterns": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.RoundedIndependentSideCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.RoundedOrderedPairLabelBound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.RoundedScaleBounds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.SelectedOverlapPairing": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.SelectedSliceEndpoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.SelectedSliceSparse": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.SetSparse": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.SideLengthMap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.SignedClassSharpPowers": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.SignedDistinctLabelBound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.SignedWeaklyIncomparable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.SingletonSignedEndpoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.SingletonSignedSparseOverlap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.SliceApBoundAt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.SmallMutualOverlap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.SmallMutualOverlapSelection": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.SoriaCountLowerBound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.SoriaCounterexampleUpper": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.SoriaSuccessiveRealizations": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.SparseOverlapToEndpoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.SparseOverlapToStrong": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.CompressDyadicLabels": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.ContinuousSeparatelyMonotoneMaximalBounds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.CoordinateHalfRetention": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.CoordinatewiseNondecreasingEndpoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.DependentSideMaximalBounds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.DependentSideMaximalBounds.successive": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.DependentSideMaximalBounds.successiveSharpness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.DyadicEndpointBySlicing": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.DyadicFreeSideLowerBounds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.DyadicLabelRootBound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.DyadicProductTest": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.DyadicSoriaExample": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.DyadicZygmundEndpoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.IntegerPowers.MissingLabelBound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.IntegerPowers.SideLengthPowerTheorem": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.IntegerStrongGrowth": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.LabelCountGrowth": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.LacunaryIteratedLogarithmAndStrongBounds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.LacunaryLabelConstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.LacunaryQuadraticLabelCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.LacunaryVolumeOneMaximalBounds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.LacunaryVolumeOneMaximalBounds.strongLower": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.LacunaryVolumeOneMaximalBounds.upper": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.LacunaryVolumeOneMaximalBounds.youngLower": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.LastNegativeSignDyadicEndpoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.MaximalBoundsFromLabelCounts": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.MaximalCountingPrinciple": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.MaximalCountingPrinciple.lower": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.MaximalCountingPrinciple.upper": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.MinimumCoordinateLabelBound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.ReyMaximalAndSparseOverlap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.SeparatelyMonotoneMaximalBounds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.SeparatelyMonotoneMaximalBounds.endpointSharp": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.SignedDyadicMaximalBounds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.SignedDyadicMaximalBounds.ordinaryObstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.SignedWeaklyIncomparableMaximalBounds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.SingletonSignDyadicEndpoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.SuccessiveAndMonomialSideMaximalBounds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.UniformExclusionCounts": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.WeaklyIncomparableMaximalAndSparseOverlap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.WeightedSignedMaximal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.ZygmundConjecture": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.ZygmundConjecture.endpoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.Statements.ZygmundConjecture.sharpness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.StrictLabelsGiveContainment": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.StrongEstimate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.StrongToSparseOverlap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.SuccessiveSideExclusions": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.SuccessiveSideMaximalBounds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.SuccessiveSideSharpness": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.ThreeFreeMonomialPatterns": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.ThreeFreeMonomialStrongBound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.TuplesExclude": [],
+  "ZygmundChecked.TwoCoordinateDyadicProjection": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.TwoCoordinateLabelCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.VolumeOneRectangles": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.WeakIncomparabilityOfSlices": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.WeaklyIncomparable": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.WeaklyIncomparableMaximalEstimate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.WeaklyIncomparableOverlap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.WeaklyIncomparableWithMixedSigns": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.WeightedFullGridEndpoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.WeightedMaximalComparison": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.WeightedMaximalTransfer": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.WeightedMixedSignDyadicEndpoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.WeightedMonotoneBounds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.WeightedMonotoneDyadicCountingEndpoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.WeightedNonincreasingEndpoint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.WeightedWeaklyIncomparableMaximal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.cubeIco": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.cubeRectangles": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.densityMassSum": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.densitySubfamily": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.distinctCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.dyadicScaleRectangles": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.dyadicZygmundRectangles": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.graphSideLengths": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.gridChildren": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.lacunaryLogLines": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.lacunaryLogScales": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.openRectangle": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.rectangleChildren": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.rectangleIco": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.roundedRectangles": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.rounding": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.scaleRectangles": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.setAverage": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.setAverageMaximal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.setOverlap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.setShadow": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.sliceFamilyIco": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.sliceMeasure": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.standardVolumeOneGraph": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.volumeOneDyadicRectangles": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.volumeOneOpenRectangles": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.volumeOneScaleMap": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.widthCount": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "ZygmundChecked.zygmundRectangles": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

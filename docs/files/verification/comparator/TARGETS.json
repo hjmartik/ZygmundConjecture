@@ -1,0 +1,1525 @@
+{
+  "imports": [
+    "Zygmund"
+  ],
+  "targets": [
+    {
+      "contract": "Zygmund.Specification.AdditiveGraphSparseSharpness",
+      "export": "ZygmundChecked.AdditiveGraphSparseSharpness",
+      "proof": "Zygmund.Proofs.additiveGraphSparseSharpness",
+      "proof_module": "Zygmund.Proofs.Maximal.AdditiveGraphSharpness"
+    },
+    {
+      "contract": "Zygmund.Specification.ClassicalSparseOverlap",
+      "export": "ZygmundChecked.ClassicalSparseOverlap",
+      "proof": "Zygmund.Proofs.classicalSparseOverlap",
+      "proof_module": "Zygmund.Proofs.Maximal.ClassicalSparse"
+    },
+    {
+      "contract": "Zygmund.Specification.ClassicalStrongMaximalBounds",
+      "export": "ZygmundChecked.ClassicalStrongMaximalBounds",
+      "proof": "Zygmund.Proofs.classicalStrongMaximalBounds",
+      "proof_module": "Zygmund.Proofs.Maximal.ClassicalStrong"
+    },
+    {
+      "contract": "Zygmund.Specification.CommonPatternLabelCount",
+      "export": "ZygmundChecked.CommonPatternLabelCount",
+      "proof": "Zygmund.Proofs.commonPatternLabelCount",
+      "proof_module": "Zygmund.Proofs.DependentSides.SuccessiveMonotonicity"
+    },
+    {
+      "contract": "Zygmund.Specification.ContainmentClassRelations",
+      "export": "ZygmundChecked.ContainmentClassRelations",
+      "proof": "Zygmund.Proofs.containmentClassRelations",
+      "proof_module": "Zygmund.Proofs.Geometry.DyadicGrids"
+    },
+    {
+      "contract": "Zygmund.Specification.ContinuousFixedSideProjectionSharpness",
+      "export": "ZygmundChecked.ContinuousFixedSideProjectionSharpness",
+      "proof": "Zygmund.Proofs.continuousFixedSideProjectionSharpness",
+      "proof_module": "Zygmund.Proofs.DependentSides.FreeSideLowerBounds"
+    },
+    {
+      "contract": "Zygmund.Specification.ContinuousIndependentSideCountingEndpoint",
+      "export": "ZygmundChecked.ContinuousIndependentSideCountingEndpoint",
+      "proof": "Zygmund.Proofs.continuousIndependentSideCountingEndpoint",
+      "proof_module": "Zygmund.Proofs.DependentSides.ContinuousTransfer"
+    },
+    {
+      "contract": "Zygmund.Specification.ContinuousIndependentSideEndpoint",
+      "export": "ZygmundChecked.ContinuousIndependentSideEndpoint",
+      "proof": "Zygmund.Proofs.continuousIndependentSideEndpoint",
+      "proof_module": "Zygmund.Proofs.DependentSides.ContinuousTransfer"
+    },
+    {
+      "contract": "Zygmund.Specification.ContinuousProjectionStrong",
+      "export": "ZygmundChecked.ContinuousProjectionStrong",
+      "proof": "Zygmund.Proofs.continuousProjectionStrong",
+      "proof_module": "Zygmund.Proofs.DependentSides.ProjectionExclusions"
+    },
+    {
+      "contract": "Zygmund.Specification.ContinuousSliceWeightBounds",
+      "export": "ZygmundChecked.ContinuousSliceWeightBounds",
+      "proof": "Zygmund.Proofs.continuousSliceWeightBounds",
+      "proof_module": "Zygmund.Proofs.Maximal.ContinuousTransfer"
+    },
+    {
+      "contract": "Zygmund.Specification.ContinuousSoriaExamples",
+      "export": "ZygmundChecked.ContinuousSoriaExamples",
+      "proof": "Zygmund.Proofs.continuousSoriaExamples",
+      "proof_module": "Zygmund.Proofs.DependentSides.ContinuousExamples"
+    },
+    {
+      "contract": "Zygmund.Specification.ContinuousSoriaIndependentExamples",
+      "export": "ZygmundChecked.ContinuousSoriaIndependentExamples",
+      "proof": "Zygmund.Proofs.continuousSoriaIndependentExamples",
+      "proof_module": "Zygmund.Proofs.DependentSides.ContinuousExamples"
+    },
+    {
+      "contract": "Zygmund.Specification.ContinuousTransfer",
+      "export": "ZygmundChecked.ContinuousTransfer",
+      "proof": "Zygmund.Proofs.continuousTransfer",
+      "proof_module": "Zygmund.Proofs.Maximal.ContinuousTransfer"
+    },
+    {
+      "contract": "Zygmund.Specification.ContinuousTransfer.strong",
+      "export": "ZygmundChecked.ContinuousTransfer.strong",
+      "field": true,
+      "proof": "@Zygmund.Specification.ContinuousTransfer.strong Zygmund.Proofs.continuousTransfer"
+    },
+    {
+      "contract": "Zygmund.Specification.ContinuousTwoCoordinateEndpoint",
+      "export": "ZygmundChecked.ContinuousTwoCoordinateEndpoint",
+      "proof": "Zygmund.Proofs.continuousTwoCoordinateEndpoint",
+      "proof_module": "Zygmund.Proofs.DependentSides.ContinuousTransfer"
+    },
+    {
+      "contract": "Zygmund.Specification.CoordinateAntitone",
+      "definition": true,
+      "export": "ZygmundChecked.CoordinateAntitone"
+    },
+    {
+      "contract": "Zygmund.Specification.CoordinateMonotone",
+      "definition": true,
+      "export": "ZygmundChecked.CoordinateMonotone"
+    },
+    {
+      "contract": "Zygmund.Specification.CountingLevelDecomposition",
+      "export": "ZygmundChecked.CountingLevelDecomposition",
+      "proof": "Zygmund.Proofs.Supporting.countingLevelDecomposition",
+      "proof_module": "Zygmund.Proofs.LabelCounting.DensityLevels"
+    },
+    {
+      "contract": "Zygmund.Specification.Density.ComparableLabelLoss",
+      "export": "ZygmundChecked.Density.ComparableLabelLoss",
+      "proof": "Zygmund.Proofs.Supporting.comparableLabelLoss",
+      "proof_module": "Zygmund.Proofs.LabelCounting.RectangularShadows"
+    },
+    {
+      "contract": "Zygmund.Specification.Density.FibreLabelsAndParents",
+      "export": "ZygmundChecked.Density.FibreLabelsAndParents",
+      "proof": "Zygmund.Proofs.Supporting.fibreLabelsAndParents",
+      "proof_module": "Zygmund.Proofs.LabelCounting.StoppingLabels"
+    },
+    {
+      "contract": "Zygmund.Specification.Density.FibreLabelsMeasurable",
+      "export": "ZygmundChecked.Density.FibreLabelsMeasurable",
+      "proof": "Zygmund.Proofs.Supporting.fibreLabelsMeasurable",
+      "proof_module": "Zygmund.Proofs.LabelCounting.StoppingLabels"
+    },
+    {
+      "contract": "Zygmund.Specification.Density.FibreUpperComparison",
+      "definition": true,
+      "export": "ZygmundChecked.Density.FibreUpperComparison"
+    },
+    {
+      "contract": "Zygmund.Specification.Density.IntegratedFibreLabelTail",
+      "export": "ZygmundChecked.Density.IntegratedFibreLabelTail",
+      "proof": "Zygmund.Proofs.Supporting.integratedFibreLabelTail",
+      "proof_module": "Zygmund.Proofs.LabelCounting.StoppingLabels"
+    },
+    {
+      "contract": "Zygmund.Specification.Density.RectangularShadowFibreBound",
+      "export": "ZygmundChecked.Density.RectangularShadowFibreBound",
+      "proof": "Zygmund.Proofs.Supporting.rectangularShadowFibreBound",
+      "proof_module": "Zygmund.Proofs.LabelCounting.RectangularShadows"
+    },
+    {
+      "contract": "Zygmund.Specification.Density.RectangularWeightOnEachFibre",
+      "export": "ZygmundChecked.Density.RectangularWeightOnEachFibre",
+      "proof": "Zygmund.Proofs.Supporting.rectangularWeightOnEachFibre",
+      "proof_module": "Zygmund.Proofs.LabelCounting.FibreWeights"
+    },
+    {
+      "contract": "Zygmund.Specification.Density.StoppingForestProperties",
+      "export": "ZygmundChecked.Density.StoppingForestProperties",
+      "proof": "Zygmund.Proofs.Supporting.stoppingForestProperties",
+      "proof_module": "Zygmund.Proofs.LabelCounting.StoppingLabels"
+    },
+    {
+      "contract": "Zygmund.Specification.Density.StoppingOverlapTail",
+      "export": "ZygmundChecked.Density.StoppingOverlapTail",
+      "proof": "Zygmund.Proofs.Supporting.stoppingOverlapTail",
+      "proof_module": "Zygmund.Proofs.LabelCounting.StoppingLabels"
+    },
+    {
+      "contract": "Zygmund.Specification.Density.competitorIntersections",
+      "definition": true,
+      "export": "ZygmundChecked.Density.competitorIntersections"
+    },
+    {
+      "contract": "Zygmund.Specification.Density.fibreDensityGoodSet",
+      "definition": true,
+      "export": "ZygmundChecked.Density.fibreDensityGoodSet"
+    },
+    {
+      "contract": "Zygmund.Specification.Density.fibreMeasure",
+      "definition": true,
+      "export": "ZygmundChecked.Density.fibreMeasure"
+    },
+    {
+      "contract": "Zygmund.Specification.Density.fibreSet",
+      "definition": true,
+      "export": "ZygmundChecked.Density.fibreSet"
+    },
+    {
+      "contract": "Zygmund.Specification.Density.generation",
+      "definition": true,
+      "export": "ZygmundChecked.Density.generation"
+    },
+    {
+      "contract": "Zygmund.Specification.Density.manyComparableLabels",
+      "definition": true,
+      "export": "ZygmundChecked.Density.manyComparableLabels"
+    },
+    {
+      "contract": "Zygmund.Specification.Density.rectangleLabel",
+      "definition": true,
+      "export": "ZygmundChecked.Density.rectangleLabel"
+    },
+    {
+      "contract": "Zygmund.Specification.Density.rectangleStoppingParent",
+      "definition": true,
+      "export": "ZygmundChecked.Density.rectangleStoppingParent"
+    },
+    {
+      "contract": "Zygmund.Specification.Density.stoppingChildren",
+      "definition": true,
+      "export": "ZygmundChecked.Density.stoppingChildren"
+    },
+    {
+      "contract": "Zygmund.Specification.Density.stoppingOverlap",
+      "definition": true,
+      "export": "ZygmundChecked.Density.stoppingOverlap"
+    },
+    {
+      "contract": "Zygmund.Specification.Density.stoppingParent",
+      "definition": true,
+      "export": "ZygmundChecked.Density.stoppingParent"
+    },
+    {
+      "contract": "Zygmund.Specification.Density.stops",
+      "definition": true,
+      "export": "ZygmundChecked.Density.stops"
+    },
+    {
+      "contract": "Zygmund.Specification.DyadicFullGridSliceL2",
+      "export": "ZygmundChecked.DyadicFullGridSliceL2",
+      "proof": "Zygmund.Proofs.Supporting.dyadicFullGridSliceL2",
+      "proof_module": "Zygmund.Proofs.LabelCounting.FullGridBounds"
+    },
+    {
+      "contract": "Zygmund.Specification.DyadicGraphSlicingEndpoint",
+      "export": "ZygmundChecked.DyadicGraphSlicingEndpoint",
+      "proof": "Zygmund.Proofs.dyadicGraphSlicingEndpoint",
+      "proof_module": "Zygmund.Proofs.Maximal.SliceEndpoints"
+    },
+    {
+      "contract": "Zygmund.Specification.DyadicProjectionStrong",
+      "export": "ZygmundChecked.DyadicProjectionStrong",
+      "proof": "Zygmund.Proofs.dyadicProjectionStrong",
+      "proof_module": "Zygmund.Proofs.DependentSides.ProjectionExclusions"
+    },
+    {
+      "contract": "Zygmund.Specification.DyadicTwoCoordinateEndpoint",
+      "export": "ZygmundChecked.DyadicTwoCoordinateEndpoint",
+      "proof": "Zygmund.Proofs.dyadicTwoCoordinateEndpoint",
+      "proof_module": "Zygmund.Proofs.DependentSides.ProjectionExclusions"
+    },
+    {
+      "contract": "Zygmund.Specification.EndpointEstimate",
+      "definition": true,
+      "export": "ZygmundChecked.EndpointEstimate"
+    },
+    {
+      "contract": "Zygmund.Specification.EndpointToStrong",
+      "export": "ZygmundChecked.EndpointToStrong",
+      "proof": "Zygmund.Proofs.Supporting.endpointToStrong",
+      "proof_module": "Zygmund.Proofs.Maximal.FixedFamily"
+    },
+    {
+      "contract": "Zygmund.Specification.ExcludesContainmentPattern",
+      "definition": true,
+      "export": "ZygmundChecked.ExcludesContainmentPattern"
+    },
+    {
+      "contract": "Zygmund.Specification.ExclusionReverses",
+      "export": "ZygmundChecked.ExclusionReverses",
+      "proof": "Zygmund.Proofs.exclusionReverses",
+      "proof_module": "Zygmund.Proofs.Geometry.DyadicGrids"
+    },
+    {
+      "contract": "Zygmund.Specification.FamilyDoubling",
+      "definition": true,
+      "export": "ZygmundChecked.FamilyDoubling"
+    },
+    {
+      "contract": "Zygmund.Specification.FamilyRealizes",
+      "definition": true,
+      "export": "ZygmundChecked.FamilyRealizes"
+    },
+    {
+      "contract": "Zygmund.Specification.FiniteCoordinateSeparators",
+      "export": "ZygmundChecked.FiniteCoordinateSeparators",
+      "proof": "Zygmund.Proofs.finiteCoordinateSeparators",
+      "proof_module": "Zygmund.Proofs.Lacunary.WindowSelection"
+    },
+    {
+      "contract": "Zygmund.Specification.FiniteRectanglesCommonPoint",
+      "export": "ZygmundChecked.FiniteRectanglesCommonPoint",
+      "proof": "Zygmund.Proofs.Supporting.finiteRectanglesCommonPoint"
+    },
+    {
+      "contract": "Zygmund.Specification.FiveSideEndpointExamples",
+      "export": "ZygmundChecked.FiveSideEndpointExamples",
+      "proof": "Zygmund.Proofs.fiveSideEndpointExamples",
+      "proof_module": "Zygmund.Proofs.DependentSides.EndpointExamples"
+    },
+    {
+      "contract": "Zygmund.Specification.FixedFamilyFiniteReduction",
+      "export": "ZygmundChecked.FixedFamilyFiniteReduction",
+      "proof": "Zygmund.Proofs.Supporting.fixedFamilyFiniteReduction",
+      "proof_module": "Zygmund.Proofs.Maximal.FixedFamily"
+    },
+    {
+      "contract": "Zygmund.Specification.FixedFamilyOptimalPowers",
+      "export": "ZygmundChecked.FixedFamilyOptimalPowers",
+      "proof": "Zygmund.Proofs.Supporting.fixedFamilyOptimalPowers",
+      "proof_module": "Zygmund.Proofs.Maximal.FixedFamily"
+    },
+    {
+      "contract": "Zygmund.Specification.FixedRectangleFamily",
+      "definition": true,
+      "export": "ZygmundChecked.FixedRectangleFamily"
+    },
+    {
+      "contract": "Zygmund.Specification.FixedSideProjectionSharpness",
+      "export": "ZygmundChecked.FixedSideProjectionSharpness",
+      "proof": "Zygmund.Proofs.fixedSideProjectionSharpness",
+      "proof_module": "Zygmund.Proofs.DependentSides.FreeSideLowerBounds"
+    },
+    {
+      "contract": "Zygmund.Specification.FreeSideLowerBounds.continuous",
+      "export": "ZygmundChecked.FreeSideLowerBounds.continuous",
+      "field": true,
+      "proof": "@Zygmund.Specification.FreeSideLowerBounds.continuous Zygmund.Proofs.FamilyEstimates.freeSideLower"
+    },
+    {
+      "contract": "Zygmund.Specification.FullVolumeOneBenchmark",
+      "export": "ZygmundChecked.FullVolumeOneBenchmark",
+      "proof": "Zygmund.Proofs.fullVolumeOneBenchmark",
+      "proof_module": "Zygmund.Proofs.Lacunary.VolumeOne"
+    },
+    {
+      "contract": "Zygmund.Specification.GraphSideLengthExclusion",
+      "export": "ZygmundChecked.GraphSideLengthExclusion",
+      "proof": "Zygmund.Proofs.graphSideLengthExclusion",
+      "proof_module": "Zygmund.Proofs.DependentSides.ProjectionExclusions"
+    },
+    {
+      "contract": "Zygmund.Specification.GreedySliceSelection",
+      "export": "ZygmundChecked.GreedySliceSelection",
+      "proof": "Zygmund.Proofs.greedySliceSelection"
+    },
+    {
+      "contract": "Zygmund.Specification.HalfOpenGrid",
+      "definition": true,
+      "export": "ZygmundChecked.HalfOpenGrid"
+    },
+    {
+      "contract": "Zygmund.Specification.HalfSparseExponential",
+      "definition": true,
+      "export": "ZygmundChecked.HalfSparseExponential"
+    },
+    {
+      "contract": "Zygmund.Specification.HaloBound",
+      "definition": true,
+      "export": "ZygmundChecked.HaloBound"
+    },
+    {
+      "contract": "Zygmund.Specification.HaloFromL2",
+      "export": "ZygmundChecked.HaloFromL2",
+      "proof": "Zygmund.Proofs.Supporting.haloFromL2",
+      "proof_module": "Zygmund.Proofs.Maximal.FixedFamily"
+    },
+    {
+      "contract": "Zygmund.Specification.Incomparable",
+      "definition": true,
+      "export": "ZygmundChecked.Incomparable"
+    },
+    {
+      "contract": "Zygmund.Specification.IndependentFactorEndpoint",
+      "export": "ZygmundChecked.IndependentFactorEndpoint",
+      "proof": "Zygmund.Proofs.independentFactorEndpoint",
+      "proof_module": "Zygmund.Proofs.Maximal.SliceEndpoints"
+    },
+    {
+      "contract": "Zygmund.Specification.IndependentSideWidthCount",
+      "export": "ZygmundChecked.IndependentSideWidthCount",
+      "proof": "Zygmund.Proofs.Supporting.independentSideWidthCount"
+    },
+    {
+      "contract": "Zygmund.Specification.IntersectionsDetermineScaleSigns",
+      "export": "ZygmundChecked.IntersectionsDetermineScaleSigns",
+      "proof": "Zygmund.Proofs.intersectionsDetermineScaleSigns",
+      "proof_module": "Zygmund.Proofs.Geometry.DyadicGrids"
+    },
+    {
+      "contract": "Zygmund.Specification.IsMixedPattern",
+      "definition": true,
+      "export": "ZygmundChecked.IsMixedPattern"
+    },
+    {
+      "contract": "Zygmund.Specification.IsPatternOn",
+      "definition": true,
+      "export": "ZygmundChecked.IsPatternOn"
+    },
+    {
+      "contract": "Zygmund.Specification.IteratedLogDoubling",
+      "export": "ZygmundChecked.IteratedLogDoubling",
+      "proof": "Zygmund.Proofs.iteratedLogDoubling",
+      "proof_module": "Zygmund.Proofs.Lacunary.VolumeOne"
+    },
+    {
+      "contract": "Zygmund.Specification.LabelCountComparison",
+      "export": "ZygmundChecked.LabelCountComparison",
+      "proof": "fun {_m} {_d} => Zygmund.Proofs.Supporting.labelCountComparison"
+    },
+    {
+      "contract": "Zygmund.Specification.LabelCountRescaling",
+      "export": "ZygmundChecked.LabelCountRescaling",
+      "proof": "Zygmund.Proofs.Supporting.labelCountRescaling",
+      "proof_module": "Zygmund.Proofs.LabelCounting.BudgetRescaling"
+    },
+    {
+      "contract": "Zygmund.Specification.LabelCounts.AdmissiblePairwiseLabels",
+      "definition": true,
+      "export": "ZygmundChecked.LabelCounts.AdmissiblePairwiseLabels"
+    },
+    {
+      "contract": "Zygmund.Specification.LabelCounts.labelImage",
+      "definition": true,
+      "export": "ZygmundChecked.LabelCounts.labelImage"
+    },
+    {
+      "contract": "Zygmund.Specification.LabelCounts.labelVector",
+      "definition": true,
+      "export": "ZygmundChecked.LabelCounts.labelVector"
+    },
+    {
+      "contract": "Zygmund.Specification.LabelVectorsInheritExclusions",
+      "export": "ZygmundChecked.LabelVectorsInheritExclusions",
+      "proof": "Zygmund.Proofs.Supporting.labelVectorsInheritExclusions"
+    },
+    {
+      "contract": "Zygmund.Specification.LacunaryCellCount",
+      "export": "ZygmundChecked.LacunaryCellCount",
+      "proof": "Zygmund.Proofs.FamilyEstimates.paddedCellCount"
+    },
+    {
+      "contract": "Zygmund.Specification.LacunaryCornerTest",
+      "export": "ZygmundChecked.LacunaryCornerTest",
+      "proof": "Zygmund.Proofs.lacunaryCornerTest",
+      "proof_module": "Zygmund.Proofs.Lacunary.VolumeOne"
+    },
+    {
+      "contract": "Zygmund.Specification.LacunaryDistanceCases",
+      "export": "ZygmundChecked.LacunaryDistanceCases",
+      "proof": "Zygmund.Proofs.lacunaryDistanceCases",
+      "proof_module": "Zygmund.Proofs.Lacunary.IntervalCells"
+    },
+    {
+      "contract": "Zygmund.Specification.LacunaryDistanceCrossings",
+      "export": "ZygmundChecked.LacunaryDistanceCrossings",
+      "proof": "Zygmund.Proofs.lacunaryDistanceCrossings",
+      "proof_module": "Zygmund.Proofs.Lacunary.IntervalCells"
+    },
+    {
+      "contract": "Zygmund.Specification.LacunaryDyadicEndpoint",
+      "export": "ZygmundChecked.LacunaryDyadicEndpoint",
+      "proof": "Zygmund.Proofs.lacunaryDyadicEndpoint",
+      "proof_module": "Zygmund.Proofs.Lacunary.RoundedEndpoint"
+    },
+    {
+      "contract": "Zygmund.Specification.LacunaryLocalCellCount",
+      "export": "ZygmundChecked.LacunaryLocalCellCount",
+      "proof": "Zygmund.Proofs.lacunaryLocalCellCount",
+      "proof_module": "Zygmund.Proofs.Lacunary.IntervalCells"
+    },
+    {
+      "contract": "Zygmund.Specification.LacunaryRoundedWidth",
+      "export": "ZygmundChecked.LacunaryRoundedWidth",
+      "proof": "Zygmund.Proofs.lacunaryRoundedWidth",
+      "proof_module": "Zygmund.Proofs.Lacunary.RoundedEndpoint"
+    },
+    {
+      "contract": "Zygmund.Specification.LacunarySharpnessExtended",
+      "export": "ZygmundChecked.LacunarySharpnessExtended",
+      "proof": "Zygmund.Proofs.FamilyEstimates.extendedYoungSharpness",
+      "proof_module": "Zygmund.Proofs.Lacunary.ExtendedYoungFunctions"
+    },
+    {
+      "contract": "Zygmund.Specification.LacunarySideLengthGeometry",
+      "export": "ZygmundChecked.LacunarySideLengthGeometry",
+      "proof": "Zygmund.Proofs.lacunarySideLengthGeometry",
+      "proof_module": "Zygmund.Proofs.Lacunary.VolumeOne"
+    },
+    {
+      "contract": "Zygmund.Specification.LacunaryWindowSelection",
+      "export": "ZygmundChecked.LacunaryWindowSelection",
+      "proof": "Zygmund.Proofs.lacunaryWindowSelection",
+      "proof_module": "Zygmund.Proofs.Lacunary.WindowSelection"
+    },
+    {
+      "contract": "Zygmund.Specification.LebesgueLocalWidthOverlap",
+      "export": "ZygmundChecked.LebesgueLocalWidthOverlap",
+      "proof": "Zygmund.Proofs.Supporting.lebesgueLocalWidthOverlap",
+      "proof_module": "Zygmund.Proofs.LabelCounting.LebesgueLocalOverlap"
+    },
+    {
+      "contract": "Zygmund.Specification.LocalOverlapToMoments",
+      "export": "ZygmundChecked.LocalOverlapToMoments",
+      "proof": "Zygmund.Proofs.Supporting.localOverlapToMoments",
+      "proof_module": "Zygmund.Proofs.LabelCounting.DensityLevels"
+    },
+    {
+      "contract": "Zygmund.Specification.LocalSparseOverlap",
+      "export": "ZygmundChecked.LocalSparseOverlap",
+      "proof": "Zygmund.Proofs.Supporting.localSparseOverlap",
+      "proof_module": "Zygmund.Proofs.LabelCounting.LocalOverlap"
+    },
+    {
+      "contract": "Zygmund.Specification.LocalWidthOverlap",
+      "export": "ZygmundChecked.LocalWidthOverlap",
+      "proof": "Zygmund.Proofs.Supporting.localWidthOverlap",
+      "proof_module": "Zygmund.Proofs.LabelCounting.LocalOverlap"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.AverageOfDifference",
+      "export": "ZygmundChecked.Martingale.AverageOfDifference",
+      "proof": "Zygmund.Proofs.averageOfDifference",
+      "proof_module": "Zygmund.Proofs.Maximal.MartingaleProjection"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.AveragingFamilyGeometry",
+      "export": "ZygmundChecked.Martingale.AveragingFamilyGeometry",
+      "proof": "Zygmund.Proofs.averagingFamilyGeometry",
+      "proof_module": "Zygmund.Proofs.Maximal.MartingaleProjection"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.AveragingRectangleContainment",
+      "export": "ZygmundChecked.Martingale.AveragingRectangleContainment",
+      "proof": "Zygmund.Proofs.averagingRectangleContainment",
+      "proof_module": "Zygmund.Proofs.Maximal.MartingaleProjection"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.AveragingRectanglesDescription",
+      "export": "ZygmundChecked.Martingale.AveragingRectanglesDescription",
+      "proof": "Zygmund.Proofs.averagingRectanglesDescription",
+      "proof_module": "Zygmund.Proofs.Maximal.MartingaleProjection"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.ConstantOnBottomRectangles",
+      "definition": true,
+      "export": "ZygmundChecked.Martingale.ConstantOnBottomRectangles"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.CrossAverageDenominator",
+      "export": "ZygmundChecked.Martingale.CrossAverageDenominator",
+      "proof": "Zygmund.Proofs.crossAverageDenominator",
+      "proof_module": "Zygmund.Proofs.Maximal.MartingaleProjection"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.CrossPartitionCovers",
+      "export": "ZygmundChecked.Martingale.CrossPartitionCovers",
+      "proof": "Zygmund.Proofs.crossPartitionCovers",
+      "proof_module": "Zygmund.Proofs.Maximal.MartingaleProjection"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.FiniteMaximalEstimate",
+      "export": "ZygmundChecked.Martingale.FiniteMaximalEstimate",
+      "proof": "Zygmund.Proofs.finiteMaximalEstimate",
+      "proof_module": "Zygmund.Proofs.Maximal.MartingaleProjection"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.FiniteTestFunction",
+      "definition": true,
+      "export": "ZygmundChecked.Martingale.FiniteTestFunction"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.IsFiniteTop",
+      "definition": true,
+      "export": "ZygmundChecked.Martingale.IsFiniteTop"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.MaximalSquareFunctionEstimate",
+      "export": "ZygmundChecked.Martingale.MaximalSquareFunctionEstimate",
+      "proof": "Zygmund.Proofs.FamilyEstimates.maximalSquareFunctionEstimate"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.MaximalSquareFunctionReduction",
+      "export": "ZygmundChecked.Martingale.MaximalSquareFunctionReduction",
+      "proof": "Zygmund.Proofs.maximalSquareFunctionReduction",
+      "proof_module": "Zygmund.Proofs.Maximal.MartingaleProjection"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.OrdinaryProductMaximalEstimate",
+      "export": "ZygmundChecked.Martingale.OrdinaryProductMaximalEstimate",
+      "proof": "Zygmund.Proofs.ordinaryProductMaximalEstimate",
+      "proof_module": "Zygmund.Proofs.Maximal.MartingaleProjection"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.OrthogonalDifferences",
+      "export": "ZygmundChecked.Martingale.OrthogonalDifferences",
+      "proof": "Zygmund.Proofs.orthogonalDifferences",
+      "proof_module": "Zygmund.Proofs.Maximal.MartingaleProjection"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.ProductWeightedSquareFunctionEstimate",
+      "export": "ZygmundChecked.Martingale.ProductWeightedSquareFunctionEstimate",
+      "proof": "Zygmund.Proofs.FamilyEstimates.productWeightedSquareFunctionEstimate"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.ProjectedMaximalEstimate",
+      "export": "ZygmundChecked.Martingale.ProjectedMaximalEstimate",
+      "proof": "Zygmund.Proofs.projectedMaximalEstimate",
+      "proof_module": "Zygmund.Proofs.Maximal.MartingaleProjection"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.ProjectedSquareFunctionEstimate",
+      "export": "ZygmundChecked.Martingale.ProjectedSquareFunctionEstimate",
+      "proof": "Zygmund.Proofs.projectedSquareFunctionEstimate",
+      "proof_module": "Zygmund.Proofs.Maximal.MartingaleProjection"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.ProjectionDifferences",
+      "export": "ZygmundChecked.Martingale.ProjectionDifferences",
+      "proof": "Zygmund.Proofs.projectionDifferences",
+      "proof_module": "Zygmund.Proofs.Maximal.MartingaleProjection"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.ProjectionFullSum",
+      "export": "ZygmundChecked.Martingale.ProjectionFullSum",
+      "proof": "Zygmund.Proofs.projectionFullSum",
+      "proof_module": "Zygmund.Proofs.Maximal.MartingaleProjection"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.ProjectionPartialAverages",
+      "export": "ZygmundChecked.Martingale.ProjectionPartialAverages",
+      "proof": "Zygmund.Proofs.projectionPartialAverages",
+      "proof_module": "Zygmund.Proofs.Maximal.MartingaleProjection"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.ProjectionPreservesAverages",
+      "export": "ZygmundChecked.Martingale.ProjectionPreservesAverages",
+      "proof": "Zygmund.Proofs.projectionPreservesAverages",
+      "proof_module": "Zygmund.Proofs.Maximal.MartingaleProjection"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.ProjectionProperties",
+      "export": "ZygmundChecked.Martingale.ProjectionProperties",
+      "proof": "Zygmund.Proofs.projectionProperties",
+      "proof_module": "Zygmund.Proofs.Maximal.MartingaleProjection"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.RepresentationOfAverages",
+      "export": "ZygmundChecked.Martingale.RepresentationOfAverages",
+      "proof": "Zygmund.Proofs.representationOfAverages",
+      "proof_module": "Zygmund.Proofs.Maximal.MartingaleProjection"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.ScalarEstimate",
+      "export": "ZygmundChecked.Martingale.ScalarEstimate",
+      "proof": "Zygmund.Proofs.scalarEstimate"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.WeightedSquareFunctionEstimate",
+      "export": "ZygmundChecked.Martingale.WeightedSquareFunctionEstimate",
+      "proof": "Zygmund.Proofs.FamilyEstimates.weightedSquareFunctionEstimate"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.averagingRectangles",
+      "definition": true,
+      "export": "ZygmundChecked.Martingale.averagingRectangles"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.combinedSquareFunction",
+      "definition": true,
+      "export": "ZygmundChecked.Martingale.combinedSquareFunction"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.coordinateAverage",
+      "definition": true,
+      "export": "ZygmundChecked.Martingale.coordinateAverage"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.coordinateDifference",
+      "definition": true,
+      "export": "ZygmundChecked.Martingale.coordinateDifference"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.crossAverage",
+      "definition": true,
+      "export": "ZygmundChecked.Martingale.crossAverage"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.crossCandidates",
+      "definition": true,
+      "export": "ZygmundChecked.Martingale.crossCandidates"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.crossPartition",
+      "definition": true,
+      "export": "ZygmundChecked.Martingale.crossPartition"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.finiteRectangles",
+      "definition": true,
+      "export": "ZygmundChecked.Martingale.finiteRectangles"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.fullAverage",
+      "definition": true,
+      "export": "ZygmundChecked.Martingale.fullAverage"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.fullDifference",
+      "definition": true,
+      "export": "ZygmundChecked.Martingale.fullDifference"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.partialSquareFunction",
+      "definition": true,
+      "export": "ZygmundChecked.Martingale.partialSquareFunction"
+    },
+    {
+      "contract": "Zygmund.Specification.Martingale.squareFunction",
+      "definition": true,
+      "export": "ZygmundChecked.Martingale.squareFunction"
+    },
+    {
+      "contract": "Zygmund.Specification.MixedSignSmallOverlap",
+      "export": "ZygmundChecked.MixedSignSmallOverlap",
+      "proof": "Zygmund.Proofs.Supporting.mixedSignSmallOverlap",
+      "proof_module": "Zygmund.Proofs.LabelCounting.MixedSigns"
+    },
+    {
+      "contract": "Zygmund.Specification.MixedSignWidthLabelBound",
+      "export": "ZygmundChecked.MixedSignWidthLabelBound",
+      "proof": "Zygmund.Proofs.mixedSignWidthLabelBound",
+      "proof_module": "Zygmund.Proofs.Geometry.SignedEstimates"
+    },
+    {
+      "contract": "Zygmund.Specification.MomentsAndExponentialIntegrability",
+      "export": "ZygmundChecked.MomentsAndExponentialIntegrability",
+      "proof": "Zygmund.Proofs.Supporting.momentsAndExponentialIntegrability",
+      "proof_module": "Zygmund.Proofs.Maximal.FixedFamily"
+    },
+    {
+      "contract": "Zygmund.Specification.MonomialExclusions",
+      "export": "ZygmundChecked.MonomialExclusions",
+      "proof": "Zygmund.Proofs.monomialExclusions",
+      "proof_module": "Zygmund.Proofs.DependentSides.MonomialBounds"
+    },
+    {
+      "contract": "Zygmund.Specification.MonomialMaximalBounds",
+      "export": "ZygmundChecked.MonomialMaximalBounds",
+      "proof": "Zygmund.Proofs.monomialMaximalBounds",
+      "proof_module": "Zygmund.Proofs.DependentSides.MonomialBounds"
+    },
+    {
+      "contract": "Zygmund.Specification.MonomialSideSharpness",
+      "export": "ZygmundChecked.MonomialSideSharpness",
+      "proof": "Zygmund.Proofs.monomialSideSharpness",
+      "proof_module": "Zygmund.Proofs.DependentSides.FreeSideLowerBounds"
+    },
+    {
+      "contract": "Zygmund.Specification.MonotoneGraphExcludesPattern",
+      "export": "ZygmundChecked.MonotoneGraphExcludesPattern",
+      "proof": "Zygmund.Proofs.monotoneGraphExcludesPattern",
+      "proof_module": "Zygmund.Proofs.Geometry.MonotoneGraphs"
+    },
+    {
+      "contract": "Zygmund.Specification.MonotoneLabelsToIntervalCells",
+      "export": "ZygmundChecked.MonotoneLabelsToIntervalCells",
+      "proof": "Zygmund.Proofs.monotoneLabelsToIntervalCells",
+      "proof_module": "Zygmund.Proofs.Lacunary.IntervalCells"
+    },
+    {
+      "contract": "Zygmund.Specification.OpenClosedMaximalAgreement",
+      "export": "ZygmundChecked.OpenClosedMaximalAgreement",
+      "proof": "Zygmund.Proofs.Supporting.openClosedMaximalAgreement",
+      "proof_module": "Zygmund.Proofs.Maximal.FixedFamily"
+    },
+    {
+      "contract": "Zygmund.Specification.OrderedCoordinatePairBounds",
+      "export": "ZygmundChecked.OrderedCoordinatePairBounds",
+      "proof": "Zygmund.Proofs.orderedCoordinatePairBounds",
+      "proof_module": "Zygmund.Proofs.DependentSides.OrderedPair"
+    },
+    {
+      "contract": "Zygmund.Specification.OrderedSliceSelection",
+      "export": "ZygmundChecked.OrderedSliceSelection",
+      "proof": "Zygmund.Proofs.orderedSliceSelection",
+      "proof_module": "Zygmund.Proofs.Maximal.SliceEndpoints"
+    },
+    {
+      "contract": "Zygmund.Specification.OrderedSparseSelection",
+      "export": "ZygmundChecked.OrderedSparseSelection",
+      "proof": "Zygmund.Proofs.Supporting.orderedSparseSelection",
+      "proof_module": "Zygmund.Proofs.Maximal.FixedFamily"
+    },
+    {
+      "contract": "Zygmund.Specification.OrdinaryDyadicEndpoint",
+      "export": "ZygmundChecked.OrdinaryDyadicEndpoint",
+      "proof": "Zygmund.Proofs.ordinaryDyadicEndpoint",
+      "proof_module": "Zygmund.Proofs.Geometry.SignedEstimates"
+    },
+    {
+      "contract": "Zygmund.Specification.OrdinarySmallOverlapSharpPower",
+      "export": "ZygmundChecked.OrdinarySmallOverlapSharpPower",
+      "proof": "Zygmund.Proofs.Supporting.ordinarySmallOverlapSharpPower",
+      "proof_module": "Zygmund.Proofs.LabelCounting.FullGridBounds"
+    },
+    {
+      "contract": "Zygmund.Specification.OriginalSoriaSideLengths",
+      "export": "ZygmundChecked.OriginalSoriaSideLengths",
+      "proof": "Zygmund.Proofs.originalSoriaSideLengths_identity",
+      "proof_module": "Zygmund.Proofs.DependentSides.ContinuousExamples"
+    },
+    {
+      "contract": "Zygmund.Specification.Point",
+      "definition": true,
+      "export": "ZygmundChecked.Point"
+    },
+    {
+      "contract": "Zygmund.Specification.PositiveMonomialOrder",
+      "export": "ZygmundChecked.PositiveMonomialOrder",
+      "proof": "Zygmund.Proofs.positiveMonomialOrder",
+      "proof_module": "Zygmund.Proofs.DependentSides.ContinuousExamples"
+    },
+    {
+      "contract": "Zygmund.Specification.PrescribedDyadicCover",
+      "export": "ZygmundChecked.PrescribedDyadicCover",
+      "proof": "Zygmund.Proofs.prescribedDyadicCover",
+      "proof_module": "Zygmund.Proofs.Geometry.DyadicGrids"
+    },
+    {
+      "contract": "Zygmund.Specification.ProjectionLabelCount",
+      "export": "ZygmundChecked.ProjectionLabelCount",
+      "proof": "Zygmund.Proofs.projectionLabelCount",
+      "proof_module": "Zygmund.Proofs.DependentSides.ProjectionExclusions"
+    },
+    {
+      "contract": "Zygmund.Specification.ReciprocalPairEndpoint",
+      "export": "ZygmundChecked.ReciprocalPairEndpoint",
+      "proof": "Zygmund.Proofs.reciprocalPairEndpoint",
+      "proof_module": "Zygmund.Proofs.DependentSides.ReciprocalPairs"
+    },
+    {
+      "contract": "Zygmund.Specification.Rectangle",
+      "definition": true,
+      "export": "ZygmundChecked.Rectangle"
+    },
+    {
+      "contract": "Zygmund.Specification.RectangularAInfty",
+      "definition": true,
+      "export": "ZygmundChecked.RectangularAInfty"
+    },
+    {
+      "contract": "Zygmund.Specification.RectangularAp",
+      "definition": true,
+      "export": "ZygmundChecked.RectangularAp"
+    },
+    {
+      "contract": "Zygmund.Specification.RectangularDensityComparison",
+      "export": "ZygmundChecked.RectangularDensityComparison",
+      "proof": "Zygmund.Proofs.rectangularDensityComparison",
+      "proof_module": "Zygmund.Proofs.Maximal.MeasureComparison"
+    },
+    {
+      "contract": "Zygmund.Specification.RectangularWeightFamilyDoubling",
+      "export": "ZygmundChecked.RectangularWeightFamilyDoubling",
+      "proof": "Zygmund.Proofs.rectangularWeightFamilyDoubling",
+      "proof_module": "Zygmund.Proofs.Maximal.MeasureComparison"
+    },
+    {
+      "contract": "Zygmund.Specification.RetainedPiecesIntegral",
+      "export": "ZygmundChecked.RetainedPiecesIntegral",
+      "proof": "Zygmund.Proofs.Supporting.retainedPiecesIntegral",
+      "proof_module": "Zygmund.Proofs.LabelCounting.DensityLevels"
+    },
+    {
+      "contract": "Zygmund.Specification.RoundedFamilyExcludesPatterns",
+      "export": "ZygmundChecked.RoundedFamilyExcludesPatterns",
+      "proof": "Zygmund.Proofs.roundedFamilyExcludesPatterns",
+      "proof_module": "Zygmund.Proofs.Geometry.DyadicGrids"
+    },
+    {
+      "contract": "Zygmund.Specification.RoundedIndependentSideCount",
+      "export": "ZygmundChecked.RoundedIndependentSideCount",
+      "proof": "Zygmund.Proofs.roundedIndependentSideCount",
+      "proof_module": "Zygmund.Proofs.DependentSides.ContinuousTransfer"
+    },
+    {
+      "contract": "Zygmund.Specification.RoundedOrderedPairLabelBound",
+      "export": "ZygmundChecked.RoundedOrderedPairLabelBound",
+      "proof": "Zygmund.Proofs.roundedOrderedPairLabelBound",
+      "proof_module": "Zygmund.Proofs.DependentSides.OrderedPair"
+    },
+    {
+      "contract": "Zygmund.Specification.RoundedScaleBounds",
+      "export": "ZygmundChecked.RoundedScaleBounds",
+      "proof": "Zygmund.Proofs.roundedScaleBounds",
+      "proof_module": "Zygmund.Proofs.Geometry.DyadicGrids"
+    },
+    {
+      "contract": "Zygmund.Specification.SelectedOverlapPairing",
+      "export": "ZygmundChecked.SelectedOverlapPairing",
+      "proof": "Zygmund.Proofs.Supporting.selectedOverlapPairing",
+      "proof_module": "Zygmund.Proofs.Maximal.FixedFamily"
+    },
+    {
+      "contract": "Zygmund.Specification.SelectedSliceEndpoint",
+      "export": "ZygmundChecked.SelectedSliceEndpoint",
+      "proof": "Zygmund.Proofs.selectedSliceEndpoint",
+      "proof_module": "Zygmund.Proofs.Maximal.OrderedSliceSelection"
+    },
+    {
+      "contract": "Zygmund.Specification.SelectedSliceSparse",
+      "export": "ZygmundChecked.SelectedSliceSparse",
+      "proof": "Zygmund.Proofs.selectedSliceSparse"
+    },
+    {
+      "contract": "Zygmund.Specification.SetSparse",
+      "definition": true,
+      "export": "ZygmundChecked.SetSparse"
+    },
+    {
+      "contract": "Zygmund.Specification.SideLengthMap",
+      "definition": true,
+      "export": "ZygmundChecked.SideLengthMap"
+    },
+    {
+      "contract": "Zygmund.Specification.SignedClassSharpPowers",
+      "export": "ZygmundChecked.SignedClassSharpPowers",
+      "proof": "Zygmund.Proofs.signedClassSharpPowers",
+      "proof_module": "Zygmund.Proofs.DependentSides.FreeSideLowerBounds"
+    },
+    {
+      "contract": "Zygmund.Specification.SignedDistinctLabelBound",
+      "export": "ZygmundChecked.SignedDistinctLabelBound",
+      "proof": "Zygmund.Proofs.signedDistinctLabelBound",
+      "proof_module": "Zygmund.Proofs.Geometry.SignedEstimates"
+    },
+    {
+      "contract": "Zygmund.Specification.SignedWeaklyIncomparable",
+      "definition": true,
+      "export": "ZygmundChecked.SignedWeaklyIncomparable"
+    },
+    {
+      "contract": "Zygmund.Specification.SingletonSignedEndpoint",
+      "export": "ZygmundChecked.SingletonSignedEndpoint",
+      "proof": "Zygmund.Proofs.singletonSignDyadicEndpoint"
+    },
+    {
+      "contract": "Zygmund.Specification.SingletonSignedSparseOverlap",
+      "export": "ZygmundChecked.SingletonSignedSparseOverlap",
+      "proof": "Zygmund.Proofs.singletonSignedSparseOverlap",
+      "proof_module": "Zygmund.Proofs.Maximal.SliceEndpoints"
+    },
+    {
+      "contract": "Zygmund.Specification.SliceApBoundAt",
+      "definition": true,
+      "export": "ZygmundChecked.SliceApBoundAt"
+    },
+    {
+      "contract": "Zygmund.Specification.SmallMutualOverlap",
+      "definition": true,
+      "export": "ZygmundChecked.SmallMutualOverlap"
+    },
+    {
+      "contract": "Zygmund.Specification.SmallMutualOverlapSelection",
+      "export": "ZygmundChecked.SmallMutualOverlapSelection",
+      "proof": "Zygmund.Proofs.Supporting.smallMutualOverlapSelection",
+      "proof_module": "Zygmund.Proofs.LabelCounting.MutualOverlapSelection"
+    },
+    {
+      "contract": "Zygmund.Specification.SoriaCountLowerBound",
+      "export": "ZygmundChecked.SoriaCountLowerBound",
+      "proof": "Zygmund.Proofs.soriaCountLowerBound",
+      "proof_module": "Zygmund.Proofs.DependentSides.DyadicSoria"
+    },
+    {
+      "contract": "Zygmund.Specification.SoriaCounterexampleUpper",
+      "export": "ZygmundChecked.SoriaCounterexampleUpper",
+      "proof": "Zygmund.Proofs.soriaCounterexampleUpper",
+      "proof_module": "Zygmund.Proofs.DependentSides.EndpointExamples"
+    },
+    {
+      "contract": "Zygmund.Specification.SoriaSuccessiveRealizations",
+      "export": "ZygmundChecked.SoriaSuccessiveRealizations",
+      "proof": "Zygmund.Proofs.soriaSuccessiveRealizations",
+      "proof_module": "Zygmund.Proofs.DependentSides.ContinuousExamples"
+    },
+    {
+      "contract": "Zygmund.Specification.SparseOverlapToEndpoint",
+      "export": "ZygmundChecked.SparseOverlapToEndpoint",
+      "proof": "Zygmund.Proofs.Supporting.sparseOverlapToEndpoint",
+      "proof_module": "Zygmund.Proofs.Maximal.FixedFamily"
+    },
+    {
+      "contract": "Zygmund.Specification.SparseOverlapToStrong",
+      "export": "ZygmundChecked.SparseOverlapToStrong",
+      "proof": "Zygmund.Proofs.Supporting.sparseOverlapToStrong",
+      "proof_module": "Zygmund.Proofs.Maximal.FixedFamily"
+    },
+    {
+      "contract": "Zygmund.Specification.StrictLabelsGiveContainment",
+      "export": "ZygmundChecked.StrictLabelsGiveContainment",
+      "proof": "Zygmund.Proofs.Supporting.strictLabelsGiveContainment"
+    },
+    {
+      "contract": "Zygmund.Specification.StrongEstimate",
+      "definition": true,
+      "export": "ZygmundChecked.StrongEstimate"
+    },
+    {
+      "contract": "Zygmund.Specification.StrongToSparseOverlap",
+      "export": "ZygmundChecked.StrongToSparseOverlap",
+      "proof": "Zygmund.Proofs.Supporting.strongToSparseOverlap",
+      "proof_module": "Zygmund.Proofs.Maximal.FixedFamily"
+    },
+    {
+      "contract": "Zygmund.Specification.SuccessiveSideExclusions",
+      "export": "ZygmundChecked.SuccessiveSideExclusions",
+      "proof": "Zygmund.Proofs.successiveSideExclusions",
+      "proof_module": "Zygmund.Proofs.DependentSides.SuccessiveMonotonicity"
+    },
+    {
+      "contract": "Zygmund.Specification.SuccessiveSideMaximalBounds",
+      "export": "ZygmundChecked.SuccessiveSideMaximalBounds",
+      "proof": "Zygmund.Proofs.successiveAndMonomialMaximalBoundsAndSharpness.successive"
+    },
+    {
+      "contract": "Zygmund.Specification.SuccessiveSideSharpness",
+      "export": "ZygmundChecked.SuccessiveSideSharpness",
+      "proof": "Zygmund.Proofs.successiveAndMonomialMaximalBoundsAndSharpness.successiveSharpness"
+    },
+    {
+      "contract": "Zygmund.Specification.LebesgueReyMaximalAndSparseOverlap.overlapSharp",
+      "export": "ZygmundChecked.LebesgueReyMaximalAndSparseOverlap.overlapSharp",
+      "field": true,
+      "proof": "@Zygmund.Specification.LebesgueReyMaximalAndSparseOverlap.overlapSharp Zygmund.Proofs.FamilyEstimates.reyConjecture"
+    },
+    {
+      "contract": "Zygmund.Specification.LebesgueReyMaximalAndSparseOverlap.strongSharp",
+      "export": "ZygmundChecked.LebesgueReyMaximalAndSparseOverlap.strongSharp",
+      "field": true,
+      "proof": "@Zygmund.Specification.LebesgueReyMaximalAndSparseOverlap.strongSharp Zygmund.Proofs.FamilyEstimates.reyConjecture"
+    },
+    {
+      "contract": "Zygmund.Specification.ThreeFreeMonomialPatterns",
+      "export": "ZygmundChecked.ThreeFreeMonomialPatterns",
+      "proof": "Zygmund.Proofs.threeFreeMonomialPatterns",
+      "proof_module": "Zygmund.Proofs.DependentSides.ThreeFreeMonomialPatterns"
+    },
+    {
+      "contract": "Zygmund.Specification.ThreeFreeMonomialStrongBound",
+      "export": "ZygmundChecked.ThreeFreeMonomialStrongBound",
+      "proof": "Zygmund.Proofs.threeFreeMonomialStrongBound",
+      "proof_module": "Zygmund.Proofs.DependentSides.ContinuousExamples"
+    },
+    {
+      "contract": "Zygmund.Specification.TuplesExclude",
+      "definition": true,
+      "export": "ZygmundChecked.TuplesExclude"
+    },
+    {
+      "contract": "Zygmund.Specification.TwoCoordinateDyadicProjection",
+      "export": "ZygmundChecked.TwoCoordinateDyadicProjection",
+      "proof": "Zygmund.Proofs.twoCoordinateDyadicProjection",
+      "proof_module": "Zygmund.Proofs.DependentSides.ProjectionExclusions"
+    },
+    {
+      "contract": "Zygmund.Specification.TwoCoordinateLabelCount",
+      "export": "ZygmundChecked.TwoCoordinateLabelCount",
+      "proof": "Zygmund.Proofs.twoCoordinateLabelCount",
+      "proof_module": "Zygmund.Proofs.DependentSides.ProjectionExclusions"
+    },
+    {
+      "contract": "Zygmund.Statements.CompressDyadicLabels",
+      "export": "ZygmundChecked.Statements.CompressDyadicLabels",
+      "proof": "Zygmund.Proofs.compressDyadicLabels"
+    },
+    {
+      "contract": "Zygmund.Statements.CoordinateHalfRetention",
+      "export": "ZygmundChecked.Statements.CoordinateHalfRetention",
+      "proof": "Zygmund.Statements.coordinateHalfRetention"
+    },
+    {
+      "contract": "Zygmund.Statements.SuccessiveAndMonomialSideMaximalBounds",
+      "export": "ZygmundChecked.Statements.SuccessiveAndMonomialSideMaximalBounds",
+      "proof": "Zygmund.Proofs.dependentSideMaximalBounds"
+    },
+    {
+      "contract": "Zygmund.Statements.DyadicFreeSideLowerBounds",
+      "export": "ZygmundChecked.Statements.DyadicFreeSideLowerBounds",
+      "proof": "Zygmund.Proofs.FamilyEstimates.freeSideLower.dyadic"
+    },
+    {
+      "contract": "Zygmund.Statements.DyadicLabelRootBound",
+      "export": "ZygmundChecked.Statements.DyadicLabelRootBound",
+      "proof": "Zygmund.Proofs.dyadicLabelRootBound"
+    },
+    {
+      "contract": "Zygmund.Statements.DyadicProductTest",
+      "export": "ZygmundChecked.Statements.DyadicProductTest",
+      "proof": "Zygmund.Proofs.dyadicProductTest"
+    },
+    {
+      "contract": "Zygmund.Statements.DyadicSoriaExample",
+      "export": "ZygmundChecked.Statements.DyadicSoriaExample",
+      "proof": "Zygmund.Proofs.dyadicSoriaExample",
+      "proof_module": "Zygmund.Proofs.DependentSides.DyadicSoria"
+    },
+    {
+      "contract": "Zygmund.Statements.LastNegativeSignDyadicEndpoint",
+      "export": "ZygmundChecked.Statements.LastNegativeSignDyadicEndpoint",
+      "proof": "Zygmund.Proofs.dyadicZygmundEndpoint"
+    },
+    {
+      "contract": "Zygmund.Statements.IntegerPowers.MissingLabelBound",
+      "export": "ZygmundChecked.Statements.IntegerPowers.MissingLabelBound",
+      "proof": "Zygmund.Statements.IntegerPowers.missingLabelBound"
+    },
+    {
+      "contract": "Zygmund.Statements.IntegerPowers.SideLengthPowerTheorem",
+      "export": "ZygmundChecked.Statements.IntegerPowers.SideLengthPowerTheorem",
+      "proof": "Zygmund.Statements.IntegerPowers.sideLengthPowerTheorem"
+    },
+    {
+      "contract": "Zygmund.Statements.IntegerStrongGrowth",
+      "export": "ZygmundChecked.Statements.IntegerStrongGrowth",
+      "proof": "Zygmund.Statements.IntegerPowers.integerStrongGrowth"
+    },
+    {
+      "contract": "Zygmund.Statements.LabelCountGrowth",
+      "export": "ZygmundChecked.Statements.LabelCountGrowth",
+      "proof": "Zygmund.Proofs.labelCountGrowth"
+    },
+    {
+      "contract": "Zygmund.Statements.LacunaryLabelConstruction",
+      "export": "ZygmundChecked.Statements.LacunaryLabelConstruction",
+      "proof": "Zygmund.Statements.lacunaryLabelConstruction"
+    },
+    {
+      "contract": "Zygmund.Statements.LacunaryQuadraticLabelCount",
+      "export": "ZygmundChecked.Statements.LacunaryQuadraticLabelCount",
+      "proof": "Zygmund.Statements.lacunaryQuadraticLabelCount"
+    },
+    {
+      "contract": "Zygmund.Statements.LacunaryIteratedLogarithmAndStrongBounds",
+      "export": "ZygmundChecked.Statements.LacunaryIteratedLogarithmAndStrongBounds",
+      "proof": "Zygmund.Proofs.lacunaryVolumeOneMaximalBounds"
+    },
+    {
+      "contract": "Zygmund.Statements.MaximalBoundsFromLabelCounts",
+      "export": "ZygmundChecked.Statements.MaximalBoundsFromLabelCounts",
+      "proof": "Zygmund.Proofs.maximalCountingPrinciple"
+    },
+    {
+      "contract": "Zygmund.Statements.MinimumCoordinateLabelBound",
+      "export": "ZygmundChecked.Statements.MinimumCoordinateLabelBound",
+      "proof": "Zygmund.Proofs.Supporting.minimumCoordinateLabelBound"
+    },
+    {
+      "contract": "Zygmund.Statements.WeaklyIncomparableMaximalAndSparseOverlap",
+      "export": "ZygmundChecked.Statements.WeaklyIncomparableMaximalAndSparseOverlap",
+      "proof": "Zygmund.Proofs.reyMaximalAndSparseOverlap"
+    },
+    {
+      "contract": "Zygmund.Statements.ContinuousSeparatelyMonotoneMaximalBounds",
+      "export": "ZygmundChecked.Statements.ContinuousSeparatelyMonotoneMaximalBounds",
+      "proof": "Zygmund.Proofs.separatelyMonotoneMaximalBounds"
+    },
+    {
+      "contract": "Zygmund.Statements.SignedWeaklyIncomparableMaximalBounds",
+      "export": "ZygmundChecked.Statements.SignedWeaklyIncomparableMaximalBounds",
+      "proof": "Zygmund.Proofs.signedDyadicMaximalBounds"
+    },
+    {
+      "contract": "Zygmund.Statements.DyadicEndpointBySlicing",
+      "export": "ZygmundChecked.Statements.DyadicEndpointBySlicing",
+      "proof": "Zygmund.Proofs.singletonSignDyadicEndpoint"
+    },
+    {
+      "contract": "Zygmund.Statements.ZygmundConjecture",
+      "export": "ZygmundChecked.Statements.ZygmundConjecture",
+      "proof": "Zygmund.Proofs.zygmundConjectureBySlicing"
+    },
+    {
+      "contract": "Zygmund.Statements.ZygmundConjecture.endpoint",
+      "export": "ZygmundChecked.Statements.ZygmundConjecture.endpoint",
+      "field": true,
+      "proof": "@Zygmund.Statements.ZygmundConjecture.endpoint Zygmund.Proofs.zygmundConjecture"
+    },
+    {
+      "contract": "Zygmund.Statements.ZygmundConjecture.sharpness",
+      "export": "ZygmundChecked.Statements.ZygmundConjecture.sharpness",
+      "field": true,
+      "proof": "@Zygmund.Statements.ZygmundConjecture.sharpness Zygmund.Proofs.zygmundConjecture"
+    },
+    {
+      "contract": "Zygmund.Statements.SingletonSignDyadicEndpoint",
+      "export": "ZygmundChecked.Statements.SingletonSignDyadicEndpoint",
+      "proof": "Zygmund.Proofs.singletonSignDyadicEndpoint"
+    },
+    {
+      "contract": "Zygmund.Statements.DyadicZygmundEndpoint",
+      "export": "ZygmundChecked.Statements.DyadicZygmundEndpoint",
+      "proof": "Zygmund.Proofs.dyadicZygmundEndpoint"
+    },
+    {
+      "contract": "Zygmund.Statements.ReyMaximalAndSparseOverlap",
+      "export": "ZygmundChecked.Statements.ReyMaximalAndSparseOverlap",
+      "proof": "Zygmund.Proofs.reyMaximalAndSparseOverlapByCounting"
+    },
+    {
+      "contract": "Zygmund.Statements.SeparatelyMonotoneMaximalBounds",
+      "export": "ZygmundChecked.Statements.SeparatelyMonotoneMaximalBounds",
+      "proof": "Zygmund.Proofs.separatelyMonotoneMaximalEstimateAndSharpness"
+    },
+    {
+      "contract": "Zygmund.Statements.SeparatelyMonotoneMaximalBounds.endpointSharp",
+      "export": "ZygmundChecked.Statements.SeparatelyMonotoneMaximalBounds.endpointSharp",
+      "field": true,
+      "proof": "@Zygmund.Statements.SeparatelyMonotoneMaximalBounds.endpointSharp Zygmund.Proofs.separatelyMonotoneMaximalEstimateAndSharpness"
+    },
+    {
+      "contract": "Zygmund.Statements.SignedDyadicMaximalBounds",
+      "export": "ZygmundChecked.Statements.SignedDyadicMaximalBounds",
+      "proof": "Zygmund.Proofs.signedDyadicMaximalEstimateAndSharpness"
+    },
+    {
+      "contract": "Zygmund.Statements.SignedDyadicMaximalBounds.ordinaryObstruction",
+      "export": "ZygmundChecked.Statements.SignedDyadicMaximalBounds.ordinaryObstruction",
+      "field": true,
+      "proof": "@Zygmund.Statements.SignedDyadicMaximalBounds.ordinaryObstruction Zygmund.Proofs.signedDyadicMaximalEstimateAndSharpness"
+    },
+    {
+      "contract": "Zygmund.Statements.MaximalCountingPrinciple",
+      "export": "ZygmundChecked.Statements.MaximalCountingPrinciple",
+      "proof": "Zygmund.Proofs.countingPrincipleForDyadicMaximalOperators"
+    },
+    {
+      "contract": "Zygmund.Statements.MaximalCountingPrinciple.lower",
+      "export": "ZygmundChecked.Statements.MaximalCountingPrinciple.lower",
+      "field": true,
+      "proof": "@Zygmund.Statements.MaximalCountingPrinciple.lower Zygmund.Proofs.countingPrincipleForDyadicMaximalOperators"
+    },
+    {
+      "contract": "Zygmund.Statements.MaximalCountingPrinciple.upper",
+      "export": "ZygmundChecked.Statements.MaximalCountingPrinciple.upper",
+      "field": true,
+      "proof": "@Zygmund.Statements.MaximalCountingPrinciple.upper Zygmund.Proofs.countingPrincipleForDyadicMaximalOperators"
+    },
+    {
+      "contract": "Zygmund.Statements.DependentSideMaximalBounds",
+      "export": "ZygmundChecked.Statements.DependentSideMaximalBounds",
+      "proof": "Zygmund.Proofs.successiveAndMonomialMaximalBoundsAndSharpness"
+    },
+    {
+      "contract": "Zygmund.Statements.DependentSideMaximalBounds.successive",
+      "export": "ZygmundChecked.Statements.DependentSideMaximalBounds.successive",
+      "field": true,
+      "proof": "@Zygmund.Statements.DependentSideMaximalBounds.successive Zygmund.Proofs.successiveAndMonomialMaximalBoundsAndSharpness"
+    },
+    {
+      "contract": "Zygmund.Statements.DependentSideMaximalBounds.successiveSharpness",
+      "export": "ZygmundChecked.Statements.DependentSideMaximalBounds.successiveSharpness",
+      "field": true,
+      "proof": "@Zygmund.Statements.DependentSideMaximalBounds.successiveSharpness Zygmund.Proofs.successiveAndMonomialMaximalBoundsAndSharpness"
+    },
+    {
+      "contract": "Zygmund.Statements.LacunaryVolumeOneMaximalBounds",
+      "export": "ZygmundChecked.Statements.LacunaryVolumeOneMaximalBounds",
+      "proof": "Zygmund.Proofs.lacunaryVolumeOneBoundsAndSharpness"
+    },
+    {
+      "contract": "Zygmund.Statements.LacunaryVolumeOneMaximalBounds.strongLower",
+      "export": "ZygmundChecked.Statements.LacunaryVolumeOneMaximalBounds.strongLower",
+      "field": true,
+      "proof": "@Zygmund.Statements.LacunaryVolumeOneMaximalBounds.strongLower Zygmund.Proofs.lacunaryVolumeOneBoundsAndSharpness"
+    },
+    {
+      "contract": "Zygmund.Statements.LacunaryVolumeOneMaximalBounds.upper",
+      "export": "ZygmundChecked.Statements.LacunaryVolumeOneMaximalBounds.upper",
+      "field": true,
+      "proof": "@Zygmund.Statements.LacunaryVolumeOneMaximalBounds.upper Zygmund.Proofs.lacunaryVolumeOneBoundsAndSharpness"
+    },
+    {
+      "contract": "Zygmund.Statements.LacunaryVolumeOneMaximalBounds.youngLower",
+      "export": "ZygmundChecked.Statements.LacunaryVolumeOneMaximalBounds.youngLower",
+      "field": true,
+      "proof": "@Zygmund.Statements.LacunaryVolumeOneMaximalBounds.youngLower Zygmund.Proofs.lacunaryVolumeOneBoundsAndSharpness"
+    },
+    {
+      "contract": "Zygmund.Statements.UniformExclusionCounts",
+      "export": "ZygmundChecked.Statements.UniformExclusionCounts",
+      "proof": "fun {_m} => Zygmund.Proofs.uniformExclusionCounts"
+    },
+    {
+      "contract": "Zygmund.Statements.WeightedSignedMaximal",
+      "export": "ZygmundChecked.Statements.WeightedSignedMaximal",
+      "proof": "Zygmund.Proofs.signedDyadicMaximalEstimateAndSharpness.strong"
+    },
+    {
+      "contract": "Zygmund.Statements.CoordinatewiseNondecreasingEndpoint",
+      "export": "ZygmundChecked.Statements.CoordinatewiseNondecreasingEndpoint",
+      "proof": "Zygmund.Proofs.zygmundConjecture"
+    },
+    {
+      "contract": "Zygmund.Specification.VolumeOneRectangles",
+      "export": "ZygmundChecked.VolumeOneRectangles",
+      "proof": "Zygmund.Proofs.volumeOneRectangles",
+      "proof_module": "Zygmund.Proofs.Geometry.SignedEstimates"
+    },
+    {
+      "contract": "Zygmund.Specification.WeakIncomparabilityOfSlices",
+      "export": "ZygmundChecked.WeakIncomparabilityOfSlices",
+      "proof": "Zygmund.Proofs.weakIncomparabilityOfSlices",
+      "proof_module": "Zygmund.Proofs.Maximal.SliceEndpoints"
+    },
+    {
+      "contract": "Zygmund.Specification.WeaklyIncomparable",
+      "definition": true,
+      "export": "ZygmundChecked.WeaklyIncomparable"
+    },
+    {
+      "contract": "Zygmund.Specification.WeaklyIncomparableMaximalEstimate",
+      "export": "ZygmundChecked.WeaklyIncomparableMaximalEstimate",
+      "proof": "Zygmund.Proofs.FamilyEstimates.reyConjecture.strong"
+    },
+    {
+      "contract": "Zygmund.Specification.WeaklyIncomparableOverlap",
+      "export": "ZygmundChecked.WeaklyIncomparableOverlap",
+      "proof": "Zygmund.Proofs.reyMaximalAndSparseOverlap.overlap"
+    },
+    {
+      "contract": "Zygmund.Specification.WeaklyIncomparableWithMixedSigns",
+      "definition": true,
+      "export": "ZygmundChecked.WeaklyIncomparableWithMixedSigns"
+    },
+    {
+      "contract": "Zygmund.Specification.WeightedFullGridEndpoint",
+      "export": "ZygmundChecked.WeightedFullGridEndpoint",
+      "proof": "Zygmund.Proofs.Supporting.weightedFullGridEndpoint",
+      "proof_module": "Zygmund.Proofs.LabelCounting.FullGridBounds"
+    },
+    {
+      "contract": "Zygmund.Specification.WeightedMaximalComparison",
+      "export": "ZygmundChecked.WeightedMaximalComparison",
+      "proof": "Zygmund.Proofs.weightedMaximalComparison",
+      "proof_module": "Zygmund.Proofs.Maximal.MeasureComparison"
+    },
+    {
+      "contract": "Zygmund.Specification.WeightedMaximalTransfer",
+      "export": "ZygmundChecked.WeightedMaximalTransfer",
+      "proof": "Zygmund.Proofs.Supporting.weightedMaximalTransfer",
+      "proof_module": "Zygmund.Proofs.LabelCounting.FullGridBounds"
+    },
+    {
+      "contract": "Zygmund.Specification.WeightedMixedSignDyadicEndpoint",
+      "export": "ZygmundChecked.WeightedMixedSignDyadicEndpoint",
+      "proof": "Zygmund.Proofs.signedDyadicMaximalEstimateAndSharpness.mixedEndpoint"
+    },
+    {
+      "contract": "Zygmund.Specification.WeightedMonotoneBounds",
+      "export": "ZygmundChecked.WeightedMonotoneBounds",
+      "proof": "Zygmund.Proofs.separatelyMonotoneMaximalEstimateAndSharpness.upper"
+    },
+    {
+      "contract": "Zygmund.Specification.WeightedMonotoneDyadicCountingEndpoint",
+      "export": "ZygmundChecked.WeightedMonotoneDyadicCountingEndpoint",
+      "proof": "Zygmund.Proofs.weightedMonotoneDyadicCountingEndpoint",
+      "proof_module": "Zygmund.Proofs.Geometry.SignedEstimates"
+    },
+    {
+      "contract": "Zygmund.Specification.WeightedNonincreasingEndpoint",
+      "export": "ZygmundChecked.WeightedNonincreasingEndpoint",
+      "proof": "Zygmund.Proofs.weightedNonincreasingEndpoint",
+      "proof_module": "Zygmund.Proofs.DependentSides.ProjectionExclusions"
+    },
+    {
+      "contract": "Zygmund.Specification.WeightedWeaklyIncomparableMaximal",
+      "export": "ZygmundChecked.WeightedWeaklyIncomparableMaximal",
+      "proof": "Zygmund.Proofs.reyMaximalAndSparseOverlap.maximal"
+    },
+    {
+      "contract": "Zygmund.Specification.cubeIco",
+      "definition": true,
+      "export": "ZygmundChecked.cubeIco"
+    },
+    {
+      "contract": "Zygmund.Specification.cubeRectangles",
+      "definition": true,
+      "export": "ZygmundChecked.cubeRectangles"
+    },
+    {
+      "contract": "Zygmund.Specification.densityMassSum",
+      "definition": true,
+      "export": "ZygmundChecked.densityMassSum"
+    },
+    {
+      "contract": "Zygmund.Specification.densitySubfamily",
+      "definition": true,
+      "export": "ZygmundChecked.densitySubfamily"
+    },
+    {
+      "contract": "Zygmund.Specification.distinctCount",
+      "definition": true,
+      "export": "ZygmundChecked.distinctCount"
+    },
+    {
+      "contract": "Zygmund.Specification.dyadicScaleRectangles",
+      "definition": true,
+      "export": "ZygmundChecked.dyadicScaleRectangles"
+    },
+    {
+      "contract": "Zygmund.Specification.dyadicZygmundRectangles",
+      "definition": true,
+      "export": "ZygmundChecked.dyadicZygmundRectangles"
+    },
+    {
+      "contract": "Zygmund.Specification.graphSideLengths",
+      "definition": true,
+      "export": "ZygmundChecked.graphSideLengths"
+    },
+    {
+      "contract": "Zygmund.Specification.gridChildren",
+      "definition": true,
+      "export": "ZygmundChecked.gridChildren"
+    },
+    {
+      "contract": "Zygmund.Specification.lacunaryLogLines",
+      "definition": true,
+      "export": "ZygmundChecked.lacunaryLogLines"
+    },
+    {
+      "contract": "Zygmund.Specification.lacunaryLogScales",
+      "definition": true,
+      "export": "ZygmundChecked.lacunaryLogScales"
+    },
+    {
+      "contract": "Zygmund.Specification.openRectangle",
+      "definition": true,
+      "export": "ZygmundChecked.openRectangle"
+    },
+    {
+      "contract": "Zygmund.Specification.rectangleChildren",
+      "definition": true,
+      "export": "ZygmundChecked.rectangleChildren"
+    },
+    {
+      "contract": "Zygmund.Specification.rectangleIco",
+      "definition": true,
+      "export": "ZygmundChecked.rectangleIco"
+    },
+    {
+      "contract": "Zygmund.Specification.roundedRectangles",
+      "definition": true,
+      "export": "ZygmundChecked.roundedRectangles"
+    },
+    {
+      "contract": "Zygmund.Specification.rounding",
+      "definition": true,
+      "export": "ZygmundChecked.rounding"
+    },
+    {
+      "contract": "Zygmund.Specification.scaleRectangles",
+      "definition": true,
+      "export": "ZygmundChecked.scaleRectangles"
+    },
+    {
+      "contract": "Zygmund.Specification.setAverage",
+      "definition": true,
+      "export": "ZygmundChecked.setAverage"
+    },
+    {
+      "contract": "Zygmund.Specification.setAverageMaximal",
+      "definition": true,
+      "export": "ZygmundChecked.setAverageMaximal"
+    },
+    {
+      "contract": "Zygmund.Specification.setOverlap",
+      "definition": true,
+      "export": "ZygmundChecked.setOverlap"
+    },
+    {
+      "contract": "Zygmund.Specification.setShadow",
+      "definition": true,
+      "export": "ZygmundChecked.setShadow"
+    },
+    {
+      "contract": "Zygmund.Specification.sliceFamilyIco",
+      "definition": true,
+      "export": "ZygmundChecked.sliceFamilyIco"
+    },
+    {
+      "contract": "Zygmund.Specification.sliceMeasure",
+      "definition": true,
+      "export": "ZygmundChecked.sliceMeasure"
+    },
+    {
+      "contract": "Zygmund.Specification.standardVolumeOneGraph",
+      "definition": true,
+      "export": "ZygmundChecked.standardVolumeOneGraph"
+    },
+    {
+      "contract": "Zygmund.Specification.volumeOneDyadicRectangles",
+      "definition": true,
+      "export": "ZygmundChecked.volumeOneDyadicRectangles"
+    },
+    {
+      "contract": "Zygmund.Specification.volumeOneOpenRectangles",
+      "definition": true,
+      "export": "ZygmundChecked.volumeOneOpenRectangles"
+    },
+    {
+      "contract": "Zygmund.Specification.volumeOneScaleMap",
+      "definition": true,
+      "export": "ZygmundChecked.volumeOneScaleMap"
+    },
+    {
+      "contract": "Zygmund.Specification.widthCount",
+      "definition": true,
+      "export": "ZygmundChecked.widthCount"
+    },
+    {
+      "contract": "Zygmund.Specification.zygmundRectangles",
+      "definition": true,
+      "export": "ZygmundChecked.zygmundRectangles"
+    }
+  ]
+}

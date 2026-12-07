@@ -11,3 +11,5 @@ _site/
 *.olean.private
 *.ir
 *.ir.sig
+/verifier/target/
+/zygmund-verify-aarch64-unknown-linux-gnu

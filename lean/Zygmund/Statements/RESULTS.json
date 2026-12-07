@@ -1,0 +1,1058 @@
+{
+  "guides_relative_to": "repository root",
+  "entries": [
+    {
+      "guide": "MAIN-STATEMENTS.md#the-zygmund-conjecture",
+      "heading": "Zygmund endpoint with slice weights",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.ContinuousSliceWeightBounds",
+          "proofs": [
+            "Zygmund.Proofs.continuousSliceWeightBounds"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "MAIN-STATEMENTS.md#separately-monotone-maximal-estimates",
+      "heading": "The strengthened Zygmund conjecture for separately monotone maps",
+      "results": [
+        {
+          "statement": "Zygmund.Statements.SeparatelyMonotoneMaximalBounds",
+          "proofs": [
+            "Zygmund.Proofs.separatelyMonotoneMaximalBounds"
+          ]
+        },
+        {
+          "statement": "Zygmund.Statements.ZygmundConjecture",
+          "proofs": [
+            "Zygmund.Proofs.zygmundConjecture",
+            "Zygmund.Proofs.zygmundConjectureBySlicing"
+          ],
+          "role": "Common classical case"
+        }
+      ]
+    },
+    {
+      "guide": "MAIN-STATEMENTS.md#rey-maximal-sparse-overlap",
+      "heading": "A strengthening of Rey's conjecture",
+      "results": [
+        {
+          "statement": "Zygmund.Statements.ReyMaximalAndSparseOverlap",
+          "proofs": [
+            "Zygmund.Proofs.reyMaximalAndSparseOverlapByMartingales",
+            "Zygmund.Proofs.reyMaximalAndSparseOverlapByCounting"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "MAIN-STATEMENTS.md#dyadic-zygmund-endpoint",
+      "heading": "Dyadic Zygmund endpoint for a singleton sign",
+      "results": [
+        {
+          "statement": "Zygmund.Statements.SingletonSignDyadicEndpoint",
+          "proofs": [
+            "Zygmund.Proofs.singletonSignDyadicEndpoint"
+          ]
+        },
+        {
+          "role": "The last coordinate as the negative singleton",
+          "statement": "Zygmund.Statements.DyadicZygmundEndpoint",
+          "proofs": [
+            "Zygmund.Proofs.dyadicZygmundEndpoint"
+          ],
+          "rectangular_weight_variant": "Zygmund.Proofs.dyadicZygmundEndpointByCounting"
+        }
+      ]
+    },
+    {
+      "guide": "MAIN-STATEMENTS.md#signed-dyadic-maximal-estimates",
+      "heading": "Dyadic maximal estimates under weak incomparability with signs",
+      "results": [
+        {
+          "statement": "Zygmund.Statements.SignedDyadicMaximalBounds",
+          "proofs": [
+            "Zygmund.Proofs.signedDyadicMaximalBounds"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "MAIN-STATEMENTS.md#how-the-zygmund-estimates-are-proved",
+      "heading": "How the Zygmund estimates are proved",
+      "proof_routes": [
+        {
+          "label": "Preservation of the exclusion",
+          "proof": "Zygmund.Proofs.roundedFamilyExcludesPatterns"
+        },
+        {
+          "label": "Transfer of the estimate",
+          "proof": "Zygmund.Proofs.continuousTransfer"
+        },
+        {
+          "label": "Counting proof",
+          "proof": "Zygmund.Proofs.mixedSignDyadicEndpointByCounting"
+        },
+        {
+          "label": "Slicing proof",
+          "proof": "Zygmund.Proofs.dyadicZygmundEndpointOfOverlap"
+        }
+      ]
+    },
+    {
+      "guide": "MAIN-STATEMENTS.md#maximal-counting-principle",
+      "heading": "A counting principle for geometric maximal operators",
+      "results": [
+        {
+          "statement": "Zygmund.Statements.MaximalCountingPrinciple",
+          "proofs": [
+            "Zygmund.Proofs.maximalCountingPrinciple"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "MAIN-STATEMENTS.md#dependent-side-estimates",
+      "heading": "Several dependent sides",
+      "results": [
+        {
+          "statement": "Zygmund.Statements.DependentSideMaximalBounds",
+          "proofs": [
+            "Zygmund.Proofs.dependentSideMaximalBounds"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "MAIN-STATEMENTS.md#lacunary-iterated-logarithm",
+      "heading": "A sharp iterated logarithm",
+      "results": [
+        {
+          "statement": "Zygmund.Statements.LacunaryVolumeOneMaximalBounds",
+          "proofs": [
+            "Zygmund.Proofs.lacunaryVolumeOneMaximalBounds"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "SUPPORTING-STATEMENTS.md#result-signed-graph",
+      "heading": "One monotone relation",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.MonotoneGraphExcludesPattern",
+          "proofs": [
+            "Zygmund.Proofs.monotoneGraphExcludesPattern"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "SUPPORTING-STATEMENTS.md#result-fixed-endpoint-strong",
+      "heading": "From the endpoint to strong $`L^p`$",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.EndpointToStrong",
+          "proofs": [
+            "Zygmund.Proofs.Supporting.endpointToStrong"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "SUPPORTING-STATEMENTS.md#result-moments-exponential",
+      "heading": "Moments and exponential integrability",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.MomentsAndExponentialIntegrability",
+          "proofs": [
+            "Zygmund.Proofs.Supporting.momentsAndExponentialIntegrability"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "SUPPORTING-STATEMENTS.md#result-fixed-strong-overlap",
+      "heading": "From strong $`L^p`$ to sparse overlap",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.StrongToSparseOverlap",
+          "proofs": [
+            "Zygmund.Proofs.Supporting.strongToSparseOverlap"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "SUPPORTING-STATEMENTS.md#result-fixed-selection",
+      "heading": "Selection in a prescribed order",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.OrderedSparseSelection",
+          "proofs": [
+            "Zygmund.Proofs.Supporting.orderedSparseSelection"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "SUPPORTING-STATEMENTS.md#result-fixed-finite-reduction",
+      "heading": "Reduction to finite families",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.FixedFamilyFiniteReduction",
+          "proofs": [
+            "Zygmund.Proofs.Supporting.fixedFamilyFiniteReduction"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "SUPPORTING-STATEMENTS.md#result-fixed-overlap-strong",
+      "heading": "From sparse overlap to strong $`L^p`$",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.SparseOverlapToStrong",
+          "proofs": [
+            "Zygmund.Proofs.Supporting.sparseOverlapToStrong"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "SUPPORTING-STATEMENTS.md#result-selected-pairing",
+      "heading": "Pairing on a selected family",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.SelectedOverlapPairing",
+          "proofs": [
+            "Zygmund.Proofs.Supporting.selectedOverlapPairing"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "SUPPORTING-STATEMENTS.md#result-fixed-overlap-endpoint",
+      "heading": "From sparse overlap to the endpoint",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.SparseOverlapToEndpoint",
+          "proofs": [
+            "Zygmund.Proofs.Supporting.sparseOverlapToEndpoint"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "SUPPORTING-STATEMENTS.md#the-optimal-powers-for-a-fixed-family",
+      "heading": "The optimal powers for a fixed family",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.FixedFamilyOptimalPowers",
+          "proofs": [
+            "Zygmund.Proofs.Supporting.fixedFamilyOptimalPowers"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "SUPPORTING-STATEMENTS.md#result-weighted-maximal-transfer",
+      "heading": "Change of measure",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.WeightedMaximalTransfer",
+          "proofs": [
+            "Zygmund.Proofs.Supporting.weightedMaximalTransfer"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "SUPPORTING-STATEMENTS.md#result-weighted-maximal-comparison",
+      "heading": "Comparison of weighted and Lebesgue maximal operators",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.WeightedMaximalComparison",
+          "proofs": [
+            "Zygmund.Proofs.weightedMaximalComparison"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "SUPPORTING-STATEMENTS.md#result-selection",
+      "heading": "Córdoba–Fefferman selection lemma",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.OrderedSliceSelection",
+          "proofs": [
+            "Zygmund.Proofs.orderedSliceSelection"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "SUPPORTING-STATEMENTS.md#result-selected-slice-endpoint",
+      "heading": "Endpoint from overlap on the selected slices",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.SelectedSliceEndpoint",
+          "proofs": [
+            "Zygmund.Proofs.selectedSliceEndpoint"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "SUPPORTING-STATEMENTS.md#result-rounded-slices",
+      "heading": "Weak incomparability of slices",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.WeakIncomparabilityOfSlices",
+          "proofs": [
+            "Zygmund.Proofs.weakIncomparabilityOfSlices"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "SUPPORTING-STATEMENTS.md#result-phi-sparse",
+      "heading": "Sparse overlap under the slice condition",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.SingletonSignedSparseOverlap",
+          "proofs": [
+            "Zygmund.Proofs.singletonSignedSparseOverlap"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "SUPPORTING-STATEMENTS.md#result-independent-factor",
+      "heading": "Adjoining an independent side",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.IndependentFactorEndpoint",
+          "proofs": [
+            "Zygmund.Proofs.independentFactorEndpoint"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "SUPPORTING-STATEMENTS.md#result-iterated-log-count",
+      "heading": "Incomparable cells for a lacunary log-ratio",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.LacunaryCellCount",
+          "proofs": [
+            "Zygmund.Proofs.FamilyEstimates.paddedCellCount"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "SUPPORTING-STATEMENTS.md#result-phi-sparse-sharpness",
+      "heading": "Sharpness under incomparability",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.AdditiveGraphSparseSharpness",
+          "proofs": [
+            "Zygmund.Proofs.additiveGraphSparseSharpness"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "SUPPORTING-STATEMENTS.md#integer-powers",
+      "heading": "Integer powers in the strong $`L^p`$ estimate",
+      "results": [
+        {
+          "statement": "Zygmund.Statements.IntegerStrongGrowth",
+          "proofs": [
+            "Zygmund.Statements.IntegerPowers.integerStrongGrowth"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "SUPPORTING-STATEMENTS.md#lemma-counting-points-when-a-label-vector-is-missing",
+      "heading": "Counting points when a label vector is missing",
+      "results": [
+        {
+          "statement": "Zygmund.Statements.IntegerPowers.MissingLabelBound",
+          "proofs": [
+            "Zygmund.Statements.IntegerPowers.missingLabelBound"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "SUPPORTING-STATEMENTS.md#theorem-the-strong-power-of-a-family-of-side-lengths",
+      "heading": "The strong power of a family of side lengths",
+      "results": [
+        {
+          "statement": "Zygmund.Statements.IntegerPowers.SideLengthPowerTheorem",
+          "proofs": [
+            "Zygmund.Statements.IntegerPowers.sideLengthPowerTheorem"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#result-basic-label-counts",
+      "heading": "Comparison and projection of label counts",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.LabelCountComparison",
+          "proofs": [
+            "Zygmund.Proofs.Supporting.labelCountComparison"
+          ]
+        },
+        {
+          "statement": "Zygmund.Specification.LabelCountRescaling",
+          "proofs": [
+            "Zygmund.Proofs.Supporting.labelCountRescaling"
+          ]
+        },
+        {
+          "statement": "Zygmund.Specification.IndependentSideWidthCount",
+          "proofs": [
+            "Zygmund.Proofs.Supporting.independentSideWidthCount"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#result-uniform-exclusion-counts",
+      "heading": "Uniform counts under pattern exclusions",
+      "results": [
+        {
+          "statement": "Zygmund.Statements.UniformExclusionCounts",
+          "proofs": [
+            "Zygmund.Proofs.uniformExclusionCounts"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#result-label-growth",
+      "heading": "Power and logarithmic bounds for the counts",
+      "results": [
+        {
+          "statement": "Zygmund.Statements.LabelCountGrowth",
+          "proofs": [
+            "Zygmund.Proofs.labelCountGrowth"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#result-weak-label-count",
+      "heading": "Weak incomparability with signs",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.SignedDistinctLabelBound",
+          "proofs": [
+            "Zygmund.Proofs.signedDistinctLabelBound"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#result-signed-count",
+      "heading": "Weak incomparability with mixed signs",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.MixedSignWidthLabelBound",
+          "proofs": [
+            "Zygmund.Proofs.mixedSignWidthLabelBound"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#result-signed-all-minus",
+      "heading": "Volume-one rectangles",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.VolumeOneRectangles",
+          "proofs": [
+            "Zygmund.Proofs.volumeOneRectangles"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#sharpness-for-a-fixed-choice-of-signs",
+      "heading": "Sharpness for a fixed choice of signs",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.SignedClassSharpPowers",
+          "proofs": [
+            "Zygmund.Proofs.signedClassSharpPowers"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#result-label-local-width",
+      "heading": "Local overlap under small mutual overlap",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.LocalWidthOverlap",
+          "proofs": [
+            "Zygmund.Proofs.Supporting.localWidthOverlap"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#result-label-tail",
+      "heading": "From local overlap to $`L^q`$",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.LocalOverlapToMoments",
+          "proofs": [
+            "Zygmund.Proofs.Supporting.localOverlapToMoments"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#result-label-local-sparse",
+      "heading": "Local overlap for sparse families",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.LocalSparseOverlap",
+          "proofs": [
+            "Zygmund.Proofs.Supporting.localSparseOverlap"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#result-density-stops",
+      "heading": "Overlap of stopping cubes",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.Density.StoppingOverlapTail",
+          "proofs": [
+            "Zygmund.Proofs.Supporting.stoppingOverlapTail"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#result-density-shadow",
+      "heading": "Fibre densities on a rectangular shadow",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.Density.RectangularShadowFibreBound",
+          "proofs": [
+            "Zygmund.Proofs.Supporting.rectangularShadowFibreBound"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#selecting-half-of-the-children-in-each-coordinate",
+      "heading": "Selecting half of the children in each coordinate",
+      "results": [
+        {
+          "statement": "Zygmund.Statements.CoordinateHalfRetention",
+          "proofs": [
+            "Zygmund.Statements.coordinateHalfRetention"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#result-signed-overlap",
+      "heading": "Sparse overlap for mixed signs",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.LebesgueLocalWidthOverlap",
+          "proofs": [
+            "Zygmund.Proofs.Supporting.lebesgueLocalWidthOverlap"
+          ]
+        },
+        {
+          "statement": "Zygmund.Specification.MixedSignSmallOverlap",
+          "proofs": [
+            "Zygmund.Proofs.Supporting.mixedSignSmallOverlap"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#sharpness-under-small-mutual-overlap",
+      "heading": "Sharpness under small mutual overlap",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.OrdinarySmallOverlapSharpPower",
+          "proofs": [
+            "Zygmund.Proofs.Supporting.ordinarySmallOverlapSharpPower"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#result-label-projections",
+      "heading": "Exclusions on every set of $`k+1`$ coordinates",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.ProjectionLabelCount",
+          "proofs": [
+            "Zygmund.Proofs.projectionLabelCount"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#result-soria-count",
+      "heading": "Incomparable vectors with two distinguished coordinates",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.TwoCoordinateLabelCount",
+          "proofs": [
+            "Zygmund.Proofs.twoCoordinateLabelCount"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#result-projection-strong",
+      "heading": "$`L^p`$ bound from exclusions on every set of $`k+1`$ coordinates",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.DyadicProjectionStrong",
+          "proofs": [
+            "Zygmund.Proofs.dyadicProjectionStrong"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#result-dyadic-soria",
+      "heading": "Endpoint with two distinguished coordinates",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.DyadicTwoCoordinateEndpoint",
+          "proofs": [
+            "Zygmund.Proofs.dyadicTwoCoordinateEndpoint"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#reciprocal-pairs",
+      "heading": "Reciprocal pairs",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.ReciprocalPairEndpoint",
+          "proofs": [
+            "Zygmund.Proofs.reciprocalPairEndpoint"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#result-common-pattern",
+      "heading": "A common excluded pattern",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.CommonPatternLabelCount",
+          "proofs": [
+            "Zygmund.Proofs.commonPatternLabelCount"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#result-coupled-graph",
+      "heading": "A common exclusion from successive monotone dependence",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.SuccessiveSideExclusions",
+          "proofs": [
+            "Zygmund.Proofs.successiveSideExclusions"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#result-dyadic-soria-family",
+      "heading": "Sharp strong estimates for the dyadic Soria family",
+      "results": [
+        {
+          "statement": "Zygmund.Statements.DyadicSoriaExample",
+          "proofs": [
+            "Zygmund.Proofs.dyadicSoriaExample"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#result-ordered-coordinate-pair",
+      "heading": "The endpoint for two coordinates ordered together",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.OrderedCoordinatePairBounds",
+          "proofs": [
+            "Zygmund.Proofs.orderedCoordinatePairBounds"
+          ]
+        },
+        {
+          "statement": "Zygmund.Specification.RoundedOrderedPairLabelBound",
+          "proofs": [
+            "Zygmund.Proofs.roundedOrderedPairLabelBound"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#result-monomial-exclusions",
+      "heading": "Exclusions for monomial sides",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.MonomialExclusions",
+          "proofs": [
+            "Zygmund.Proofs.monomialExclusions"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/COUNTING.md#result-soria-count-lower",
+      "heading": "Sharpness of the incomparable count for $`(s,t,st,st^2)`$",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.SoriaCountLowerBound",
+          "proofs": [
+            "Zygmund.Proofs.soriaCountLowerBound"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/MARTINGALE.md#result-square",
+      "heading": "Product maximal square-function estimate",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.Martingale.MaximalSquareFunctionEstimate",
+          "proofs": [
+            "Zygmund.Proofs.FamilyEstimates.maximalSquareFunctionEstimate"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/MARTINGALE.md#result-scalar-estimate",
+      "heading": "A scalar estimate",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.Martingale.ScalarEstimate",
+          "proofs": [
+            "Zygmund.Proofs.scalarEstimate"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/MARTINGALE.md#result-weighted-square",
+      "heading": "A weighted square-function estimate",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.Martingale.WeightedSquareFunctionEstimate",
+          "proofs": [
+            "Zygmund.Proofs.FamilyEstimates.weightedSquareFunctionEstimate"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/MARTINGALE.md#result-product-square",
+      "heading": "A product square-function estimate",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.Martingale.ProductWeightedSquareFunctionEstimate",
+          "proofs": [
+            "Zygmund.Proofs.FamilyEstimates.productWeightedSquareFunctionEstimate"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/MARTINGALE.md#result-projection",
+      "heading": "The finite formula for the martingale projection",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.Martingale.ProjectionFullSum",
+          "proofs": [
+            "Zygmund.Proofs.projectionFullSum"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/MARTINGALE.md#result-lower-coordinate-averages",
+      "heading": "Formula in fewer coordinates",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.Martingale.ProjectionPartialAverages",
+          "proofs": [
+            "Zygmund.Proofs.projectionPartialAverages"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/MARTINGALE.md#result-cross",
+      "heading": "Differences of the projected function",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.Martingale.ProjectionDifferences",
+          "proofs": [
+            "Zygmund.Proofs.projectionDifferences"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/MARTINGALE.md#result-averaging-rectangles",
+      "heading": "Two descriptions of the averaging rectangles",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.Martingale.AveragingRectanglesDescription",
+          "proofs": [
+            "Zygmund.Proofs.averagingRectanglesDescription"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/MARTINGALE.md#result-averaging-rectangle-containment",
+      "heading": "Containment of averaging rectangles",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.Martingale.AveragingRectangleContainment",
+          "proofs": [
+            "Zygmund.Proofs.averagingRectangleContainment"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/MARTINGALE.md#result-averaging-geometry",
+      "heading": "Geometry of the enlarged family",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.Martingale.AveragingFamilyGeometry",
+          "proofs": [
+            "Zygmund.Proofs.averagingFamilyGeometry"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/MARTINGALE.md#result-representation",
+      "heading": "Formula in fewer coordinates on the enlarged family",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.Martingale.RepresentationOfAverages",
+          "proofs": [
+            "Zygmund.Proofs.representationOfAverages"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/MARTINGALE.md#result-maximal-to-square",
+      "heading": "Reduction to square functions",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.Martingale.MaximalSquareFunctionReduction",
+          "proofs": [
+            "Zygmund.Proofs.maximalSquareFunctionReduction"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/MARTINGALE.md#result-projected-square",
+      "heading": "A square-function estimate for the projected function",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.Martingale.ProjectedSquareFunctionEstimate",
+          "proofs": [
+            "Zygmund.Proofs.projectedSquareFunctionEstimate"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/MARTINGALE.md#result-projected-maximal",
+      "heading": "Maximal estimate for the projected function",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.Martingale.ProjectedMaximalEstimate",
+          "proofs": [
+            "Zygmund.Proofs.projectedMaximalEstimate"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/MARTINGALE.md#result-preserved-averages",
+      "heading": "Preserved averages",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.Martingale.ProjectionPreservesAverages",
+          "proofs": [
+            "Zygmund.Proofs.projectionPreservesAverages"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/MARTINGALE.md#result-represented-bound",
+      "heading": "Finite maximal estimate",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.Martingale.FiniteMaximalEstimate",
+          "proofs": [
+            "Zygmund.Proofs.finiteMaximalEstimate"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/CONTINUOUS.md#result-prescribed-cover",
+      "heading": "Dyadic covering at a prescribed scale",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.PrescribedDyadicCover",
+          "proofs": [
+            "Zygmund.Proofs.prescribedDyadicCover"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/CONTINUOUS.md#result-rounding-exclusions",
+      "heading": "Rounding preserves exclusions",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.RoundedFamilyExcludesPatterns",
+          "proofs": [
+            "Zygmund.Proofs.roundedFamilyExcludesPatterns"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/CONTINUOUS.md#result-continuous-comparison",
+      "heading": "Transfer of dyadic maximal estimates",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.ContinuousTransfer",
+          "proofs": [
+            "Zygmund.Proofs.continuousTransfer"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/CONTINUOUS.md#result-continuous-projection-strong",
+      "heading": "$`L^p`$ bound from exclusions on every set of $`k+1`$ coordinates",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.ContinuousProjectionStrong",
+          "proofs": [
+            "Zygmund.Proofs.continuousProjectionStrong"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/CONTINUOUS.md#result-continuous-two-coordinates",
+      "heading": "Endpoint with two distinguished side lengths",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.ContinuousTwoCoordinateEndpoint",
+          "proofs": [
+            "Zygmund.Proofs.continuousTwoCoordinateEndpoint"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/CONTINUOUS.md#result-continuous-independent-factor",
+      "heading": "Adjoining an independent side",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.ContinuousIndependentSideEndpoint",
+          "proofs": [
+            "Zygmund.Proofs.continuousIndependentSideEndpoint"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/CONTINUOUS.md#result-soria-independent",
+      "heading": "$`k`$ free sides and successive monotone dependence",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.SuccessiveSideMaximalBounds",
+          "proofs": [
+            "Zygmund.Proofs.weightedSuccessiveSideMaximalBounds"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/CONTINUOUS.md#result-monomial-strong",
+      "heading": "Monomial families with $`k`$ free sides",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.MonomialMaximalBounds",
+          "proofs": [
+            "Zygmund.Proofs.monomialMaximalBounds"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/CONTINUOUS.md#two-five-side-families",
+      "heading": "Two five-side families",
+      "results": [
+        {
+          "statement": "Zygmund.Specification.FiveSideEndpointExamples",
+          "proofs": [
+            "Zygmund.Proofs.fiveSideEndpointExamples"
+          ]
+        }
+      ]
+    },
+    {
+      "guide": "supporting/CONTINUOUS.md#result-free-scale-lower",
+      "heading": "Lower bound from the free sides",
+      "results": [
+        {
+          "statement": "Zygmund.Statements.DyadicFreeSideLowerBounds",
+          "proofs": [
+            "Zygmund.Proofs.FamilyEstimates.freeSideLower.dyadic"
+          ]
+        },
+        {
+          "statement": "Zygmund.Specification.FreeSideLowerBounds.continuous",
+          "proofs": [
+            "Zygmund.Proofs.FamilyEstimates.freeSideLower.continuous"
+          ]
+        }
+      ]
+    }
+  ]
+}

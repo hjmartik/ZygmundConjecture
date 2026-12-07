@@ -1,0 +1,15 @@
+{
+  "checkers": {
+    "con-leche": {
+      "revision": "bc6676101c488e21ce71a317b33905534d497e14",
+      "url": "https://github.com/leanprover/con-leche.git"
+    },
+    "con-ron": {
+      "revision": "6fd8fee454dd71398ed7975ff3517058b5f5d8b6",
+      "url": "https://github.com/leanprover/con-ron.git"
+    }
+  },
+  "lean_revision": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "toolchain": "leanprover/lean4:v4.36.0"
+}

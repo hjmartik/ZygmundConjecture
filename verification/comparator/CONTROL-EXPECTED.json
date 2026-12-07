@@ -1,0 +1,14 @@
+{
+  "definition-mismatch": {
+    "exit": 1,
+    "target": "compareFixture"
+  },
+  "positive": {
+    "exit": 0,
+    "target": "addition_commutes"
+  },
+  "statement-mismatch": {
+    "exit": 1,
+    "target": "addition_commutes"
+  }
+}

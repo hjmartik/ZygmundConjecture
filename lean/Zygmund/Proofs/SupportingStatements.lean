@@ -1,0 +1,54 @@
+module
+
+public import Zygmund.MaximalEstimates.ProductMaximalSquareFunctions
+public import Zygmund.MaximalEstimates.WeakIncomparability
+public import Zygmund.Proofs.Lacunary.ExtendedYoungFunctions
+public import Zygmund.Proofs.DependentSides.FreeSideNormLowerBounds
+public import Zygmund.Proofs.Lacunary.PaddedCellCounts
+public import Zygmund.Proofs.CoordinateHalfRetention
+public import Zygmund.Proofs.FreeSideNorm
+public import Zygmund.Proofs.FiniteLabels
+public import Zygmund.Proofs.IntegerPowers
+public import Zygmund.Proofs.IntegerPowers.FiniteBlockBounds
+public import Zygmund.Proofs.LacunaryLower
+public import Zygmund.Proofs.Maximal.AdditiveGraphSharpness
+public import Zygmund.Proofs.Maximal.ContinuousTransfer
+public import Zygmund.Proofs.Maximal.MeasureComparison
+public import Zygmund.Proofs.Maximal.MartingaleProjection
+public import Zygmund.Proofs.Maximal.OrderedSliceSelection
+public import Zygmund.Proofs.Maximal.SliceEndpoints
+public import Zygmund.Proofs.Maximal.ClassicalStrong
+public import Zygmund.Proofs.Maximal.ClassicalSparse
+public import Zygmund.Proofs.LabelCounting.FullGridBounds
+public import Zygmund.Proofs.LabelCounting.FibreWeights
+public import Zygmund.Proofs.Maximal.FixedFamily
+public import Zygmund.Proofs.LabelCounting.DensityLevels
+public import Zygmund.Proofs.LabelCounting.LebesgueLocalOverlap
+public import Zygmund.Proofs.LabelCounting.LocalOverlap
+public import Zygmund.Proofs.LabelCounting.MixedSigns
+public import Zygmund.Proofs.LabelCounting.BudgetRescaling
+public import Zygmund.Proofs.LabelCounting.MutualOverlapSelection
+public import Zygmund.Proofs.LabelCounting.RectangularShadows
+public import Zygmund.Proofs.LabelCounting.StoppingLabels
+public import Zygmund.Proofs.Geometry.DyadicGrids
+public import Zygmund.Proofs.Geometry.MonotoneGraphs
+public import Zygmund.Proofs.Lacunary.IntervalCells
+public import Zygmund.Proofs.Lacunary.RoundedEndpoint
+public import Zygmund.Proofs.Lacunary.WindowSelection
+public import Zygmund.Proofs.Lacunary.VolumeOne
+public import Zygmund.Proofs.DependentSides.SuccessiveMonotonicity
+public import Zygmund.Proofs.DependentSides.ContinuousExamples
+public import Zygmund.Proofs.DependentSides.EndpointExamples
+public import Zygmund.Proofs.DependentSides.ProjectionExclusions
+public import Zygmund.Proofs.DependentSides.FreeSideLowerBounds
+public import Zygmund.Proofs.DependentSides.MonomialBounds
+public import Zygmund.Proofs.DependentSides.OrderedPair
+public import Zygmund.Proofs.DependentSides.ReciprocalPairs
+public import Zygmund.Proofs.Geometry.SignedEstimates
+public import Zygmund.Proofs.DependentSides.DyadicSoria
+public import Zygmund.Proofs.DependentSides.ThreeFreeMonomialPatterns
+public import Zygmund.Proofs.DependentSides.ContinuousTransfer
+public import Zygmund.Proofs.SupportingCounts
+public import Zygmund.Proofs.ScalarAndDistinctLabelEstimates
+
+/-! # Proofs of the supporting statements -/
