@@ -197,11 +197,11 @@ $`\varrho`$ in rectangular $`A_\infty`$ on the corresponding product space.
 ```
 
 **(2)** For $`r=2`$, $`M_{\mathcal R(S),\mu}`$ satisfies the endpoint
-estimate [(3.1)](../SUPPORTING-STATEMENTS.md#eq-family-endpoint) with $`\alpha=k-\tfrac12`$.
+estimate [(1)](../SUPPORTING-STATEMENTS.md#eq-family-endpoint) with $`\alpha=k-\tfrac12`$.
 
 **(3)** For every $`r\ge1`$, the operator $`M_{\mathcal R(S\times(0,\infty)),\mu}`$
-obtained by adjoining an independent side satisfies [(3.1)](../SUPPORTING-STATEMENTS.md#eq-family-endpoint)
-with $`\alpha=k`$ and the strong estimate [(3.2)](../SUPPORTING-STATEMENTS.md#eq-family-strong) with $`\beta=k+1`$.
+obtained by adjoining an independent side satisfies [(1)](../SUPPORTING-STATEMENTS.md#eq-family-endpoint)
+with $`\alpha=k`$ and the strong estimate [(2)](../SUPPORTING-STATEMENTS.md#eq-family-strong) with $`\beta=k+1`$.
 
 The constants are independent of $`\phi`$ and the $`\chi_j`$. Taking $`k=r=2`$ gives the upper bounds in parts (1) and (2) of [Several dependent sides](../MAIN-STATEMENTS.md#dependent-side-estimates).
 
@@ -230,7 +230,7 @@ The following bounds are uniform in the exponents.
 ```
 
 **(2)** If $`k\ge2`$, $`m=k+2`$ and all $`a_{ji}\ge0`$, the endpoint
-estimate [(3.1)](../SUPPORTING-STATEMENTS.md#eq-family-endpoint) holds with $`\alpha=k-\tfrac12`$.
+estimate [(1)](../SUPPORTING-STATEMENTS.md#eq-family-endpoint) holds with $`\alpha=k-\tfrac12`$.
 
 **(3)** If $`k\ge2`$ and some $`i\le k`$ satisfies $`a_{ji}=0`$ for every $`j>k`$,
 the endpoint estimate holds with $`\alpha=k-1`$.

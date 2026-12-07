@@ -53,14 +53,14 @@ The endpoint and strong estimates are
 \mu(\{M_{\mathcal E,\mu}f>\lambda\})
 \le C\int_{\mathbb{R}^d}\frac{|f|}{\lambda}
 \left[\log\!\left(e+\frac{|f|}{\lambda}\right)\right]^\alpha\,\mathrm{d}\mu,
-\qquad \lambda>0, \tag{3.1}
+\qquad \lambda>0, \qquad\text{(1)}
 ```
 
 <a id="eq-family-strong"></a>
 
 ```math
 \|M_{\mathcal E,\mu} f\|_{L^p(\mu)}
-\le C(p')^\beta\|f\|_{L^p(\mu)},\qquad 1 \lt p \lt \infty . \tag{3.2}
+\le C(p')^\beta\|f\|_{L^p(\mu)},\qquad 1 \lt p \lt \infty . \qquad\text{(2)}
 ```
 
 For every $`1/2`$-sparse $`\mathcal G\subset\mathcal E`$, we ask for the exponential overlap estimate
@@ -88,7 +88,7 @@ The implications from sparse overlap to strong and endpoint estimates use the ha
 
 Let $`\mu`$ be a locally finite Borel measure on $`\mathbb{R}^d`$.
 Suppose $`M_{\mathcal E,\mu}`$ satisfies the endpoint estimate
-(3.1) with power $`\alpha\ge0`$ and constant $`A`$.
+[(1)](#eq-family-endpoint) with power $`\alpha\ge0`$ and constant $`A`$.
 Then
 
 ```math
@@ -135,7 +135,7 @@ q^\gamma\mu(\Omega)^{1/q},\qquad q\ge1.
 
 Let $`\mu`$ be a locally finite Borel measure on $`\mathbb{R}^d`$.
 Suppose $`M_{\mathcal E,\mu}`$ satisfies the strong estimate
-(3.2) with power $`\beta\ge0`$ and constant $`B>0`$.
+[(2)](#eq-family-strong) with power $`\beta\ge0`$ and constant $`B>0`$.
 Then for every $`0<\eta\le1`$ and every $`\eta`$-sparse
 $`\mathcal G\subset\mathcal E`$ we have
 
@@ -257,14 +257,14 @@ Let $`\mu`$ be a locally finite Borel measure on $`\mathbb{R}^d`$ and assume
 (3.4) for $`\mathcal E`$. Suppose that for some $`\gamma>0`$ every
 finite $`1/2`$-sparse $`\mathcal G\subset\mathcal E`$ satisfies (3.3)
 with the same constants $`c,C>0`$. Then $`M_{\mathcal E,\mu}`$ satisfies
-(3.1) with $`\alpha=\gamma`$ and a constant depending
+[(1)](#eq-family-endpoint) with $`\alpha=\gamma`$ and a constant depending
 only on $`\gamma,c,C`$ and $`K`$.
 
 [Lean statement](lean/Zygmund/Specification/FixedFamily.lean#L167) · [Proof](lean/Zygmund/Proofs/Maximal/FixedFamily.lean#L203)
 
 ### The optimal powers for a fixed family
 
-Assume the halo bound (3.4). Let $`\alpha,\beta,\gamma`$ be the infima of the admissible powers in the endpoint estimate (3.1), the strong estimate (3.2) and the sparse overlap estimate (3.3), respectively. Whenever these infima are finite,
+Assume the halo bound (3.4). Let $`\alpha,\beta,\gamma`$ be the infima of the admissible powers in the endpoint estimate [(1)](#eq-family-endpoint), the strong estimate [(2)](#eq-family-strong) and the sparse overlap estimate (3.3), respectively. Whenever these infima are finite,
 
 ```math
 \alpha\le\beta=\gamma\le\alpha+1.
@@ -457,7 +457,7 @@ Suppose that for some $`B>0`$ and $`\beta\ge0`$, every such selection satisfies
 ```
 
 for almost every $`t`$. Then $`M_{\mathcal E,\mu}`$ satisfies
-(3.1) with $`\alpha=\beta`$ and constant depending
+[(1)](#eq-family-endpoint) with $`\alpha=\beta`$ and constant depending
 only on $`m,d,s,B,\beta`$ and the essential supremum in (4.42).
 
 [Lean statement](lean/Zygmund/Specification/Slicing.lean#L87) · [Proof](lean/Zygmund/Proofs/Maximal/OrderedSliceSelection.lean#L340)
