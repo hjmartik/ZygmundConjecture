@@ -108,7 +108,7 @@ The supporting results include classical tools such as the Córdoba–Fefferman 
 
 ## Independent specification, verification and correspondence with the paper
 
-The main and supporting results have an independent Lean specification whose only library dependency is Mathlib. It includes the definitions needed to state the results and can be read and compiled independently of the proofs.
+The main and supporting results have an [independent Lean specification](https://hjmartik.github.io/ZygmundConjecture/api/index.html) whose only library dependency is Mathlib. It includes the definitions needed to state the results and can be read and compiled independently of the proofs.
 
 Independent mathematical reviews checked that the Lean statements and their definitions faithfully express the results of the paper. Separate reviews checked that the formal proofs follow the paper’s mathematical arguments.
 
@@ -144,4 +144,4 @@ Any opinions, findings, and conclusions or recommendations expressed in this mat
 
 ## License
 
-The source code, checking scripts and accompanying documentation are available under [Apache-2.0](LICENSE). See [third-party notices](lean/THIRD_PARTY.md) for the Mathlib adaptation and the Carleson proof-pattern acknowledgment. The linked paper is not distributed under this software license.
+The source code, checking scripts and accompanying documentation are available under [Apache-2.0](LICENSE). See [third-party notices](lean/THIRD_PARTY.md) for the Mathlib adaptation and the Carleson proof-pattern acknowledgment. The [website software notices](SITE.md#website-software) cover MathJax, doc-gen4 and Verso. The linked paper is not distributed under this software license.

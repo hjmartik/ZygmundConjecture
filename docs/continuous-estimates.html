@@ -2,11 +2,11 @@
 <html data-reader-view="guide" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dyadic reduction and continuous rectangle families · Zygmund and Rey in Lean</title>
 <meta name="description" content="Lean 4 formalization of proofs of the Zygmund conjecture and Rey’s exponential integrability conjecture, with theorem statements and reproducible verification.">
-<script src="reader-theme.js"></script><link rel="stylesheet" href="style.css">
+<script src="reader-theme.asset-24d2cfb2ee191bb8b8c9.js"></script><link rel="stylesheet" href="style.asset-c51126d9303eba800c31.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'local'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
-<script defer src="mathjax-menu.js"></script>
+<script defer src="mathjax-menu.asset-22fe97851819e69b290d.js"></script>
 <script defer src="vendor/mathjax-3.2.2/tex-svg.js"></script>
-<link rel="stylesheet" href="reader-theme.css"><link rel="stylesheet" href="guide-reader.css"><script defer src="guide-reader.js"></script></head><body><div class="reader-masthead" role="banner"><div class="reader-masthead-inner">
+<link rel="stylesheet" href="reader-theme.asset-7ddedb99b049db0b6461.css"><link rel="stylesheet" href="guide-reader.asset-34a9c5e6d68efaa16890.css"><script defer src="guide-reader.asset-ca8a86799f850004dfb4.js"></script><link rel="stylesheet" href="statement-preview.asset-dec8f5b61df2fef5e1a2.css"><script defer src="reader-doc.asset-861705e5944cde7bf6f8.js"></script><script defer src="statement-preview.asset-9115c40cf410813fabab.js"></script></head><body><div class="reader-masthead" role="banner"><div class="reader-masthead-inner">
 <a class="reader-home" href="index.html">Zygmund and Rey in Lean</a>
 <label class="reader-preference" hidden>Theme <select id="reader-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
 <nav class="reader-nav" aria-label="Main navigation"><a href="main-statements.html">Main theorems</a><a href="supporting-statements.html">Supporting results</a><a href="definitions.html">Reading the Lean definitions</a><a href="library.html">Lean library</a><a href="verifying.html">Verification</a></nav>
@@ -29,7 +29,7 @@ is contained in a cube <span class="math-inline">\(P\)</span> from one of these 
 <div class="math-display">\[\mathcal D^{i,a}
  =\{2^k([0,1)^{d_i}+z+(-1)^ka):k\in\mathbb Z,\ z\in\mathbb Z^{d_i}\},
 \qquad a\in\{0,1/3,2/3\}^{d_i}.\]</div>
-<p><a href="source/lean/Zygmund/Specification/PrescribedCover.lean.html#L23">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Geometry/DyadicGrids.lean.html#L69">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/PrescribedCover.lean.html#L23" data-statement-preview="statement-previews/d85d96f62df6a662ba91.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Geometry/DyadicGrids.lean.html#L69">Proof</a></p>
 <h4 id="rounded-families-and-slices">Rounded families and slices<a class="heading-link" href="#rounded-families-and-slices" aria-label="Copy link to Rounded families and slices" title="Copy link to this heading"></a></h4>
 <p>The slice at height <span class="math-inline">\(t\)</span> consists of the projections of the rectangles whose last factor contains <span class="math-inline">\(t\)</span>.</p>
 <p>Take the <span class="math-inline">\(3^d\)</span> product grids
@@ -44,7 +44,7 @@ from the lemma, where <span class="math-inline">\(\tau=(\tau_1,\ldots,\tau_m)\)<
 <h3 id="rounding-preserves-exclusions">Rounding preserves exclusions<a class="heading-link" href="#rounding-preserves-exclusions" aria-label="Copy link to Rounding preserves exclusions" title="Copy link to this heading"></a></h3>
 <p>Let <span class="math-inline">\(m\ge1\)</span> and <span class="math-inline">\(S\subset(0,\infty)^m\)</span>. If <span class="math-inline">\(S\)</span> excludes a pattern on a set of coordinates, then
 <span class="math-inline">\(\mathcal E^\tau(S)\)</span> excludes that pattern for every <span class="math-inline">\(\tau\)</span>.</p>
-<p><a href="source/lean/Zygmund/Specification/PrescribedCover.lean.html#L32">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Geometry/DyadicGrids.lean.html#L77">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/PrescribedCover.lean.html#L32" data-statement-preview="statement-previews/c07979e7b76df72abbe7.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Geometry/DyadicGrids.lean.html#L77">Proof</a></p>
 <p><a id="result-continuous-comparison"></a></p>
 <p><a id="proposition-transfer-of-dyadic-maximal-estimates"></a></p>
 <h3 id="transfer-of-dyadic-maximal-estimates">Transfer of dyadic maximal estimates<a class="heading-link" href="#transfer-of-dyadic-maximal-estimates" aria-label="Copy link to Transfer of dyadic maximal estimates" title="Copy link to this heading"></a></h3>
@@ -67,7 +67,7 @@ For <span class="math-inline">\(1&lt;p&lt;\infty\)</span>, the operator norms sa
 <p>In particular, a uniform dyadic endpoint or <span class="math-inline">\(L^p\)</span> estimate for families
 excluding prescribed patterns applies with the same power to
 <span class="math-inline">\(\mathcal R(S)\)</span> whenever <span class="math-inline">\(S\)</span> excludes those patterns.</p>
-<p><a href="source/lean/Zygmund/Specification/ContinuousTransfer.lean.html#L45">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/ContinuousTransfer.lean.html#L99">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/ContinuousTransfer.lean.html#L45" data-statement-preview="statement-previews/1952508c9cb9bd3c5c52.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/ContinuousTransfer.lean.html#L99">Proof</a></p>
 <h2 id="monotone-graphs-and-dependent-sides">Monotone graphs and dependent sides<a class="heading-link" href="#monotone-graphs-and-dependent-sides" aria-label="Copy link to Monotone graphs and dependent sides" title="Copy link to this heading"></a></h2>
 <p><a id="result-continuous-zygmund"></a>
 <a id="theorem-maximal-estimates-for-separately-monotone-maps"></a></p>
@@ -84,7 +84,7 @@ Then for <span class="math-inline">\(\,\mathrm{d}\mu=\varrho\,\mathrm{d} x\)</sp
 <span class="math-inline">\(A_\infty\)</span>, the maximal operator satisfies</p>
 <div class="math-display">\[\|M_{\mathcal R(S),\mu}f\|_{L^p(\mu)}
 \le C_\mu(p')^k\|f\|_{L^p(\mu)},\qquad 1 \lt p \lt \infty.\]</div>
-<p><a href="source/lean/Zygmund/Specification/DependentSides.lean.html#L19">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/ProjectionExclusions.lean.html#L96">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/DependentSides.lean.html#L19" data-statement-preview="statement-previews/6ff7c89773eed747af53.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/ProjectionExclusions.lean.html#L96">Proof</a></p>
 <p><a id="result-continuous-two-coordinates"></a></p>
 <p><a id="corollary-endpoint-with-two-distinguished-side-lengths"></a></p>
 <h3 id="endpoint-with-two-distinguished-side-lengths">Endpoint with two distinguished side lengths<a class="heading-link" href="#endpoint-with-two-distinguished-side-lengths" aria-label="Copy link to Endpoint with two distinguished side lengths" title="Copy link to this heading"></a></h3>
@@ -96,7 +96,7 @@ with <span class="math-inline">\(\varrho\)</span> in rectangular <span class="ma
 <div class="math-display">\[\mu(\{M_{\mathcal R(S),\mu}f&gt;\lambda\})
 \le C_\mu\int_{\mathbb{R}^d}\frac{|f|}{\lambda}
 \left[\log\!\left(e+\frac{|f|}{\lambda}\right)\right]^{m-5/2}\,\mathrm{d}\mu .\]</div>
-<p><a href="source/lean/Zygmund/Specification/DependentSides.lean.html#L29">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/ContinuousTransfer.lean.html#L57">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/DependentSides.lean.html#L29" data-statement-preview="statement-previews/8cf2748bd0faf82bf812.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/ContinuousTransfer.lean.html#L57">Proof</a></p>
 <p><a id="result-continuous-independent-factor"></a></p>
 <p><a id="corollary-adjoining-an-independent-side"></a></p>
 <h3 id="adjoining-an-independent-side">Adjoining an independent side<a class="heading-link" href="#adjoining-an-independent-side" aria-label="Copy link to Adjoining an independent side" title="Copy link to this heading"></a></h3>
@@ -108,7 +108,7 @@ doubling condition <a href="#eq-doubling">(1)</a> on
 <span class="math-inline">\(\mathcal R(S'\times(0,\infty))\)</span>. Then <span class="math-inline">\(M_{\mathcal R(S'\times(0,\infty)),\mu}\)</span> satisfies
 the weak <span class="math-inline">\(L(\log L)^k(\mu)\)</span> endpoint estimate with a constant depending
 only on <span class="math-inline">\(m,d,s,k\)</span>, the essential supremum in <a href="supporting-statements.html#eq-slice-weight">(5)</a> and the doubling constant.</p>
-<p><a href="source/lean/Zygmund/Specification/DependentSides.lean.html#L39">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/ContinuousTransfer.lean.html#L151">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/DependentSides.lean.html#L39" data-statement-preview="statement-previews/ca22bbee4a4cc5f42ef4.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/ContinuousTransfer.lean.html#L151">Proof</a></p>
 <p><a id="result-soria-independent"></a></p>
 <p><a id="corollary-k-free-sides-and-successive-monotone-dependence"></a></p>
 <h3 id="k-free-sides-and-successive-monotone-dependence"><span class="math-inline">\(k\)</span> free sides and successive monotone dependence<a class="heading-link" href="#k-free-sides-and-successive-monotone-dependence" aria-label="Copy link to k free sides and successive monotone dependence" title="Copy link to this heading"></a></h3>
@@ -128,7 +128,7 @@ estimate <a href="supporting-statements.html#eq-family-endpoint">(1)</a> with <s
 obtained by adjoining an independent side satisfies <a href="supporting-statements.html#eq-family-endpoint">(1)</a>
 with <span class="math-inline">\(\alpha=k\)</span> and the strong estimate <a href="supporting-statements.html#eq-family-strong">(2)</a> with <span class="math-inline">\(\beta=k+1\)</span>.</p>
 <p>The constants are independent of <span class="math-inline">\(\phi\)</span> and the <span class="math-inline">\(\chi_j\)</span>. Taking <span class="math-inline">\(k=r=2\)</span> gives the upper bounds in parts (1) and (2) of <a href="main-statements.html#dependent-side-estimates">Several dependent sides</a>.</p>
-<p><a href="source/lean/Zygmund/Specification/DependentSides.lean.html#L83">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/SuccessiveSides.lean.html#L391">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/DependentSides.lean.html#L83" data-statement-preview="statement-previews/29a6b7415ca8d24a9056.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/SuccessiveSides.lean.html#L391">Proof</a></p>
 <p><a id="result-monomial-strong"></a></p>
 <p><a id="corollary-monomial-families-with-k-free-sides"></a></p>
 <h3 id="monomial-families-with-k-free-sides">Monomial families with <span class="math-inline">\(k\)</span> free sides<a class="heading-link" href="#monomial-families-with-k-free-sides" aria-label="Copy link to Monomial families with k free sides" title="Copy link to this heading"></a></h3>
@@ -148,12 +148,12 @@ also hold in each product grid for the family <span class="math-inline">\(\mathc
 <div class="math-display">\[\Gamma=\bigl\{v\in\mathbb{Z}^m\colon v_j=\textstyle\sum_{i=1}^k a_{ji}v_i,\
 k \lt j\le m\bigr\}.\]</div>
 <p>The strong bound in (1) is the upper bound in part (3) of <a href="main-statements.html#dependent-side-estimates">Several dependent sides</a>.</p>
-<p><a href="source/lean/Zygmund/Specification/DependentSides.lean.html#L113">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/MonomialBounds.lean.html#L283">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/DependentSides.lean.html#L113" data-statement-preview="statement-previews/ed47d60ad3ea456a3e9f.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/MonomialBounds.lean.html#L283">Proof</a></p>
 <h4 id="two-five-side-families">Two five-side families<a class="heading-link" href="#two-five-side-families" aria-label="Copy link to Two five-side families" title="Copy link to this heading"></a></h4>
 <p>Consider the endpoint estimates for</p>
 <div class="math-display">\[(s,t,st,st^2,u)\qquad\text{and}\qquad (s,t,u,X,Y),\quad X=stu,\quad Y=st^2u^3.\]</div>
 <p>For Lebesgue measure the first family has sharp endpoint power <span class="math-inline">\(2\)</span>. For the second, the endpoint power is at least <span class="math-inline">\(2\)</span> and at most <span class="math-inline">\(5/2\)</span>.</p>
-<p><a href="source/lean/Zygmund/Specification/DependentSideExamples.lean.html#L118">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/EndpointExamples.lean.html#L131">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/DependentSideExamples.lean.html#L118" data-statement-preview="statement-previews/d3ecdf9a65d5dc435ead.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/EndpointExamples.lean.html#L131">Proof</a></p>
 <p><a id="result-free-scale-lower"></a></p>
 <p><a id="lemma-lower-bound-from-the-free-sides"></a></p>
 <h3 id="lower-bound-from-the-free-sides">Lower bound from the free sides<a class="heading-link" href="#lower-bound-from-the-free-sides" aria-label="Copy link to Lower bound from the free sides" title="Copy link to this heading"></a></h3>
@@ -165,5 +165,5 @@ Let <span class="math-inline">\(\mathcal E\)</span> consist of all rectangles in
 <p>Both lower bounds also hold for the family of all rectangles
 with sides <span class="math-inline">\((s,\sigma(s))\)</span>, <span class="math-inline">\(s\in(2^\mathbb{Z})^k\)</span>, for any
 <span class="math-inline">\(\sigma\colon(2^\mathbb{Z})^k\to(0,\infty)^{m-k}\)</span>.</p>
-<p><a href="source/lean/Zygmund/Statements/SupportingEstimates.lean.html#L47">Dyadic statement</a> · <a href="source/lean/Zygmund/Specification/DependentSides.lean.html#L154">Continuous statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/FreeSideNormLowerBounds.lean.html#L68">Proof of both statements</a></p>
+<p><a href="source/lean/Zygmund/Statements/SupportingEstimates.lean.html#L47" data-statement-preview="statement-previews/57fef5ad155ed7b79e6a.json">Dyadic statement</a> · <a href="source/lean/Zygmund/Specification/DependentSides.lean.html#L154" data-statement-preview="statement-previews/a4b7c75b94ea1bb59859.json">Continuous statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/FreeSideNormLowerBounds.lean.html#L68">Proof of both statements</a></p>
 <nav class="guide-end" aria-label="Guide navigation"><a href="supporting-statements.html">Return to · Supporting results</a><a href="#dyadic-reduction-and-continuous-rectangle-families">Back to top ↑</a></nav></article><p class="guide-live" role="status" aria-live="polite"></p><dialog class="guide-search" aria-labelledby="guide-search-title"><form method="dialog"><label id="guide-search-title" for="guide-query">Search guides</label><button>Close</button></form><input id="guide-query" type="search" autocomplete="off" placeholder="Search by result, term or phrase"><p class="search-status" role="status"></p><ul class="search-results"></ul></dialog></main><footer>Henri Martikainen · Lean 4 and Mathlib · <a href="third-party.html">Apache-2.0 &amp; acknowledgments</a></footer></body></html>

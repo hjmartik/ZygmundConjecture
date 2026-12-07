@@ -16,7 +16,7 @@ Verso
   https://github.com/leanprover/verso/tree/6674cf83c82a2c260bf5827d44e58f26568f7cbe
   License: Apache-2.0. The upstream license text accompanies this file as
   verso.txt. The patch to src/verso-literate/VersoLiterateMain.lean
-  extracts notation information for the highlighted source browser.
+  extracts notation information and retains annotated signatures for the source browser.
   Copyright (c) 2023-2024 Lean FRO LLC. All rights reserved.
   Author: David Thrane Christiansen.
 

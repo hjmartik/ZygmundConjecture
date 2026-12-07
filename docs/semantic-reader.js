@@ -11,7 +11,7 @@
   const cache = new Map();
   const apiTipsURL = new URL('api-tips.json', document.currentScript.src);
   let apiTips;
-  const inspectable = '[data-tip], a[data-upstream-name]:not(:has([data-tip]))';
+  const inspectable = '[data-symbol], [data-tip], a[data-upstream-name]:not(:has([data-tip]))';
   let tooltipTarget;
   let tooltipAnchor;
   let tooltipTimer;
@@ -38,6 +38,7 @@
       const url = new URL(location.href);
       url.hash = '';
       url.search = '';
+      url.searchParams.set('v', toolbar.dataset.readingVersion);
       url.pathname += '.' + key + '.json';
       cache.set(key, fetch(url).then(response => {
         if (!response.ok) throw Error('Missing reading data');
@@ -61,13 +62,13 @@
   async function tipContents(node) {
     let row;
     if (node.dataset.tip === undefined) {
-      row = await declarationTip(node.dataset.upstreamName);
+      row = node.dataset.upstreamName ? await declarationTip(node.dataset.upstreamName) : [node.textContent, ''];
     } else {
       const [chunk, id] = node.dataset.tip.split('.');
       row = (await load(chunk, 'tips'))[Number(id)];
     }
-    const [signature, docs] = row;
-    const contents = window.leanDeclarationContents(signature, docs);
+    await window.loadLeanCardNames();
+    const contents = window.leanDeclarationContents(...row);
     const target = node.closest('a');
     if (target) {
       const links = element('div', '', 'lean-panel-links');
@@ -81,6 +82,18 @@
         links.append(docs);
       }
       contents.push(links);
+    }
+    if (node.dataset.symbol !== undefined) {
+      const reading = await window.sourceReadingLinks?.([node.dataset.symbol]);
+      if (reading?.length) {
+        const nav = element('div','','lean-panel-links');
+        nav.append(...reading);
+        contents.push(nav);
+      }
+      const action = element('button', 'Find references', 'lean-find-references');
+      action.type = 'button';
+      action.dataset.findReferences = node.dataset.symbol;
+      contents.push(action);
     }
     return contents;
   }
@@ -113,7 +126,7 @@
       catch { contents = [element('p', 'Type information could not be loaded.')]; }
       if (tooltipTarget !== node) return;
       tip.replaceChildren(...contents);
-      const interactive = !!tip.querySelector('a');
+      const interactive = !!tip.querySelector('a, button');
       tip.setAttribute('role', interactive ? 'dialog' : 'tooltip');
       if (interactive) tip.setAttribute('aria-label', 'Lean type and documentation');
       else tip.removeAttribute('aria-label');
@@ -148,7 +161,7 @@
   });
   source.addEventListener('keydown', event => {
     if (event.key !== 'ArrowDown' || inspecting || tip.hidden || event.target !== tooltipAnchor) return;
-    const first = tip.querySelector('a');
+    const first = tip.querySelector('a, button');
     if (first) { event.preventDefault(); first.focus({preventScroll:true}); }
   });
   window.addEventListener('scroll', hideTip, {passive:true});
@@ -210,7 +223,7 @@
     goalButton = button;
     button.setAttribute('aria-expanded', 'true');
     try {
-      const data = await load(button.dataset.goals, 'goals');
+      const [data] = await Promise.all([load(button.dataset.goals,'goals'),window.loadLeanCardNames()]);
       if (request !== panelGeneration) return;
       const steps = data.steps.filter(step => step[0] === line);
       if (!steps.length) throw Error('Missing proof state');
@@ -232,12 +245,17 @@
         ids.forEach((id, i) => {
           const [name, conclusion, hypotheses] = data.goals[id];
           if (ids.length > 1 || name) states.append(element('h3', 'Goal ' + (i + 1) + (name ? ' · ' + name : '')));
-          states.append(element('pre', data.strings[conclusion]));
+          states.append(window.leanExpression(data.strings[conclusion],'pre',data.marks[conclusion]));
           if (hypotheses.length) {
             const details = document.createElement('details');
             details.open = ids.length === 1;
-            details.append(element('summary', 'Local context (' + hypotheses.length + ')'),
-              element('pre', hypotheses.map(h => data.strings[h]).join('\n')));
+            const context=document.createElement('pre');
+            context.className='lean-expression';
+            hypotheses.forEach((h,j)=>{
+              if (j) context.append('\n');
+              context.append(...window.leanExpression(data.strings[h],'span',data.marks[h]).childNodes);
+            });
+            details.append(element('summary','Local context ('+hypotheses.length+')'),context);
             states.append(details);
           }
         });
@@ -251,7 +269,7 @@
         label.append(select);
         body.append(label);
         select.addEventListener('change', () => display(Number(select.value)));
-      } else body.append(element('code', steps[0][2]));
+      } else body.append(window.leanExpression(steps[0][2], 'code'));
       body.append(states);
       display(0);
     } catch {
@@ -266,7 +284,7 @@
     inspect.setAttribute('aria-pressed', String(mode));
     instructions.textContent = mode
       ? 'Select a name, or use the arrow keys in the source. Press Enter for its details. Escape closes the panel.'
-      : 'Hover over a name for its type. Turn on Inspect names to select one by touch or keyboard.';
+      : 'Hover over a name for its type, or use Inspect names. Project name cards also offer Find references.';
     if (!mode) { markInspected(null); return; }
     source.focus({preventScroll:true});
   }

@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+.source-navigation {margin:.55rem 0;font: .95rem/1.45 system-ui,sans-serif}
+.source-navigation [hidden] {display:none}
+.source-navigation button,.lean-find-references {cursor:pointer;font:inherit;color:var(--link);background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:.3em .65em}
+.source-navigation dialog {color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px;width:min(42rem,calc(100% - 2rem));max-height:80vh;box-sizing:border-box;padding:1rem;overscroll-behavior:contain}
+.source-navigation dialog::backdrop {background:rgb(12 18 25 / 45%)}
+.source-dialog-heading {display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.source-dialog-heading h2 {margin:0;font-size:1.15rem;overflow-wrap:anywhere}
+.source-query {display:block;margin-top:.65rem}
+.source-query input {display:block;margin-top:.25rem;width:100%;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--surface,var(--paper));border:1px solid var(--outline,var(--rule));border-radius:4px;padding:.55em}
+.source-matches {list-style:none;padding:0;margin:.6em 0}
+.source-matches li {border-top:1px solid var(--rule);margin:0}
+.source-matches a {display:block;padding:.45em .2em;text-decoration:none;overflow-wrap:anywhere}
+.source-matches a:hover,.source-matches a:focus-visible {background:var(--hover)}
+.source-matches small,.source-matches code {display:block;color:var(--muted);white-space:normal}
+.source-status {font-size:.87em;color:var(--muted)}
+@media print {.source-navigation{display:none}}
+
+.source-path-bar {position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:.75rem;background:var(--paper);border-bottom:1px solid var(--rule);margin-bottom:1.25rem}
+.source-path-bar .breadcrumbs {position:static;flex:1;min-width:0;border:0;margin:0}
+.source-path-bar .source-navigation {flex:none;margin:.22rem 0}
+@media(max-width:500px){.source-path-bar{gap:.3rem}.source-path-bar .source-open{font-size:.84rem}}
+
+.reference-file h3 {font:600 .95rem/1.4 system-ui,sans-serif;overflow-wrap:anywhere;margin:1rem 0 .3rem}
+.reference-file ul {list-style:none;padding:0 0 0 .75rem}
+.reference-open {font:.8em ui-monospace,monospace;color:var(--muted)}
+
+.source-reading-links {display:flex;flex-wrap:wrap;gap:.25em 1em;margin:0 .2em .45em;font-size:.85em}
+.source-reading-links a {padding:.12em 0;text-decoration:underline}

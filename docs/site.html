@@ -2,9 +2,9 @@
 <html data-reader-view="guide" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Previewing and rebuilding the website · Zygmund and Rey in Lean</title>
 <meta name="description" content="Lean 4 formalization of proofs of the Zygmund conjecture and Rey’s exponential integrability conjecture, with theorem statements and reproducible verification.">
-<script src="reader-theme.js"></script><link rel="stylesheet" href="style.css">
+<script src="reader-theme.asset-24d2cfb2ee191bb8b8c9.js"></script><link rel="stylesheet" href="style.asset-c51126d9303eba800c31.css">
 
-<link rel="stylesheet" href="reader-theme.css"></head><body><div class="reader-masthead" role="banner"><div class="reader-masthead-inner">
+<link rel="stylesheet" href="reader-theme.asset-7ddedb99b049db0b6461.css"></head><body><div class="reader-masthead" role="banner"><div class="reader-masthead-inner">
 <a class="reader-home" href="index.html">Zygmund and Rey in Lean</a>
 <label class="reader-preference" hidden>Theme <select id="reader-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
 <nav class="reader-nav" aria-label="Main navigation"><a href="main-statements.html">Main theorems</a><a href="supporting-statements.html">Supporting results</a><a href="definitions.html">Reading the Lean definitions</a><a href="library.html">Lean library</a><a href="verifying.html">Verification</a></nav>
@@ -31,7 +31,9 @@ node tools/build-site.mjs --marked-module .tools/site/node_modules/marked/lib/ma
 the generated pages in <code>docs/</code>. The same guides can also be read as rendered
 Markdown in the <a href="https://github.com/hjmartik/ZygmundConjecture">GitHub repository</a>.</p>
 <h2 id="lean-library-browser">Lean library browser</h2>
-<p>The declaration reference covers the independent specification. Its search also finds named proofs throughout the library. From a statement, choose <strong>source</strong> to read its declaration or follow a proof link. Results with two proof routes identify each by its mathematical method.</p>
+<p>The specification reference organizes the independent Lean statements by declaration. Its search also finds named proofs throughout the library. From a statement, choose <strong>source</strong> to read its declaration or follow a proof link. Results with two proof routes identify each by its mathematical method.</p>
+<p>In a theorem guide, expand <strong>Lean statement</strong> and select a project definition to read its body beneath the statement. <strong>Reading the Lean definitions</strong> offers the same view for the terms used in the guides. <strong>Open in source</strong> and <strong>Specification reference</strong> open the file and the declaration entry.</p>
+<p>In the source browser, <strong>Go to name or file…</strong> finds declarations, including private helpers, and modules by name or path. Press <strong>/</strong> or <strong>⌘K</strong> (<strong>Ctrl+K</strong> on Windows or Linux) to open it. <strong>Find references</strong> in a name card lists the lines where Lean recorded an explicit use of that declaration. Implicit uses by tactics or instance search are omitted.</p>
 <p>In a proof, follow a project lemma to its definition in the source browser. Hover over a name to see its type and documentation, or select <strong>Inspect names</strong> to use the keyboard or touch. A diamond beside a line opens the hypotheses and goals recorded by Lean. If several tactics begin on the same line, the panel lets you choose the step.</p>
 <p>In the source browser and declaration reference, linked Lean and Mathlib names open their source at the revision used here. The hover card also offers the current Mathlib documentation. The <strong>Theme</strong> menu applies across the guides, source and declaration reference.</p>
 <p>The API pages in <code>docs/api/</code> are generated with doc-gen4 on Lean 4.36.0. An ordinary website rebuild reuses them. To regenerate them, build the independent specification with Lake and use a separate doc-gen4 checkout. From the root of the public repository, using a fresh temporary directory:</p>
@@ -58,9 +60,9 @@ revision=$(git rev-parse HEAD)
   lake env node ../tools/site/collect-source.mjs \
     &quot;$work/verso/.lake/build/bin/verso-literate&quot; &quot;$work/source&quot; &quot;$revision&quot;)
 </code></pre>
-<p>The Verso patch records where Lean expands finite-sum notation. The collector also indexes upstream declaration locations and the project’s named proofs. Regenerate the declaration pages if their upstream links have changed, then run the website generator. The finished site serves static files.</p>
+<p>The Verso patch records where Lean expands finite-sum notation and retains the elaborated names in printed types and signatures. The collector also indexes upstream declaration locations and the project’s named proofs. Regenerate the declaration pages if their upstream links have changed, then run the website generator. The finished site serves static files.</p>
 <h2 id="website-software">Website software</h2>
-<p>The site includes MathJax 3.2.2, its <a href="vendor/mathjax-3.2.2/LICENSE">Apache license</a>,
+<p>The site includes MathJax 3.2.2, its <a href="vendor/mathjax-3.2.2/LICENSE.txt">Apache license</a>,
 and the <a href="vendor/mathjax-3.2.2/THIRD-PARTY-NOTICES.txt">notices for the renderer, accessibility tools, and fonts</a>. The declaration reference
 uses doc-gen4, and the source browser uses highlighting data produced with Verso.
 See the <a href="files/tools/site/licenses/tooling-notices.txt">tooling notices</a> and the

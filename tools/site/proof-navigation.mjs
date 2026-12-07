@@ -77,9 +77,22 @@ export function loadProofNavigation(root, options = {}) {
     ['Zygmund.Proofs.zygmundConjectureBySlicing','Slicing proof']
   ]);
   const guides = read(path.join(root,'lean/Zygmund/Statements/RESULTS.json')).entries;
+  const guideLinks = new Map();
+  function register(name, heading, href) {
+    heading = heading.replaceAll('$`','').replaceAll('`$','');
+    if (!guideLinks.has(name)) guideLinks.set(name,[]);
+    const links = guideLinks.get(name);
+    if (!links.some(link => link.href === href)) links.push({name:heading,href,label:'Read in guide'});
+  }
   for (const entry of guides) {
+    const [guide,anchor] = entry.guide.split('#');
+    const page = options.pages?.get(guide);
+    const record = name => {
+      if (page) register(name,entry.heading,page+'#'+anchor);
+    };
     for (const result of entry.results ?? []) {
       const {statement, proofs} = result;
+      record(statement);
       const t = targetByContract.get(statement);
       for (const proof of proofs) {
         const loc = locations.get(proof);
@@ -97,6 +110,7 @@ export function loadProofNavigation(root, options = {}) {
               throw Error('Proof route differs from the published guide: ' + proof);
             }
           }
+          record(proof);
           add(statement,loc,label);
         } else {
           // These guide entries select a clause from a theorem proving several bounds.
@@ -109,10 +123,14 @@ export function loadProofNavigation(root, options = {}) {
         }
       }
       if (result.rectangular_weight_variant) {
+        record(result.rectangular_weight_variant);
         add(statement,lookup(result.rectangular_weight_variant),'Variant with rectangular weights',{variant:true});
       }
     }
-    for (const route of entry.proof_routes ?? []) lookup(route.proof);
+    for (const route of entry.proof_routes ?? []) {
+      lookup(route.proof);
+      record(route.proof);
+    }
   }
 
   // Use concrete Solution applications for projections, rather than claiming
@@ -159,7 +177,30 @@ export function loadProofNavigation(root, options = {}) {
     if (!atStatement.has(key)) atStatement.set(key,[]);
     atStatement.get(key).push(...links);
   }
-  return {forwards, reverse, atStatement, search, ambiguous, apiData};
+  // The definitions guide identifies its declarations by their exact source links.
+  const definitions = 'lean/Zygmund/Statements/DEFINITIONS.md';
+  if (options.pages?.has(definitions)) {
+    let heading;
+    for (const line of fs.readFileSync(path.join(root,definitions),'utf8').split('\n')) {
+      if (line.startsWith('## ')) heading = line.slice(3);
+      for (const match of line.matchAll(/\[`([^`]+)`\]\(([^)#]+)\#L(\d+)\)/g)) {
+        const file = path.posix.join(path.posix.dirname(definitions),match[2]);
+        const matches = [...locations.values()].filter(loc => loc.kind === 'spec' && loc.file === file &&
+          loc.line === Number(match[3]) && leaf(loc.name) === match[1]);
+        if (!heading || matches.length !== 1) throw Error('Unresolved definition guide link: '+match[0]);
+        register(matches[0].name,heading,options.pages.get(definitions)+'#'+options.slug(heading));
+      }
+    }
+  }
+  const axiomBytes = fs.readFileSync(path.join(root,'verification/records/linux/solution-axioms.json'));
+  if (digest(axiomBytes) !== pass.evidence_sha256['solution-axioms.json']) throw Error('Axiom record differs from the release receipt');
+  const axioms = JSON.parse(axiomBytes);
+  const verified = new Map(pass.proof_targets.map(name => {
+    const target = pass.target_map[name];
+    if (!target || !Array.isArray(axioms[name])) throw Error('Incomplete verification record for '+name);
+    return [target.contract,{target:name,axioms:axioms[name]}];
+  }));
+  return {verified,guideLinks,forwards, reverse, atStatement, search, ambiguous, apiData, locations};
 }
 
 // Hrefs returned here are relative to the source page for file.
@@ -171,7 +212,9 @@ export function proofSourceLinks(nav, file, line) {
 
 export function decorateProofApi(nav, apiRoot) {
   const modules = new Map();
-  for (const [name,links] of nav.forwards) {
+  for (const name of new Set([...nav.forwards.keys(),...nav.guideLinks.keys()])) {
+    if (!nav.apiData[name] || nav.apiData[name].sourceProof) continue;
+    const links = [...nav.forwards.get(name) ?? [],...nav.guideLinks.get(name) ?? []];
     const file = nav.apiData[name].docLink.split('#')[0].replace(/^\.\//,'');
     if (!modules.has(file)) modules.set(file,new Map());
     modules.get(file).set(name,links);

@@ -1,6 +1,14 @@
 --- a/src/verso-literate/VersoLiterateMain.lean
 +++ b/src/verso-literate/VersoLiterateMain.lean
-@@ -660,6 +660,26 @@
+@@ -403,6 +403,7 @@
+   let ctx ← mkHighlightingContext (ids := ids) (definitionsPossible := true)
+     (suppressNamespaces := sortSuppress suppressNamespaces)
+
++  let ctx := { ctx with collectFormat := true }
+   let mut code : Array (Array Code) := #[]
+
+   let ((), headerSt) ← highlight' #[] result.headerSyntax true |>.run ctx |>.run infoTable |>.run (← HighlightState.ofMessages result.headerSyntax #[])
+@@ -660,6 +661,26 @@
 
  end ImageCollection
 
@@ -27,7 +35,7 @@
  unsafe def go (suppressedNamespaces : Array Name) (extraImports : Array Name) (mod : String) (leanOptions : Options) (importArts : NameMap ImportArtifacts) (out : IO.FS.Stream) : IO UInt32 := do
    try
      initSearchPath (← findSysroot)
-@@ -722,6 +742,13 @@
+@@ -722,6 +743,13 @@
      let images := collectItemImages items
      let items := exportItems items
 

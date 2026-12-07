@@ -1,1 +1,1 @@
-{"steps":[[11,85,"by",[0]],[12,3,"exact ⟨levelsetPairing, selectedPairing_of_levelset levelsetPairing, polynomialMomentStrong⟩",[]]],"goals":[["",0,[]]],"strings":["⊢ CountableLevelsetPairing ∧ CountableSelectedPairing ∧ PolynomialMomentStrong"]}
+{"steps":[[11,85,"by",[0]],[12,3,"exact ⟨levelsetPairing, selectedPairing_of_levelset levelsetPairing, polynomialMomentStrong⟩",[]]],"goals":[["",0,[]]],"strings":["⊢ CountableLevelsetPairing ∧ CountableSelectedPairing ∧ PolynomialMomentStrong"],"marks":[[[2,24,3671],[29,24,3672],[56,22,3673]]]}

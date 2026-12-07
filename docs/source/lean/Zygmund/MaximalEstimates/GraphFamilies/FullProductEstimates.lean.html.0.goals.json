@@ -1,1 +1,1 @@
-{"steps":[[11,79,"by",[0]],[12,3,"exact ⟨continuousJMZUpper, continuousJMZLower, exactGraphSliceSelection⟩",[]]],"goals":[["",0,[]]],"strings":["⊢ FullOpenMaximalUpper ∧ FullOpenMaximalLower ∧ ExactGraphSliceSelection"]}
+{"steps":[[11,79,"by",[0]],[12,3,"exact ⟨continuousJMZUpper, continuousJMZLower, exactGraphSliceSelection⟩",[]]],"goals":[["",0,[]]],"strings":["⊢ FullOpenMaximalUpper ∧ FullOpenMaximalLower ∧ ExactGraphSliceSelection"],"marks":[[[2,20,8465],[25,20,8466],[48,24,8468]]]}

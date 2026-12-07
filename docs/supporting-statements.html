@@ -2,11 +2,11 @@
 <html data-reader-view="guide" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Supporting results · Zygmund and Rey in Lean</title>
 <meta name="description" content="Lean 4 formalization of proofs of the Zygmund conjecture and Rey’s exponential integrability conjecture, with theorem statements and reproducible verification.">
-<script src="reader-theme.js"></script><link rel="stylesheet" href="style.css">
+<script src="reader-theme.asset-24d2cfb2ee191bb8b8c9.js"></script><link rel="stylesheet" href="style.asset-c51126d9303eba800c31.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'local'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
-<script defer src="mathjax-menu.js"></script>
+<script defer src="mathjax-menu.asset-22fe97851819e69b290d.js"></script>
 <script defer src="vendor/mathjax-3.2.2/tex-svg.js"></script>
-<link rel="stylesheet" href="reader-theme.css"><link rel="stylesheet" href="guide-reader.css"><script defer src="guide-reader.js"></script></head><body><div class="reader-masthead" role="banner"><div class="reader-masthead-inner">
+<link rel="stylesheet" href="reader-theme.asset-7ddedb99b049db0b6461.css"><link rel="stylesheet" href="guide-reader.asset-34a9c5e6d68efaa16890.css"><script defer src="guide-reader.asset-ca8a86799f850004dfb4.js"></script><link rel="stylesheet" href="statement-preview.asset-dec8f5b61df2fef5e1a2.css"><script defer src="reader-doc.asset-861705e5944cde7bf6f8.js"></script><script defer src="statement-preview.asset-9115c40cf410813fabab.js"></script></head><body><div class="reader-masthead" role="banner"><div class="reader-masthead-inner">
 <a class="reader-home" href="index.html">Zygmund and Rey in Lean</a>
 <label class="reader-preference" hidden>Theme <select id="reader-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
 <nav class="reader-nav" aria-label="Main navigation"><a href="main-statements.html">Main theorems</a><a href="supporting-statements.html">Supporting results</a><a href="definitions.html">Reading the Lean definitions</a><a href="library.html">Lean library</a><a href="verifying.html">Verification</a></nav>
@@ -37,7 +37,7 @@ on <span class="math-inline">\(\mathbb{Z}^{m-1}\)</span> or <span class="math-in
 <p>Then the tuples <span class="math-inline">\((a,\Phi(a))\)</span> exclude the pattern <span class="math-inline">\((P_+(\Phi),P_-(\Phi))\)</span>.
 In particular, for <span class="math-inline">\(\Phi\colon\mathbb{Z}^{m-1}\to\mathbb{Z}\)</span>, the family <span class="math-inline">\(\mathcal Z_\Phi\)</span>
 is weakly incomparable with these signs.</p>
-<p><a href="source/lean/Zygmund/Specification/DyadicContainment.lean.html#L47">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Geometry/MonotoneGraphs.lean.html#L53">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/DyadicContainment.lean.html#L47" data-statement-preview="statement-previews/189d215f327770c572c9.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Geometry/MonotoneGraphs.lean.html#L53">Proof</a></p>
 <p><a id="topic-fixed-family-estimates"></a></p>
 <h2 id="endpoint-strong-and-sparse-overlap-estimates-for-a-fixed-family">Endpoint, strong and sparse overlap estimates for a fixed family<a class="heading-link" href="#endpoint-strong-and-sparse-overlap-estimates-for-a-fixed-family" aria-label="Copy link to Endpoint, strong and sparse overlap estimates for a fixed family" title="Copy link to this heading"></a></h2>
 <p>Let <span class="math-inline">\(\mu\)</span> be a locally finite Borel measure on <span class="math-inline">\(\mathbb{R}^d\)</span> and let <span class="math-inline">\(\mathcal E\)</span> be a family of rectangles in <span class="math-inline">\(m\ge1\)</span> parameters. Assume that <span class="math-inline">\(\mathcal E\)</span> is countable or consists of open rectangles.</p>
@@ -70,7 +70,7 @@ Then</p>
 <div class="math-display">\[\|M_{\mathcal E,\mu}f\|_{L^p(\mu)}
 \le C_\alpha A^{1/p}(p')^{\alpha+1}\|f\|_{L^p(\mu)},\qquad
 f\in L^p(\mu),\quad 1 \lt p \lt \infty.\]</div>
-<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L67">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L83">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L67" data-statement-preview="statement-previews/427693f961bfd8fc0d5f.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L83">Proof</a></p>
 <p><a id="result-moments-exponential"></a></p>
 <p><a id="lemma-moments-and-exponential-integrability"></a></p>
 <h3 id="moments-and-exponential-integrability">Moments and exponential integrability<a class="heading-link" href="#moments-and-exponential-integrability" aria-label="Copy link to Moments and exponential integrability" title="Copy link to this heading"></a></h3>
@@ -85,7 +85,7 @@ for some <span class="math-inline">\(B&gt;0\)</span> and every <span class="math
 <div class="math-display">\[\|H\|_{L^q(\Omega,\mu)}
 \le \max(1,C)\left(\frac{\gamma}{ec}\right)^\gamma
 q^\gamma\mu(\Omega)^{1/q},\qquad q\ge1.\]</div>
-<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L75">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L229">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L75" data-statement-preview="statement-previews/4ca69f33f289d3e315b5.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L229">Proof</a></p>
 <p><a id="result-fixed-strong-overlap"></a></p>
 <p><a id="lemma-from-strong-lp-to-sparse-overlap"></a></p>
 <h3 id="from-strong-lp-to-sparse-overlap">From strong <span class="math-inline">\(L^p\)</span> to sparse overlap<a class="heading-link" href="#from-strong-lp-to-sparse-overlap" aria-label="Copy link to From strong Lᵖ to sparse overlap" title="Copy link to this heading"></a></h3>
@@ -99,7 +99,7 @@ Then for every <span class="math-inline">\(0&lt;\eta\le1\)</span> and every <spa
 <p>If <span class="math-inline">\(\beta&gt;0\)</span>, then with <span class="math-inline">\(c=\tfrac12(eB)^{-1/\beta}\)</span> we have</p>
 <div class="math-display">\[\int_{\mathrm{sh}(\mathcal G)}\exp\!\left(c(\eta h_{\mathcal G})^{1/\beta}\right)\,\mathrm{d}\mu
 \le (e+1)\mu(\mathrm{sh}(\mathcal G)).\]</div>
-<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L92">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L291">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L92" data-statement-preview="statement-previews/32ad610d506f80e31551.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L291">Proof</a></p>
 <p><a id="result-fixed-selection"></a></p>
 <p><a id="lemma-selection-in-a-prescribed-order"></a></p>
 <h3 id="selection-in-a-prescribed-order">Selection in a prescribed order<a class="heading-link" href="#selection-in-a-prescribed-order" aria-label="Copy link to Selection in a prescribed order" title="Copy link to this heading"></a></h3>
@@ -113,7 +113,7 @@ start with <span class="math-inline">\(U_0=\varnothing\)</span> and choose <span
 \subset\{M_{\mathcal E,\mu}\mathbf{1}_{U_n}\ge1/2\}.\]</div>
 <p>In particular, under <a href="#eq-family-halo">(4)</a>,
 <span class="math-inline">\(\mu(\bigcup_{j\le n}I_j)\le K\mu(U_n)\)</span>.</p>
-<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L109">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L109">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L109" data-statement-preview="statement-previews/c8822a3986ae9bead881.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L109">Proof</a></p>
 <p><a id="result-fixed-finite-reduction"></a></p>
 <p><a id="lemma-reduction-to-finite-families"></a></p>
 <h3 id="reduction-to-finite-families">Reduction to finite families<a class="heading-link" href="#reduction-to-finite-families" aria-label="Copy link to Reduction to finite families" title="Copy link to this heading"></a></h3>
@@ -124,7 +124,7 @@ a family of open rectangles, there are increasing finite
 <span class="math-inline">\(M_{\mathcal F_n,\mu}f\uparrow M_{\mathcal E,\mu}f\)</span> pointwise.
 In particular, uniform endpoint and strong estimates for the finite
 subfamilies pass to <span class="math-inline">\(\mathcal E\)</span>.</p>
-<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L126">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L95">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L126" data-statement-preview="statement-previews/1022ca301e9d226d9fa7.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L95">Proof</a></p>
 <p><a id="result-fixed-overlap-strong"></a></p>
 <p><a id="proposition-from-sparse-overlap-to-strong-lp"></a></p>
 <h3 id="from-sparse-overlap-to-strong-lp">From sparse overlap to strong <span class="math-inline">\(L^p\)</span><a class="heading-link" href="#from-sparse-overlap-to-strong-lp" aria-label="Copy link to From sparse overlap to strong Lᵖ" title="Copy link to this heading"></a></h3>
@@ -135,7 +135,7 @@ Suppose that, for some <span class="math-inline">\(A&gt;0\)</span>, every finite
 <p>Then</p>
 <div class="math-display">\[\|M_{\mathcal E,\mu}\|_{L^p(\mu)\to L^p(\mu)}\le 4K^{1/p}A .\]</div>
 <p>Taking <span class="math-inline">\(A=B(2p')^\gamma\)</span> gives the corresponding strong estimate of power <span class="math-inline">\(\gamma\)</span>.</p>
-<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L140">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L184">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L140" data-statement-preview="statement-previews/943df7829e92f4649bea.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L184">Proof</a></p>
 <p><a id="result-selected-pairing"></a></p>
 <p><a id="lemma-pairing-on-a-selected-family"></a></p>
 <h3 id="pairing-on-a-selected-family">Pairing on a selected family<a class="heading-link" href="#pairing-on-a-selected-family" aria-label="Copy link to Pairing on a selected family" title="Copy link to this heading"></a></h3>
@@ -150,7 +150,7 @@ If for some <span class="math-inline">\(c,C,\gamma&gt;0\)</span> we have</p>
 <div class="math-display">\[\mu(\mathrm{sh}(\mathcal G))\lesssim_{c,C,\gamma}
 \int_{\mathrm{sh}(\mathcal G)}\frac f\lambda
 [\log(e+f/\lambda)]^\gamma\,\mathrm{d}\mu .\]</div>
-<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L151">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L191">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L151" data-statement-preview="statement-previews/f6512d6008af6d14afca.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L191">Proof</a></p>
 <p><a id="result-fixed-overlap-endpoint"></a></p>
 <p><a id="proposition-from-sparse-overlap-to-the-endpoint"></a></p>
 <h3 id="from-sparse-overlap-to-the-endpoint">From sparse overlap to the endpoint<a class="heading-link" href="#from-sparse-overlap-to-the-endpoint" aria-label="Copy link to From sparse overlap to the endpoint" title="Copy link to this heading"></a></h3>
@@ -160,11 +160,11 @@ finite <span class="math-inline">\(1/2\)</span>-sparse <span class="math-inline"
 with the same constants <span class="math-inline">\(c,C&gt;0\)</span>. Then <span class="math-inline">\(M_{\mathcal E,\mu}\)</span> satisfies
 <a href="#eq-family-endpoint">(1)</a> with <span class="math-inline">\(\alpha=\gamma\)</span> and a constant depending
 only on <span class="math-inline">\(\gamma,c,C\)</span> and <span class="math-inline">\(K\)</span>.</p>
-<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L167">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L203">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L167" data-statement-preview="statement-previews/5c671ec7c62ebb8c88be.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L203">Proof</a></p>
 <h3 id="the-optimal-powers-for-a-fixed-family">The optimal powers for a fixed family<a class="heading-link" href="#the-optimal-powers-for-a-fixed-family" aria-label="Copy link to The optimal powers for a fixed family" title="Copy link to this heading"></a></h3>
 <p>Assume the halo bound <a href="#eq-family-halo">(4)</a>. Let <span class="math-inline">\(\alpha,\beta,\gamma\)</span> be the infima of the admissible powers in the endpoint estimate <a href="#eq-family-endpoint">(1)</a>, the strong estimate <a href="#eq-family-strong">(2)</a> and the sparse overlap estimate <a href="#eq-family-overlap">(3)</a>, respectively. Whenever these infima are finite,</p>
 <div class="math-display">\[\alpha\le\beta=\gamma\le\alpha+1.\]</div>
-<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L175">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L250">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L175" data-statement-preview="statement-previews/19d8c1053c084cc9cb6f.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L250">Proof</a></p>
 <h2 id="change-of-measure-for-dyadic-maximal-operators">Change of measure for dyadic maximal operators<a class="heading-link" href="#change-of-measure-for-dyadic-maximal-operators" aria-label="Copy link to Change of measure for dyadic maximal operators" title="Copy link to this heading"></a></h2>
 <p><a id="result-weighted-maximal-transfer"></a></p>
 <p><a id="proposition-change-of-measure"></a></p>
@@ -176,7 +176,7 @@ only on <span class="math-inline">\(\gamma,c,C\)</span> and <span class="math-in
 <div class="math-display">\[\|M_{\mathcal G,\mu}f\|_{L^p(\mu)}
 \lesssim_{\mu,C_0,\beta}(p')^\beta\|f\|_{L^p(\mu)},
 \qquad 1 \lt p \lt \infty.\]</div>
-<p><a href="source/lean/Zygmund/Specification/WeaklyIncomparable.lean.html#L22">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/FullGridBounds.lean.html#L116">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/WeaklyIncomparable.lean.html#L22" data-statement-preview="statement-previews/52089850d5d793839b40.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/FullGridBounds.lean.html#L116">Proof</a></p>
 <p><a id="result-weighted-maximal-comparison"></a></p>
 <p><a id="lemma-comparison-of-weighted-and-lebesgue-maximal-operators"></a></p>
 <h3 id="comparison-of-weighted-and-lebesgue-maximal-operators">Comparison of weighted and Lebesgue maximal operators<a class="heading-link" href="#comparison-of-weighted-and-lebesgue-maximal-operators" aria-label="Copy link to Comparison of weighted and Lebesgue maximal operators" title="Copy link to this heading"></a></h3>
@@ -186,7 +186,7 @@ Then</p>
 <div class="math-display">\[\|M_{\mathcal G,\mu}f\|_{L^p(\mu)}
 \lesssim_\mu\|\varrho^{-1}M_{\mathcal G}(\varrho f)\|_{L^p(\mu)},
 \qquad 1 \lt p \lt \infty.\]</div>
-<p><a href="source/lean/Zygmund/Specification/WeightedComparison.lean.html#L16">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/MeasureComparison.lean.html#L27">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/WeightedComparison.lean.html#L16" data-statement-preview="statement-previews/d0040ff09e5a50fb9242.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/MeasureComparison.lean.html#L27">Proof</a></p>
 <p><a id="topic-maximal-estimates-and-slicing"></a>
 <a id="maximal-estimates-and-sparse-overlap"></a>
 <a id="result-maximal"></a>
@@ -284,7 +284,7 @@ For <span class="math-inline">\(\mathcal F\subset\mathcal{D}\)</span> and <span 
 <span class="math-inline">\(t\in\mathbb{R}^{d_m}\)</span>, <span class="math-inline">\(\mathcal G_t\)</span> is <span class="math-inline">\(1/2\)</span>-sparse and</p>
 <div class="math-display">\[\mathrm{sh}(\mathcal F_t)\subset
 \{M_{\mathcal{D}'}\mathbf{1}_{\mathrm{sh}(\mathcal G_t)}\ge\tfrac12\}.\]</div>
-<p><a href="source/lean/Zygmund/Specification/Slicing.lean.html#L51">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/SliceEndpoints.lean.html#L38">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/Slicing.lean.html#L51" data-statement-preview="statement-previews/480e5303bbda584db861.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/SliceEndpoints.lean.html#L38">Proof</a></p>
 <p><a id="result-selected-slice-endpoint"></a></p>
 <p><a id="lemma-endpoint-from-overlap-on-the-selected-slices"></a></p>
 <h3 id="endpoint-from-overlap-on-the-selected-slices">Endpoint from overlap on the selected slices<a class="heading-link" href="#endpoint-from-overlap-on-the-selected-slices" aria-label="Copy link to Endpoint from overlap on the selected slices" title="Copy link to this heading"></a></h3>
@@ -300,14 +300,14 @@ is <span class="math-inline">\(\eta\)</span>-sparse for <span class="math-inline
 <p>for almost every <span class="math-inline">\(t\)</span>. Then <span class="math-inline">\(M_{\mathcal E,\mu}\)</span> satisfies
 <a href="#eq-family-endpoint">(1)</a> with <span class="math-inline">\(\alpha=\beta\)</span> and constant depending
 only on <span class="math-inline">\(m,d,s,B,\beta\)</span> and the essential supremum in <a href="#eq-slice-weight">(5)</a>.</p>
-<p><a href="source/lean/Zygmund/Specification/Slicing.lean.html#L87">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/OrderedSliceSelection.lean.html#L340">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/Slicing.lean.html#L87" data-statement-preview="statement-previews/08d92b7d7cef054219fd.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/OrderedSliceSelection.lean.html#L340">Proof</a></p>
 <p><a id="result-rounded-slices"></a></p>
 <p><a id="lemma-weak-incomparability-of-slices"></a></p>
 <h3 id="weak-incomparability-of-slices">Weak incomparability of slices<a class="heading-link" href="#weak-incomparability-of-slices" aria-label="Copy link to Weak incomparability of slices" title="Copy link to this heading"></a></h3>
 <p>Let <span class="math-inline">\(m\ge2\)</span> and suppose <span class="math-inline">\(\mathcal E\subset\mathcal{D}\)</span> is weakly incomparable with signs
 <span class="math-inline">\((\{1,\ldots,m-1\},\{m\})\)</span>. Let <span class="math-inline">\(\mathcal G\subset\mathcal E\)</span> be incomparable. For every <span class="math-inline">\(t\in\mathbb{R}^{d_m}\)</span> the slice <span class="math-inline">\(\mathcal G_t\)</span>
 is weakly incomparable.</p>
-<p><a href="source/lean/Zygmund/Specification/Slicing.lean.html#L101">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/SliceEndpoints.lean.html#L47">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/Slicing.lean.html#L101" data-statement-preview="statement-previews/a20a06e9f87d3d2da4f1.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/SliceEndpoints.lean.html#L47">Proof</a></p>
 <p><a id="result-phi-sparse"></a>
 <a id="sparse-overlap-with-a-monotone-zygmund-scale-relation"></a>
 <a id="sparse-φ-zygmund-overlap-estimate"></a></p>
@@ -319,7 +319,7 @@ is weakly incomparable.</p>
 \exp\!\left(c(\eta h_{\mathcal G})^{1/(m-1)}\right)\,\mathrm{d}\mu
 \leq C\mu(\mathrm{sh}(\mathcal G)),\]</div>
 <p>where <span class="math-inline">\(c,C&gt;0\)</span> depend only on <span class="math-inline">\(m,d,s\)</span> and the essential supremum in <a href="#eq-slice-weight">(5)</a>.</p>
-<p><a href="source/lean/Zygmund/Specification/Slicing.lean.html#L129">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/SliceEndpoints.lean.html#L109">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/Slicing.lean.html#L129" data-statement-preview="statement-previews/3b377a5654056200c713.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/SliceEndpoints.lean.html#L109">Proof</a></p>
 <p><a id="result-independent-factor"></a></p>
 <h3 id="adjoining-an-independent-side">Adjoining an independent side<a class="heading-link" href="#adjoining-an-independent-side" aria-label="Copy link to Adjoining an independent side" title="Copy link to this heading"></a></h3>
 <p>Let <span class="math-inline">\(m\ge2\)</span>, <span class="math-inline">\(\mathcal E'\subset\mathcal{D}^1\times\cdots\times\mathcal{D}^{m-1}\)</span> and
@@ -331,7 +331,7 @@ with <span class="math-inline">\(j=m\)</span>, every <span class="math-inline">\
 \le C\int_{\mathbb{R}^d}\frac{|f|}{\lambda}
 \left[\log\!\left(e+\frac{|f|}{\lambda}\right)\right]^\beta\,\mathrm{d}\mu,\]</div>
 <p>where <span class="math-inline">\(C\)</span> depends only on <span class="math-inline">\(m,d,s,B,\beta\)</span> and the essential supremum in <a href="#eq-slice-weight">(5)</a>.</p>
-<p><a href="source/lean/Zygmund/Specification/Slicing.lean.html#L139">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/SliceEndpoints.lean.html#L144">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/Slicing.lean.html#L139" data-statement-preview="statement-previews/167be66c0a2e25933658.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/SliceEndpoints.lean.html#L144">Proof</a></p>
 <p><a id="topic-counting-principle"></a>
 <a id="result-label-counts"></a>
 <a id="theorem-a-counting-principle-for-geometric-maximal-operators"></a>
@@ -445,7 +445,7 @@ B_u &amp; =I^1_{u_1}\times I^2_{u_2}\times I^3_{u_3},
 <p>Then for every incomparable <span class="math-inline">\(\mathcal A\subset\{0,\ldots,T\}^3\)</span> we have</p>
 <div class="math-display">\[\#\{u\in\mathcal A\colon B_u\cap\Gamma\ne\varnothing\}
 \lesssim(1+T)\log(e+T).\]</div>
-<p><a href="source/lean/Zygmund/Specification/Lacunary.lean.html#L47">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Lacunary/PaddedCellCounts.lean.html#L15">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/Lacunary.lean.html#L47" data-statement-preview="statement-previews/12b5f8c477ca0fe3da04.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Lacunary/PaddedCellCounts.lean.html#L15">Proof</a></p>
 <p><a id="result-iterated-log"></a>
 <a id="theorem-sharp-endpoint-for-a-lacunary-ratio"></a></p>
 <p>The resulting maximal estimate and its sharpness are stated in <a href="main-statements.html#lacunary-iterated-logarithm">A sharp iterated logarithm</a>.</p>
@@ -468,14 +468,14 @@ B_u &amp; =I^1_{u_1}\times I^2_{u_2}\times I^3_{u_3},
 =\infty
 \qquad\text{for every }c&gt;0,\quad\xi&gt;\frac1{m-1}.\]</div>
 <p>The same sequence works for every such <span class="math-inline">\(c\)</span> and <span class="math-inline">\(\xi\)</span>.</p>
-<p><a href="source/lean/Zygmund/Specification/WeaklyIncomparable.lean.html#L49">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/AdditiveGraphSharpness.lean.html#L13">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/WeaklyIncomparable.lean.html#L49" data-statement-preview="statement-previews/9d544c108f17000c04d3.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/AdditiveGraphSharpness.lean.html#L13">Proof</a></p>
 <p><a id="integer-powers"></a></p>
 <h2 id="integer-powers-in-the-strong-lp-estimate">Integer powers in the strong <span class="math-inline">\(L^p\)</span> estimate<a class="heading-link" href="#integer-powers-in-the-strong-lp-estimate" aria-label="Copy link to Integer powers in the strong Lᵖ estimate" title="Copy link to this heading"></a></h2>
 <p><strong>Additional result.</strong> The paper mentions the integer power of the strong norm after the theorem on <a href="main-statements.html#dependent-side-estimates">several dependent sides</a>. The general statement and its proof are included here.</p>
 <p>For Lebesgue measure and every nonempty translation-invariant family <span class="math-inline">\(\mathcal E\)</span> of axis-parallel rectangles in <span class="math-inline">\(\mathbb R^m\)</span>, there is an integer <span class="math-inline">\(0\le k\le m\)</span> for which</p>
 <div class="math-display">\[\|M_{\mathcal E}\|_{L^p\to L^p}\sim_{\mathcal E}(p')^k,\qquad 1 \lt p \lt \infty.\]</div>
 <p>The integer is determined by the side lengths. The constants in the comparison may depend on the family.</p>
-<p><a href="source/lean/Zygmund/Statements/StrongGrowth.lean.html#L21">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/IntegerPowers.lean.html#L41">Proof</a></p>
+<p><a href="source/lean/Zygmund/Statements/StrongGrowth.lean.html#L21" data-statement-preview="statement-previews/734edf7127245c090a6f.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/IntegerPowers.lean.html#L41">Proof</a></p>
 <p>Write <span class="math-inline">\([q]=\{0,\ldots,q-1\}\)</span>. Let <span class="math-inline">\(V\subset\mathbb{Z}^m\)</span> and fix a nonempty set
 <span class="math-inline">\(A\subset\{1,\ldots,m\}\)</span> of coordinates. For nondecreasing coordinate
 labels <span class="math-inline">\(\lambda_i\colon\mathbb{Z}\to[q]\)</span>, <span class="math-inline">\(i\in A\)</span>, write</p>
@@ -492,7 +492,7 @@ Suppose that for each set <span class="math-inline">\(A\)</span> of <span class=
 nondecreasing labels <span class="math-inline">\(\lambda_i\colon\mathbb{Z}\to[q]\)</span>, <span class="math-inline">\(i\in A\)</span>, we have</p>
 <div class="math-display">\[\lambda_A(V)\ne[q]^A.\]</div>
 <p>Then <span class="math-inline">\(\#V\lesssim_{m,q}n^k\)</span>.</p>
-<p><a href="source/lean/Zygmund/Statements/IntegerPowers.lean.html#L34">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/IntegerPowers/FiniteBlockBounds.lean.html#L128">Proof</a></p>
+<p><a href="source/lean/Zygmund/Statements/IntegerPowers.lean.html#L34" data-statement-preview="statement-previews/853a42dc49cb1d73a4a5.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/IntegerPowers/FiniteBlockBounds.lean.html#L128">Proof</a></p>
 <p><a id="theorem-the-strong-power-of-a-family-of-side-lengths"></a></p>
 <h3 id="the-strong-power-of-a-family-of-side-lengths">The strong power of a family of side lengths<a class="heading-link" href="#the-strong-power-of-a-family-of-side-lengths" aria-label="Copy link to The strong power of a family of side lengths" title="Copy link to this heading"></a></h3>
 <p>Let <span class="math-inline">\(m\ge1\)</span>, <span class="math-inline">\(T\ge0\)</span> and <span class="math-inline">\(1&lt;p&lt;\infty\)</span>.
@@ -502,5 +502,5 @@ For <span class="math-inline">\(\varnothing\ne\Gamma\subset\mathbb{Z}^m\)</span>
 <p>For <span class="math-inline">\(\varnothing\ne S\subset(0,\infty)^m\)</span> and
 <span class="math-inline">\(\Gamma=\{(\lceil\log_2 s_i\rceil)_{i=1}^m\colon s\in S\}\)</span> we have</p>
 <div class="math-display">\[\|M_{\mathcal R(S)}\|_{L^p\to L^p}\sim_\Gamma(p')^{k(\Gamma)}.\]</div>
-<p><a href="source/lean/Zygmund/Statements/IntegerPowers.lean.html#L45">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/IntegerPowers.lean.html#L34">Proof</a></p>
+<p><a href="source/lean/Zygmund/Statements/IntegerPowers.lean.html#L45" data-statement-preview="statement-previews/3219d03d0cea1711210f.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/IntegerPowers.lean.html#L34">Proof</a></p>
 <nav class="guide-end" aria-label="Guide navigation"><a href="main-statements.html">Previous · Main theorems</a><a href="definitions.html">Next · Reading the Lean definitions</a><a href="#supporting-results">Back to top ↑</a></nav></article><p class="guide-live" role="status" aria-live="polite"></p><dialog class="guide-search" aria-labelledby="guide-search-title"><form method="dialog"><label id="guide-search-title" for="guide-query">Search guides</label><button>Close</button></form><input id="guide-query" type="search" autocomplete="off" placeholder="Search by result, term or phrase"><p class="search-status" role="status"></p><ul class="search-results"></ul></dialog></main><footer>Henri Martikainen · Lean 4 and Mathlib · <a href="third-party.html">Apache-2.0 &amp; acknowledgments</a></footer></body></html>

@@ -54,7 +54,11 @@ for (const [program,...args] of [
   ['collect-upstream.mjs',objects,comparator,mathlib,sysroot],
   ['collect-api-tips.mjs',work],
   ['notation-index.mjs',work,path.join(root,'tools/site/notation-index.json.gz')],
+  ['collect-navigation.mjs',objects,comparator,path.join(root,'tools/site/source-navigation.json.gz')],
   ['proof-declarations.mjs',objects,path.join(root,'tools/site/proof-declarations.json.gz')],
 ]) execFileSync(process.execPath,[path.join(root,'tools/site',program),...args],options);
 execFileSync(process.execPath, [path.join(root, 'tools/site/index-source.mjs'), objects, work, revision,
   path.join(root, 'tools/site/source-index.json.gz')], {stdio: 'inherit'});
+
+execFileSync(process.execPath,[path.join(root,'tools/site/collect-card-data.mjs'),objects,comparator,work,
+  path.join(root,'tools/site/card-data.json.gz'),mathlib,sysroot],options);

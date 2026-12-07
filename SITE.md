@@ -34,7 +34,11 @@ Markdown in the [GitHub repository](https://github.com/hjmartik/ZygmundConjectur
 
 ## Lean library browser
 
-The declaration reference covers the independent specification. Its search also finds named proofs throughout the library. From a statement, choose **source** to read its declaration or follow a proof link. Results with two proof routes identify each by its mathematical method.
+The specification reference organizes the independent Lean statements by declaration. Its search also finds named proofs throughout the library. From a statement, choose **source** to read its declaration or follow a proof link. Results with two proof routes identify each by its mathematical method.
+
+In a theorem guide, expand **Lean statement** and select a project definition to read its body beneath the statement. **Reading the Lean definitions** offers the same view for the terms used in the guides. **Open in source** and **Specification reference** open the file and the declaration entry.
+
+In the source browser, **Go to name or file…** finds declarations, including private helpers, and modules by name or path. Press **/** or **⌘K** (**Ctrl+K** on Windows or Linux) to open it. **Find references** in a name card lists the lines where Lean recorded an explicit use of that declaration. Implicit uses by tactics or instance search are omitted.
 
 In a proof, follow a project lemma to its definition in the source browser. Hover over a name to see its type and documentation, or select **Inspect names** to use the keyboard or touch. A diamond beside a line opens the hypotheses and goals recorded by Lean. If several tactics begin on the same line, the panel lets you choose the step.
 
@@ -74,7 +78,7 @@ revision=$(git rev-parse HEAD)
     "$work/verso/.lake/build/bin/verso-literate" "$work/source" "$revision")
 ```
 
-The Verso patch records where Lean expands finite-sum notation. The collector also indexes upstream declaration locations and the project’s named proofs. Regenerate the declaration pages if their upstream links have changed, then run the website generator. The finished site serves static files.
+The Verso patch records where Lean expands finite-sum notation and retains the elaborated names in printed types and signatures. The collector also indexes upstream declaration locations and the project’s named proofs. Regenerate the declaration pages if their upstream links have changed, then run the website generator. The finished site serves static files.
 
 ## Website software
 

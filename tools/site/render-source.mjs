@@ -1,19 +1,14 @@
 // Render original lines at the UTF-16 offsets recorded in the source index.
-import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { gunzipSync } from 'node:zlib';
 import { semanticChunk } from './semantic-data.mjs';
 
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
-export function renderSource(file, source, index, entry, destination) {
+export function renderSource(file, source, index, entry, identities) {
   if (!entry || createHash('sha256').update(source).digest('hex') !== entry.sha256) {
     throw Error('Source browser index needs rebuilding for ' + file);
-  }
-  for (const [chunk, kind, packed] of entry.semantic) {
-    fs.writeFileSync(destination + '.' + chunk + '.' + kind + '.json', gunzipSync(Buffer.from(packed, 'base64')));
   }
   const {colors, links} = entry;
   const stepLines = new Set(entry.stepLines);
@@ -34,6 +29,7 @@ export function renderSource(file, source, index, entry, destination) {
     return addresses.get(target);
   }
 
+  let identityIndex = 0;
   let colorIndex = 0;
   let linkIndex = 0;
   let offset = 0;
@@ -45,10 +41,12 @@ export function renderSource(file, source, index, entry, destination) {
     while (offset < end) {
       while (colorIndex < colors.length && colors[colorIndex][1] <= offset) colorIndex++;
       while (linkIndex < links.length && links[linkIndex][1] <= offset) linkIndex++;
+      while (identityIndex < identities.length && identities[identityIndex][1] <= offset) identityIndex++;
+      const identity = identities[identityIndex];
       const color = colors[colorIndex];
       const link = links[linkIndex];
       let stop = end;
-      for (const span of [color, link]) {
+      for (const span of [color, link, identity]) {
         if (span) stop = Math.min(stop, span[0] > offset ? span[0] : span[1]);
       }
       const target = link && link[0] <= offset ? link[2] : null;
@@ -62,11 +60,12 @@ export function renderSource(file, source, index, entry, destination) {
         currentTarget = target;
       }
       const text = escape(line.slice(offset - start, stop - start));
+      const symbol = identity && identity[0] <= offset ? ' data-symbol="' + identity[2] + '"' : '';
       if (color && color[0] <= offset) {
         const style = color[2] ? ' class="lean-' + color[2] + '"' : '';
         const tip = color[3] !== undefined ? ' data-tip="' + color[3] + '"' : '';
-        content += '<span' + style + tip + '>' + text + '</span>';
-      } else content += text;
+        content += '<span' + style + tip + symbol + '>' + text + '</span>';
+      } else content += symbol ? '<span' + symbol + '>' + text + '</span>' : text;
       offset = stop;
     }
     if (currentTarget !== null) content += '</a>';

@@ -1,10 +1,14 @@
-import {copyMathJax,localizeMathJax,mathJaxScript} from './site/mathjax.mjs';
+import {cards,checkCardSource} from './site/card-data.mjs';
+import {buildStatementPreviews} from './site/statement-previews.mjs';
+import {canonicalResources,publishSharedAssets} from './site/shared-assets.mjs';
+import {prepareNavigation} from './site/source-navigation.mjs';
+import {copyMathJax,referenceMathJax,mathJaxScript} from './site/mathjax.mjs';
 import {guidePage} from './site/guide-navigation.mjs';
 // Generate the small static project website. SPDX-License-Identifier: Apache-2.0
 import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import {applyReaderTheme,writeReaderTheme} from './site/reader-theme.mjs';
-import {writeSemanticAssets,semanticControls} from './site/semantic-assets.mjs';
+import {writeSemanticAssets,writeReadingData,semanticControls} from './site/semantic-assets.mjs';
 import {loadProofNavigation,decorateProofApi,proofModuleStatements} from './site/proof-navigation.mjs';
 import {apiRanges,attachRangeAnchors} from './site/source-ranges.mjs';
 import {renderSource} from './site/render-source.mjs';
@@ -30,8 +34,26 @@ copyMathJax(out);
 writeReaderTheme(out);
 writeSemanticAssets(out);
 fs.copyFileSync(new URL('./site/source-range.js',import.meta.url), path.join(out,'source-range.js'));
-fs.writeFileSync(path.join(out,'api-tips.json'),gunzipSync(fs.readFileSync(new URL('./site/api-tips.json.gz',import.meta.url))));
-const proofNavigation = hasLibraryDocs ? loadProofNavigation(root) : null;
+const apiBytes=fs.readFileSync(new URL('./site/api-tips.json.gz',import.meta.url));
+checkCardSource(apiBytes,cards.apiDigest);
+const apiTips=JSON.parse(gunzipSync(apiBytes));
+for (const [name,id] of Object.entries(cards.api)) if (id) apiTips[name].push(cards.annotations[id]);
+fs.writeFileSync(path.join(out,'api-tips.json'),JSON.stringify(apiTips));
+fs.writeFileSync(path.join(out,'card-symbols.json'),JSON.stringify(cards.symbols));
+const pages = new Map([
+  ['README.md', 'index.html'], ['MAIN-STATEMENTS.md', 'main-statements.html'],
+  ['SUPPORTING-STATEMENTS.md', 'supporting-statements.html'],
+  ['supporting/MARTINGALE.md', 'martingale-estimates.html'],
+  ['supporting/COUNTING.md', 'counting-principle.html'],
+  ['supporting/CONTINUOUS.md', 'continuous-estimates.html'],
+  ['lean/Zygmund/Statements/DEFINITIONS.md', 'definitions.html'],
+  ['VERIFYING.md', 'verifying.html'], ['verification/LINUX-SETUP.md', 'linux-setup.html'],
+  ['verification/PACKAGING-TESTS.md', 'packaging-tests.html'],
+  ['lean/THIRD_PARTY.md', 'third-party.html'], ['SITE.md', 'site.html']
+]);
+const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const slug = s => s.toLowerCase().replace(/<[^>]*>/g, '').replace(/[^\p{L}\p{N}\s_-]/gu, '').trim().replace(/\s/g, '-');
+const proofNavigation = hasLibraryDocs ? loadProofNavigation(root,{pages,slug}) : null;
 if (hasLibraryDocs) {
   const api = path.join(out,'api');
   for (const asset of ['api-tips.js','api-tips.css']) fs.copyFileSync(new URL('./site/'+asset,import.meta.url),path.join(out,asset));
@@ -40,7 +62,7 @@ if (hasLibraryDocs) {
     for (const entry of fs.readdirSync(folder,{withFileTypes:true})) {
       const file = path.join(folder,entry.name);
       if (entry.isDirectory()) { themeApi(file); continue; }
-      if (!entry.name.endsWith('.html')) continue;
+      if (!entry.name.endsWith('.html') || /^navbar\.asset-[0-9a-f]{20}\.html$/.test(entry.name)) continue;
       const prefix = '../'.repeat(path.relative(out,folder).split(path.sep).length);
       const before = fs.readFileSync(file,'utf8');
       // doc-gen4's upstream anchors carry both the moving reference and the pinned source.
@@ -51,7 +73,30 @@ if (hasLibraryDocs) {
         return tag.replace(/ href="[^"]+"/, () => ' href="'+source+'"')
           .replace(', current Mathlib documentation"', ', pinned source"');
       });
-      let themed = applyReaderTheme(localizeMathJax(linked,prefix),prefix,'api');
+      let themed = applyReaderTheme(referenceMathJax(canonicalResources(linked),prefix,(path.relative(folder,api) || '.').split(path.sep).join('/')+'/'),prefix,'api');
+      if (path.relative(api,file).startsWith('Zygmund/')) {
+        const moduleName = path.relative(api,file).replace(/\.html$/,'').split(path.sep).join('.');
+        themed = themed.replace(/<title>[^<]*<\/title>/,
+          '<title>'+escape(moduleName)+' · Specification reference · Zygmund and Rey in Lean</title>');
+      }
+      if (file === path.join(api,'index.html')) {
+        themed = themed.replace(/<title>[^<]*<\/title>/, '<title>Specification reference · Zygmund and Rey in Lean</title>')
+          .replace('<span class="name">Index</span>', '<span class="name">Specification reference</span>')
+          .replace(/<main>[\s\S]*?<\/main>/, `<main><a id="top"></a><h1>Specification reference</h1>
+<p>The independent specification states the results using Mathlib and the definitions collected here. We compiled it independently of the proof library and <a href="../verifying.html">checked all 276 comparison targets against it with <code>lake comparator --paranoid</code></a>. Each entry gives the Lean declaration, its source, and, for structures, its individual fields.</p>
+<h2>Read the statements</h2>
+<p>Start with the <a href="Zygmund/Statements/MainStatements.html">main theorem declarations</a>, or browse <a href="Zygmund/Statements/SupportingEstimates.html">supporting estimates</a>. The <a href="../main-statements.html">main theorems</a> and <a href="../supporting-statements.html">supporting results</a> present the mathematics alongside the Lean statements and proofs.</p>
+<h2>Follow a definition</h2>
+<p><a href="../definitions.html">Reading the Lean definitions</a> explains the rectangle and weight conventions. For example, <a href="Zygmund/Definitions/Maximal.html#Zygmund.Specification.setAverageMaximal">the maximal operator</a> takes its averaging measure as an argument. The same module defines the strong and endpoint estimates.</p>
+<p><a href="search.html">Search declarations and public proofs</a></p></main>`);
+      }
+      if (file === path.join(api,'navbar.html')) {
+        themed = themed.replace(/<h3>General documentation<\/h3>[\s\S]*?<h3>Library<\/h3>/, `<h3>Specification reference</h3>
+<div class="nav_link"><a href="./index.html">Overview</a></div>
+<details><summary>About Lean</summary><div class="nav_link"><a href="./foundational_types.html">Foundational types</a></div><div class="nav_link"><a href="./tactics.html">Tactics</a></div></details><h3>Modules</h3>`)
+          .replace(/<summary>([^<>]+) \(<a href="([^"]+)">file<\/a>\)<\/summary>/g,
+            '<summary>$1</summary><div class="nav_link"><a href="$2">$1 module</a></div>');
+      }
       if (themed.includes('class="decl"')) {
         const tipsScript = '<script defer src="'+prefix+'api-tips.js"></script>';
         if (!themed.includes(tipsScript)) {
@@ -66,19 +111,6 @@ if (hasLibraryDocs) {
   themeApi(api);
 }
 const sourceRanges = apiRanges(out);
-const pages = new Map([
-  ['README.md', 'index.html'], ['MAIN-STATEMENTS.md', 'main-statements.html'],
-  ['SUPPORTING-STATEMENTS.md', 'supporting-statements.html'],
-  ['supporting/MARTINGALE.md', 'martingale-estimates.html'],
-  ['supporting/COUNTING.md', 'counting-principle.html'],
-  ['supporting/CONTINUOUS.md', 'continuous-estimates.html'],
-  ['lean/Zygmund/Statements/DEFINITIONS.md', 'definitions.html'],
-  ['VERIFYING.md', 'verifying.html'], ['verification/LINUX-SETUP.md', 'linux-setup.html'],
-  ['verification/PACKAGING-TESTS.md', 'packaging-tests.html'],
-  ['lean/THIRD_PARTY.md', 'third-party.html'], ['SITE.md', 'site.html']
-]);
-const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const slug = s => s.toLowerCase().replace(/<[^>]*>/g, '').replace(/[^\p{L}\p{N}\s_-]/gu, '').trim().replace(/\s/g, '-');
 const css = `:root{color-scheme:light;--ink:#202c35;--muted:#52626e;--link:#176577;--rule:#dce3e6}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:2rem}body{margin:0;color:var(--ink);background:#fff;font:17px/1.7 Georgia,'Times New Roman',serif}
 a{color:var(--link);text-underline-offset:.18em}a:hover{color:#103f4c}a:focus-visible{outline:2px solid var(--link);outline-offset:4px}
@@ -129,7 +161,9 @@ ${math ? `<script>window.MathJax={tex:{inlineMath:[['\\\\(','\\\\)']],displayMat
 <a href="${prefix}verifying.html">Verification</a>
 </nav></header><main>${content}</main><footer>Henri Martikainen · Lean 4 and Mathlib · <a href="${prefix}third-party.html">Apache-2.0 &amp; acknowledgments</a></footer></body></html>\n`,prefix,'guide',{library:hasLibraryDocs});
 
-const inventory = JSON.parse(fs.readFileSync(path.join(root, 'verification/SOURCE-MANIFEST.json'), 'utf8')).sha256;
+const manifest = fs.readFileSync(path.join(root, 'verification/SOURCE-MANIFEST.json'));
+const inventory = JSON.parse(manifest).sha256;
+const sourceNavigation = prepareNavigation(out, manifest, proofNavigation);
 
 // The library landing page represents lean/. The four verification sources form
 // one additional branch, drawn from their actual location in the release.
@@ -169,12 +203,13 @@ for (const [folder, children] of folders) {
   const page = folderPage(folder);
   const isRoot = folder === libraryRoot;
   const title = isRoot ? 'Browse the Lean library' : folderName(folder);
+  const prefix = '../'.repeat(page.split('/').length - 1);
   const content = [];
-  if (!isRoot) content.push(breadcrumbs(folder, page));
+  if (!isRoot) content.push('<div class="source-path-bar">'+breadcrumbs(folder,page)+sourceNavigation.controls(prefix,folder)+'</div>');
   content.push(`<h1>${escape(title)}</h1>`);
+  if (isRoot) content.push(sourceNavigation.controls(prefix,folder));
   if (isRoot && hasLibraryDocs) content.push(`<h2>Independent specification</h2>
-<p>The declaration reference covers the <a href="api/Zygmund/Statements/MainStatements.html">independent specification</a>.
-<a href="api/search.html">Search declarations and their public proofs</a>, or browse the source folders below.</p>`);
+<p>Browse the <a href="api/index.html">specification reference</a> by declaration, or <a href="api/search.html">search declarations and public proofs</a>. The folders below contain the full Lean sources.</p>`);
   const directories = children.directories.sort((a,b) => folderName(a).localeCompare(folderName(b), 'en'));
   for (const [heading, entries] of [['Folders', directories], ['Files', children.files]]) {
     if (!entries.length) continue;
@@ -191,6 +226,7 @@ for (const [folder, children] of folders) {
 
 const copied = new Set();
 function localLink(href, from) {
+  if (hasLibraryDocs && href === 'https://hjmartik.github.io/ZygmundConjecture/api/index.html') return 'api/index.html';
   if (/^(https?:|mailto:|#)/.test(href)) return href;
   const [raw, fragment=''] = href.split('#');
   const relative = path.posix.normalize(path.posix.join(path.posix.dirname(from), raw));
@@ -205,6 +241,15 @@ function localLink(href, from) {
   if (fs.statSync(path.join(root, relative)).isDirectory()) {
     return 'https://github.com/hjmartik/ZygmundConjecture/tree/main/' +
       relative.split('/').map(encodeURIComponent).join('/') + (fragment ? '#' + fragment : '');
+  }
+  if (path.posix.basename(relative) === 'LICENSE') {
+    const txt = (relative.startsWith('tools/site/vendor/') ? relative.slice(11) : 'files/'+relative)+'.txt';
+    const dest = path.join(out,txt);
+    fs.mkdirSync(path.dirname(dest),{recursive:true});
+    fs.copyFileSync(path.join(root,relative),dest);
+    // Keep the existing extensionless copy for previously published URLs.
+    if (!fs.existsSync(dest.slice(0,-4))) fs.copyFileSync(dest,dest.slice(0,-4));
+    return txt;
   }
   let target;
   if (relative.startsWith('tools/site/vendor/')) target = relative.slice('tools/site/'.length);
@@ -266,6 +311,11 @@ for (const [source, destination] of pages) {
   if (destination === 'third-party.html') {
     html += '<h2 id="website-software">Website software</h2><p><a href="site.html#website-software">Renderer and tooling notices</a></p>';
   }
+  if (destination === 'index.html') {
+    html = html.replace('This repository contains the Lean 4 formalization','This site presents the Lean 4 formalization')
+      .replace('The <a href="https://hjmartik.github.io/ZygmundConjecture/">GitHub Pages edition</a> presents the same theorem guides and Lean sources.',
+        '<a href="https://github.com/hjmartik/ZygmundConjecture">View the repository on GitHub</a>.');
+  }
   const guide = guidePage(destination,html,guideIndex);
   let page = shell(title,guide ?? html,'',{math:equations.length > 0});
   if (guide) page = page.replace('<main>','<main class="guide-layout">').replace('</head>',
@@ -278,7 +328,9 @@ fs.writeFileSync(path.join(out, 'mathlib-only.html'), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Reading the Lean definitions</title>
 <meta http-equiv="refresh" content="0; url=definitions.html"></head>
 <body><a href="definitions.html">Reading the Lean definitions</a></body></html>\n`);
-const sourceIndex = JSON.parse(gunzipSync(fs.readFileSync(path.join(root,'tools/site/source-index.json.gz'))));
+const sourceBytes=fs.readFileSync(path.join(root,'tools/site/source-index.json.gz'));
+checkCardSource(sourceBytes,cards.digest);
+const sourceIndex=JSON.parse(gunzipSync(sourceBytes));
 const indexed = new Map(sourceIndex.files.map((file,i) => [file, sourceIndex.entries[i]]));
 if (sourceIndex.version !== 2 || indexed.size !== Object.keys(inventory).length)
   throw Error('Source browser index differs from the source inventory');
@@ -290,7 +342,7 @@ for (const relative of Object.keys(inventory)) {
 
   fs.mkdirSync(path.dirname(destination), {recursive:true});
   const entry = indexed.get(relative);
-  const html = attachRangeAnchors(renderSource(relative, source, sourceIndex, entry, destination), sourceRanges.get(relative), source.split('\n').length);
+  const html = attachRangeAnchors(renderSource(relative, source, sourceIndex, entry, sourceNavigation.spans(relative)), sourceRanges.get(relative), source.split('\n').length);
   const prefix = '../'.repeat(depth);
   const apiPage = 'api/' + relative.slice('lean/'.length, -'.lean'.length) + '.html';
   const declarations = hasLibraryDocs && relative.startsWith('lean/') && relative.endsWith('.lean') &&
@@ -300,15 +352,19 @@ for (const relative of Object.keys(inventory)) {
   const title = path.posix.basename(relative);
   const statements = hasLibraryDocs ? proofModuleStatements(proofNavigation,relative) : [];
   const reverse = statements.length ? '<details class="statement-links"><summary>Statements proved in this module</summary><ul>'+
-    statements.map(s=>'<li><a href="'+escape(s.href)+'">'+escape(s.label)+'</a></li>').join('')+'</ul></details>' : '';
-  const body = `${breadcrumbs(relative, filename)}<h1>${escape(title)}</h1>
+    statements.map(s=>'<li><a href="'+escape(s.href)+'">'+escape(s.label)+'</a>'+ (proofNavigation.guideLinks.get(s.name) ?? []).map(g =>
+      ' · <a href="'+escape(prefix+g.href)+'" title="'+escape(g.name)+'">Read in guide</a>').join('')+'</li>').join('')+'</ul></details>' : '';
+  const body = `<div class="source-path-bar">${breadcrumbs(relative, filename)}${sourceNavigation.controls(prefix,relative)}</div><h1>${escape(title)}</h1>
 <nav class="source-actions" aria-label="Module links">${declarations}<a href="${escape(github)}">View on GitHub</a></nav>
 ${reverse}
-${semanticControls(prefix,entry)}
+${semanticControls(prefix,entry,writeReadingData(destination,entry.semantic,cards.files[sourceIndex.files.indexOf(relative)]))}
 <script defer src="${prefix}source-range.js"></script>
 <pre class="source" tabindex="0" aria-label="Lean source"><code>${html}</code></pre>`;
   fs.writeFileSync(destination, shell(title, body, prefix, {math:false}).replace('<main>', '<main class="source-page">'));
 
 }
+if (hasLibraryDocs) buildStatementPreviews(out,sourceIndex,sourceRanges,proofNavigation);
+publishSharedAssets(out);
+sourceNavigation.finish();
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 console.log(`Built ${pages.size} pages and ${Object.keys(inventory).length} source views in docs/. No publishing performed.`);

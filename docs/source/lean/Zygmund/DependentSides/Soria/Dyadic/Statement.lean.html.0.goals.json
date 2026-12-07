@@ -1,1 +1,1 @@
-{"steps":[[12,80,"by",[0]],[13,3,"exact ⟨tableGenerations, retainedIntervalNormalization tableGenerations,…",[]]],"goals":[["",0,[]]],"strings":["⊢ TableGenerations ∧ RetainedIntervalNormalization ∧ TableRetainedDensity"]}
+{"steps":[[12,80,"by",[0]],[13,3,"exact ⟨tableGenerations, retainedIntervalNormalization tableGenerations,…",[]]],"goals":[["",0,[]]],"strings":["⊢ TableGenerations ∧ RetainedIntervalNormalization ∧ TableRetainedDensity"],"marks":[[[2,16,4918],[21,29,4919],[53,20,4920]]]}

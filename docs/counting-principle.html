@@ -2,11 +2,11 @@
 <html data-reader-view="guide" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Label counts and overlap estimates · Zygmund and Rey in Lean</title>
 <meta name="description" content="Lean 4 formalization of proofs of the Zygmund conjecture and Rey’s exponential integrability conjecture, with theorem statements and reproducible verification.">
-<script src="reader-theme.js"></script><link rel="stylesheet" href="style.css">
+<script src="reader-theme.asset-24d2cfb2ee191bb8b8c9.js"></script><link rel="stylesheet" href="style.asset-c51126d9303eba800c31.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'local'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
-<script defer src="mathjax-menu.js"></script>
+<script defer src="mathjax-menu.asset-22fe97851819e69b290d.js"></script>
 <script defer src="vendor/mathjax-3.2.2/tex-svg.js"></script>
-<link rel="stylesheet" href="reader-theme.css"><link rel="stylesheet" href="guide-reader.css"><script defer src="guide-reader.js"></script></head><body><div class="reader-masthead" role="banner"><div class="reader-masthead-inner">
+<link rel="stylesheet" href="reader-theme.asset-7ddedb99b049db0b6461.css"><link rel="stylesheet" href="guide-reader.asset-34a9c5e6d68efaa16890.css"><script defer src="guide-reader.asset-ca8a86799f850004dfb4.js"></script><link rel="stylesheet" href="statement-preview.asset-dec8f5b61df2fef5e1a2.css"><script defer src="reader-doc.asset-861705e5944cde7bf6f8.js"></script><script defer src="statement-preview.asset-9115c40cf410813fabab.js"></script></head><body><div class="reader-masthead" role="banner"><div class="reader-masthead-inner">
 <a class="reader-home" href="index.html">Zygmund and Rey in Lean</a>
 <label class="reader-preference" hidden>Theme <select id="reader-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
 <nav class="reader-nav" aria-label="Main navigation"><a href="main-statements.html">Main theorems</a><a href="supporting-statements.html">Supporting results</a><a href="definitions.html">Reading the Lean definitions</a><a href="library.html">Lean library</a><a href="verifying.html">Verification</a></nav>
@@ -37,7 +37,7 @@
 W_{\mathcal E}(L)\lesssim\left(\frac{1+L}{1+T}\right)^m W_{\mathcal E}(T).\]</div>
 <p>If <span class="math-inline">\(\mathcal E'\subset\mathcal{D}^1\times\cdots\times\mathcal{D}^{m-1}\)</span>, then</p>
 <div class="math-display">\[W_{\mathcal E'\times\mathcal{D}^m}(T)\le N_{\mathcal E'}(T).\]</div>
-<p><a href="source/lean/Zygmund/Specification/Counting.lean.html#L47">LabelCountComparison</a> · <a href="source/lean/Zygmund/Proofs/SupportingCounts.lean.html#L33">Proof</a> · <a href="source/lean/Zygmund/Specification/Counting.lean.html#L56">LabelCountRescaling</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/BudgetRescaling.lean.html#L17">Proof</a> · <a href="source/lean/Zygmund/Specification/Counting.lean.html#L66">IndependentSideWidthCount</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/FullGridBounds.lean.html#L26">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/Counting.lean.html#L47" data-statement-preview="statement-previews/7492882ca47e58140ad7.json">LabelCountComparison</a> · <a href="source/lean/Zygmund/Proofs/SupportingCounts.lean.html#L33">Proof</a> · <a href="source/lean/Zygmund/Specification/Counting.lean.html#L56" data-statement-preview="statement-previews/5d5810e3c71ec5f12a51.json">LabelCountRescaling</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/BudgetRescaling.lean.html#L17">Proof</a> · <a href="source/lean/Zygmund/Specification/Counting.lean.html#L66" data-statement-preview="statement-previews/e3a9534ae4c3ddc26a24.json">IndependentSideWidthCount</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/FullGridBounds.lean.html#L26">Proof</a></p>
 <p><a id="result-uniform-exclusion-counts"></a></p>
 <p><a id="lemma-uniform-counts-under-pattern-exclusions"></a></p>
 <h3 id="uniform-counts-under-pattern-exclusions">Uniform counts under pattern exclusions<a class="heading-link" href="#uniform-counts-under-pattern-exclusions" aria-label="Copy link to Uniform counts under pattern exclusions" title="Copy link to this heading"></a></h3>
@@ -47,7 +47,7 @@ these exclusions, the maximum of <span class="math-inline">\(N_{\mathcal E}(T)\)
 size of a set <span class="math-inline">\(V\subset\{0,\ldots,T\}^m\)</span> satisfying the same exclusions.
 The maximum of <span class="math-inline">\(W_{\mathcal E}(T)\)</span> is the largest size of such an
 incomparable set.</p>
-<p><a href="source/lean/Zygmund/Statements/Counting.lean.html#L21">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/ExclusionCounts.lean.html#L109">Proof</a></p>
+<p><a href="source/lean/Zygmund/Statements/Counting.lean.html#L21" data-statement-preview="statement-previews/bccbd712383a5441ba8f.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/ExclusionCounts.lean.html#L109">Proof</a></p>
 <p><a id="result-label-growth"></a></p>
 <p><a id="corollary-power-and-logarithmic-bounds-for-the-counts"></a></p>
 <h2 id="power-and-logarithmic-bounds-for-the-counts">Power and logarithmic bounds for the counts<a class="heading-link" href="#power-and-logarithmic-bounds-for-the-counts" aria-label="Copy link to Power and logarithmic bounds for the counts" title="Copy link to this heading"></a></h2>
@@ -64,7 +64,7 @@ then for every <span class="math-inline">\(f\in L^1_{\mathrm{loc}}(\mu)\)</span>
 then for <span class="math-inline">\(1&lt;p&lt;\infty\)</span> we have</p>
 <div class="math-display">\[\|M_{\mathcal E,\mu}\|_{L^p(\mu)\to L^p(\mu)}
 \lesssim_{\mu,\beta} B(p')^\beta .\]</div>
-<p><a href="source/lean/Zygmund/Statements/Counting.lean.html#L37">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/MainBounds.lean.html#L136">Proof</a></p>
+<p><a href="source/lean/Zygmund/Statements/Counting.lean.html#L37" data-statement-preview="statement-previews/9869b04bd196506d3942.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/MainBounds.lean.html#L136">Proof</a></p>
 <h2 id="counting-under-signed-containment-exclusions">Counting under signed containment exclusions<a class="heading-link" href="#counting-under-signed-containment-exclusions" aria-label="Copy link to Counting under signed containment exclusions" title="Copy link to this heading"></a></h2>
 <p><a id="result-weak-label-count"></a></p>
 <p><a id="lemma-weak-incomparability-with-signs"></a></p>
@@ -72,13 +72,13 @@ then for <span class="math-inline">\(1&lt;p&lt;\infty\)</span> we have</p>
 <p>Let <span class="math-inline">\(m\ge2\)</span> and suppose <span class="math-inline">\(\mathcal E\subset\mathcal{D}\)</span> is weakly incomparable
 with signs <span class="math-inline">\((P_+,P_-)\)</span>. Then</p>
 <div class="math-display">\[N_{\mathcal E}(T)\le (T+1)^m-T^m\qquad(T=0,1,\ldots).\]</div>
-<p><a href="source/lean/Zygmund/Specification/SignedDyadic.lean.html#L20">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Geometry/SignedEstimates.lean.html#L25">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/SignedDyadic.lean.html#L20" data-statement-preview="statement-previews/9abab586f70965955205.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Geometry/SignedEstimates.lean.html#L25">Proof</a></p>
 <p><a id="result-signed-count"></a></p>
 <p><a id="lemma-weak-incomparability-with-mixed-signs"></a></p>
 <h3 id="weak-incomparability-with-mixed-signs">Weak incomparability with mixed signs<a class="heading-link" href="#weak-incomparability-with-mixed-signs" aria-label="Copy link to Weak incomparability with mixed signs" title="Copy link to this heading"></a></h3>
 <p>Let <span class="math-inline">\(m\ge2\)</span> and suppose <span class="math-inline">\(\mathcal E\subset\mathcal{D}\)</span> is weakly incomparable
 with mixed signs <span class="math-inline">\((P_+,P_-)\)</span>. Then <span class="math-inline">\(W_{\mathcal E}(T)\le(2T+1)^{m-2}\)</span> for every integer <span class="math-inline">\(T\ge0\)</span>.</p>
-<p><a href="source/lean/Zygmund/Specification/SignedDyadic.lean.html#L27">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Geometry/SignedEstimates.lean.html#L49">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/SignedDyadic.lean.html#L27" data-statement-preview="statement-previews/02c5175988809c5ec90d.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Geometry/SignedEstimates.lean.html#L49">Proof</a></p>
 <p><a id="result-counting-weak-maximal"></a>
 <a id="result-signed-dyadic"></a>
 <a id="result-dyadic-zygmund-counting"></a>
@@ -97,10 +97,10 @@ is incomparable, realizes every mixed pattern and satisfies <span class="math-in
 <a href="supporting-statements.html#eq-family-endpoint">endpoint estimate (1)</a> with power <span class="math-inline">\(\alpha\)</span>, then <span class="math-inline">\(\alpha\ge m-1\)</span>.
 The same lower bound holds for <span class="math-inline">\(\mathcal R_\phi\)</span> with
 <span class="math-inline">\(\phi(s)=(\prod_{i&lt;m}s_i^{d_i})^{-1/d_m}\)</span>.</p>
-<p><a href="source/lean/Zygmund/Specification/SignedDyadic.lean.html#L68">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Geometry/SignedEstimates.lean.html#L126">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/SignedDyadic.lean.html#L68" data-statement-preview="statement-previews/2f49cca9fd1da9218ec1.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Geometry/SignedEstimates.lean.html#L126">Proof</a></p>
 <h3 id="sharpness-for-a-fixed-choice-of-signs">Sharpness for a fixed choice of signs<a class="heading-link" href="#sharpness-for-a-fixed-choice-of-signs" aria-label="Copy link to Sharpness for a fixed choice of signs" title="Copy link to this heading"></a></h3>
 <p>Let <span class="math-inline">\(m\ge3\)</span>, fix the signs <span class="math-inline">\((P_+,P_-)\)</span>, and take <span class="math-inline">\(\mu\)</span> to be Lebesgue measure. A <a href="main-statements.html#signed-dyadic-maximal-estimates">strong dyadic maximal estimate</a> of order <span class="math-inline">\((p')^\beta\)</span> that holds uniformly over all dyadic families weakly incomparable with these signs requires <span class="math-inline">\(\beta\ge m-1\)</span>. If the signs are mixed, a uniform weak <span class="math-inline">\(L(\log L)^\alpha\)</span> endpoint estimate requires <span class="math-inline">\(\alpha\ge m-2\)</span>.</p>
-<p><a href="source/lean/Zygmund/Specification/SignedDyadic.lean.html#L86">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/FreeSideLowerBounds.lean.html#L119">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/SignedDyadic.lean.html#L86" data-statement-preview="statement-previews/16284d8d7dcadc70ec28.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/FreeSideLowerBounds.lean.html#L119">Proof</a></p>
 <h2 id="local-overlap-and-stopping-cubes">Local overlap and stopping cubes<a class="heading-link" href="#local-overlap-and-stopping-cubes" aria-label="Copy link to Local overlap and stopping cubes" title="Copy link to this heading"></a></h2>
 <p>For a measurable set <span class="math-inline">\(E\)</span> and <span class="math-inline">\(K\ge0\)</span>, keep the rectangles on which <span class="math-inline">\(E\)</span> has <span class="math-inline">\(\mu\)</span>-density at least <span class="math-inline">\(2^{-K}\)</span>, writing <span class="math-inline">\(\mathcal G_K(E)=\{I\in\mathcal G\colon\mu(E\cap I)\ge2^{-K}\mu(I)\}\)</span>. The small mutual overlap condition is</p>
 <p><a id="eq-small-mutual-overlap"></a></p>
@@ -116,7 +116,7 @@ then for every measurable <span class="math-inline">\(E\)</span> of finite <span
 <div class="math-display">\[\sum_{I\in\mathcal G_K(E)}\mu(E\cap I)
 \lesssim_\mu W_{\mathcal E}(C_m(K+1))\,\mu(E).\]</div>
 <p>The constant <span class="math-inline">\(C_m\)</span> depends only on <span class="math-inline">\(m\)</span>.</p>
-<p><a href="source/lean/Zygmund/Specification/CountingOverlap.lean.html#L66">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/LocalOverlap.lean.html#L26">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/CountingOverlap.lean.html#L66" data-statement-preview="statement-previews/633faa4bc05220b50c32.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/LocalOverlap.lean.html#L26">Proof</a></p>
 <p><a id="result-label-tail"></a></p>
 <p><a id="lemma-from-local-overlap-to-lq"></a></p>
 <h3 id="from-local-overlap-to-lq">From local overlap to <span class="math-inline">\(L^q\)</span><a class="heading-link" href="#from-local-overlap-to-lq" aria-label="Copy link to From local overlap to L^q" title="Copy link to this heading"></a></h3>
@@ -127,7 +127,7 @@ for every <span class="math-inline">\(K\ge0\)</span> and every measurable <span 
 <p>where <span class="math-inline">\(A\ge1\)</span> is nondecreasing. Then for <span class="math-inline">\(1\le q&lt;\infty\)</span> we have</p>
 <div class="math-display">\[\|h_{\mathcal G}\|_{L^q(\mu)}
 \lesssim \eta^{-1/q}\mu(\mathrm{sh}(\mathcal G))^{1/q}\sum_{j\ge1}2^{-j}A(jq).\]</div>
-<p><a href="source/lean/Zygmund/Specification/CountingOverlap.lean.html#L83">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/DensityLevels.lean.html#L108">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/CountingOverlap.lean.html#L83" data-statement-preview="statement-previews/240dac92aa152fc1c5f6.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/DensityLevels.lean.html#L108">Proof</a></p>
 <p><a id="result-label-local-sparse"></a></p>
 <p><a id="lemma-local-overlap-for-sparse-families"></a></p>
 <h3 id="local-overlap-for-sparse-families">Local overlap for sparse families<a class="heading-link" href="#local-overlap-for-sparse-families" aria-label="Copy link to Local overlap for sparse families" title="Copy link to this heading"></a></h3>
@@ -138,7 +138,7 @@ with respect to <span class="math-inline">\(\mu\)</span>, then for every measura
 <div class="math-display">\[\sum_{I\in\mathcal G_K(E)}\mu(E\cap I)
 \lesssim_\mu N_{\mathcal E}(C_m(K+1))\,\mu(E).\]</div>
 <p>The constant <span class="math-inline">\(C_m\)</span> depends only on <span class="math-inline">\(m\)</span>.</p>
-<p><a href="source/lean/Zygmund/Specification/CountingOverlap.lean.html#L98">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/LocalOverlap.lean.html#L73">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/CountingOverlap.lean.html#L98" data-statement-preview="statement-previews/b12a71f54060e5f87b2f.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/LocalOverlap.lean.html#L73">Proof</a></p>
 <p><a id="result-density-stops"></a></p>
 <p><a id="lemma-overlap-of-stopping-cubes"></a></p>
 <h3 id="overlap-of-stopping-cubes">Overlap of stopping cubes<a class="heading-link" href="#overlap-of-stopping-cubes" aria-label="Copy link to Overlap of stopping cubes" title="Copy link to this heading"></a></h3>
@@ -160,7 +160,7 @@ the maximal cubes <span class="math-inline">\(V\in\mathcal A\)</span> strictly c
 <p>Let <span class="math-inline">\(\kappa=2\sqrt2/3&lt;1\)</span>. For every <span class="math-inline">\(P\in\mathcal A\)</span> and integer <span class="math-inline">\(n\ge1\)</span> we have</p>
 <div class="math-display">\[\nu(\{y\in F\cap P\colon h_P(y)\ge n\})
 \le \kappa^{n-1}\sqrt{\nu(P)\nu(F\cap P)} .\]</div>
-<p><a href="source/lean/Zygmund/Specification/DensityStops.lean.html#L121">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/StoppingLabels.lean.html#L80">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/DensityStops.lean.html#L121" data-statement-preview="statement-previews/1afc43d2909cc0bbd274.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/StoppingLabels.lean.html#L80">Proof</a></p>
 <p><a id="result-density-shadow"></a></p>
 <p><a id="lemma-fibre-densities-on-a-rectangular-shadow"></a></p>
 <h3 id="fibre-densities-on-a-rectangular-shadow">Fibre densities on a rectangular shadow<a class="heading-link" href="#fibre-densities-on-a-rectangular-shadow" aria-label="Copy link to Fibre densities on a rectangular shadow" title="Copy link to this heading"></a></h3>
@@ -190,11 +190,11 @@ B_Q(J) &amp; =\bigcap_{i=1}^m B_Q^i(J).
 <p>Then</p>
 <div class="math-display">\[\mu\Bigl(\bigcup_{J\in\mathcal J} B_Q(J)\Bigr)
 \le 4mB_\mu\left(\frac{|\mathrm{sh}(\mathcal J)|}{|Q|}\right)^{\delta/m}\mu(F).\]</div>
-<p><a href="source/lean/Zygmund/Specification/DensityFibres.lean.html#L61">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/RectangularShadows.lean.html#L82">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/DensityFibres.lean.html#L61" data-statement-preview="statement-previews/f1fb4464992b8697b6b3.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/RectangularShadows.lean.html#L82">Proof</a></p>
 <h2 id="the-lower-bound-for-lebesgue-measure">The lower bound for Lebesgue measure<a class="heading-link" href="#the-lower-bound-for-lebesgue-measure" aria-label="Copy link to The lower bound for Lebesgue measure" title="Copy link to this heading"></a></h2>
 <h3 id="selecting-half-of-the-children-in-each-coordinate">Selecting half of the children in each coordinate<a class="heading-link" href="#selecting-half-of-the-children-in-each-coordinate" aria-label="Copy link to Selecting half of the children in each coordinate" title="Copy link to this heading"></a></h3>
 <p>Compress the labels on a finite chain of grid cubes to <span class="math-inline">\(0,\ldots,n\)</span>. There are nested sets <span class="math-inline">\(E_0\subset\cdots\subset E_n\)</span> with <span class="math-inline">\(0&lt;|E_0|&lt;\infty\)</span> and <span class="math-inline">\(|E_j|=2^j|E_0|\)</span>. At the scale associated to a positive label, the selected children occupy half of each partition cube. Taking products supplies the test set for the lower bound when the family contains all grid rectangles at every designated scale tuple.</p>
-<p><a href="source/lean/Zygmund/Statements/FiniteLabelConstructions.lean.html#L23">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/CoordinateHalfRetention.lean.html#L103">Proof</a></p>
+<p><a href="source/lean/Zygmund/Statements/FiniteLabelConstructions.lean.html#L23" data-statement-preview="statement-previews/9448a2b25635ad2b2a1b.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/CoordinateHalfRetention.lean.html#L103">Proof</a></p>
 <p><a id="corollary-sparse-overlap-for-mixed-signs"></a>
 <a id="result-signed-overlap"></a></p>
 <h2 id="sparse-overlap-for-mixed-signs">Sparse overlap for mixed signs<a class="heading-link" href="#sparse-overlap-for-mixed-signs" aria-label="Copy link to Sparse overlap for mixed signs" title="Copy link to this heading"></a></h2>
@@ -205,13 +205,13 @@ the <a href="#result-label-local-width">local overlap bound</a>. Then</p>
 <div class="math-display">\[\int_{\mathrm{sh}(\mathcal G)}\exp(c_\mu h_{\mathcal G}^{1/(m-2)})\,\mathrm{d}\mu
 \le C_\mu\mu(\mathrm{sh}(\mathcal G)).\]</div>
 <p>For Lebesgue measure one may take <span class="math-inline">\(\rho_\mu=(16m)^{-m}\)</span>.</p>
-<p><a href="source/lean/Zygmund/Specification/CountingOverlap.lean.html#L75">LebesgueLocalWidthOverlap</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/LebesgueLocalOverlap.lean.html#L91">Proof</a> · <a href="source/lean/Zygmund/Specification/CountingOverlap.lean.html#L112">MixedSignSmallOverlap</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/MixedSigns.lean.html#L59">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/CountingOverlap.lean.html#L75" data-statement-preview="statement-previews/e29b7d87e6404bd07a96.json">LebesgueLocalWidthOverlap</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/LebesgueLocalOverlap.lean.html#L91">Proof</a> · <a href="source/lean/Zygmund/Specification/CountingOverlap.lean.html#L112" data-statement-preview="statement-previews/dabfe51438990dfaeff6.json">MixedSignSmallOverlap</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/MixedSigns.lean.html#L59">Proof</a></p>
 <h3 id="sharpness-under-small-mutual-overlap">Sharpness under small mutual overlap<a class="heading-link" href="#sharpness-under-small-mutual-overlap" aria-label="Copy link to Sharpness under small mutual overlap" title="Copy link to this heading"></a></h3>
 <p>For ordinary weak incomparability, the sparse overlap power <span class="math-inline">\(1/(m-1)\)</span> remains sharp for Lebesgue measure under small mutual overlap. Let <span class="math-inline">\(m\ge2\)</span> and fix <span class="math-inline">\(0&lt;\rho&lt;1/2\)</span>. If</p>
 <div class="math-display">\[\int_{\mathrm{sh}(\mathcal G)}\exp(c h_{\mathcal G}^{\xi})\,\mathrm{d}x
 \le C|\mathrm{sh}(\mathcal G)|\]</div>
 <p>holds with uniform constants <span class="math-inline">\(c,C&gt;0\)</span> for every finite family <span class="math-inline">\(\mathcal G\)</span> of volume-one standard dyadic rectangles satisfying <a href="#eq-small-mutual-overlap">(1)</a> with threshold <span class="math-inline">\(\rho\)</span>, then <span class="math-inline">\(\xi\le 1/(m-1)\)</span>.</p>
-<p><a href="source/lean/Zygmund/Specification/CountingOverlap.lean.html#L137">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/FullGridBounds.lean.html#L104">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/CountingOverlap.lean.html#L137" data-statement-preview="statement-previews/6b60f6e5e81d018eaad1.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/FullGridBounds.lean.html#L104">Proof</a></p>
 <p><a id="topic-soria-families"></a></p>
 <h2 id="dyadic-label-counts-for-soria-and-related-families">Dyadic label counts for Soria and related families<a class="heading-link" href="#dyadic-label-counts-for-soria-and-related-families" aria-label="Copy link to Dyadic label counts for Soria and related families" title="Copy link to this heading"></a></h2>
 <p>The family <span class="math-inline">\(\mathcal D_\Gamma\)</span> consists of all dyadic rectangles whose scale tuple belongs to <span class="math-inline">\(\Gamma\)</span>. The estimates below depend on which patterns of strict coordinate containments they exclude.</p>
@@ -224,7 +224,7 @@ coordinates. Then</p>
 <div class="math-display">\[\#V\le\sum_{j=0}^k\binom mj T^j\lesssim(1+T)^k .\]</div>
 <p>The same upper bound holds for <span class="math-inline">\(N_{\mathcal E}(T)\)</span> if
 <span class="math-inline">\(\mathcal E\subset\mathcal{D}\)</span> satisfies the same exclusions.</p>
-<p><a href="source/lean/Zygmund/Specification/DyadicSideLengths.lean.html#L43">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/ProjectionExclusions.lean.html#L238">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/DyadicSideLengths.lean.html#L43" data-statement-preview="statement-previews/88e763caecace683313b.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/ProjectionExclusions.lean.html#L238">Proof</a></p>
 <p><a id="result-soria-count"></a></p>
 <p><a id="lemma-incomparable-vectors-with-two-distinguished-coordinates"></a></p>
 <h3 id="incomparable-vectors-with-two-distinguished-coordinates">Incomparable vectors with two distinguished coordinates<a class="heading-link" href="#incomparable-vectors-with-two-distinguished-coordinates" aria-label="Copy link to Incomparable vectors with two distinguished coordinates" title="Copy link to this heading"></a></h3>
@@ -239,7 +239,7 @@ Suppose that <span class="math-inline">\(V\)</span> has the following exclusions
 <div class="math-display">\[\#\mathcal A\lesssim (1+T)^{m-5/2}.\]</div>
 <p>The same upper bound holds for <span class="math-inline">\(W_{\mathcal E}(T)\)</span> if
 <span class="math-inline">\(\mathcal E\subset\mathcal{D}\)</span> satisfies the same exclusions.</p>
-<p><a href="source/lean/Zygmund/Specification/DyadicSideLengths.lean.html#L59">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/ProjectionExclusions.lean.html#L166">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/DyadicSideLengths.lean.html#L59" data-statement-preview="statement-previews/7c6a70e1fe389b7882ef.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/ProjectionExclusions.lean.html#L166">Proof</a></p>
 <p><a id="result-projection-strong"></a></p>
 <p><a id="corollary-lp-bound-from-exclusions-on-every-set-of-k1-coordinates"></a></p>
 <h3 id="lp-bound-from-exclusions-on-every-set-of-k1-coordinates"><span class="math-inline">\(L^p\)</span> bound from exclusions on every set of <span class="math-inline">\(k+1\)</span> coordinates<a class="heading-link" href="#lp-bound-from-exclusions-on-every-set-of-k1-coordinates" aria-label="Copy link to Lᵖ bound from exclusions on every set of k+1 coordinates" title="Copy link to this heading"></a></h3>
@@ -249,7 +249,7 @@ Then for every <span class="math-inline">\(\,\mathrm{d}\mu=\varrho\,\mathrm{d} x
 <span class="math-inline">\(A_\infty\)</span>, the maximal operator satisfies</p>
 <div class="math-display">\[\|M_{\mathcal E,\mu}f\|_{L^p(\mu)}
 \le C_\mu(p')^k\|f\|_{L^p(\mu)},\qquad 1 \lt p \lt \infty.\]</div>
-<p><a href="source/lean/Zygmund/Specification/DyadicSideLengths.lean.html#L71">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/ProjectionExclusions.lean.html#L107">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/DyadicSideLengths.lean.html#L71" data-statement-preview="statement-previews/65480b112bfa7c0d2d78.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/ProjectionExclusions.lean.html#L107">Proof</a></p>
 <p><a id="result-dyadic-soria"></a></p>
 <p><a id="corollary-endpoint-with-two-distinguished-coordinates"></a></p>
 <h3 id="endpoint-with-two-distinguished-coordinates">Endpoint with two distinguished coordinates<a class="heading-link" href="#endpoint-with-two-distinguished-coordinates" aria-label="Copy link to Endpoint with two distinguished coordinates" title="Copy link to this heading"></a></h3>
@@ -260,10 +260,10 @@ For every <span class="math-inline">\(f\in L^1_{\mathrm{loc}}(\mu)\)</span> and 
 <div class="math-display">\[\mu(\{M_{\mathcal E,\mu}f&gt;\lambda\})
 \le C_\mu\int_{\mathbb{R}^d}\frac{|f|}{\lambda}
 \bigg[\log\!\bigg(e+\frac{|f|}{\lambda}\bigg)\bigg]^{m-5/2}\,\mathrm{d}\mu .\]</div>
-<p><a href="source/lean/Zygmund/Specification/DyadicSideLengths.lean.html#L80">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/ProjectionExclusions.lean.html#L181">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/DyadicSideLengths.lean.html#L80" data-statement-preview="statement-previews/a491900c066d398330de.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/ProjectionExclusions.lean.html#L181">Proof</a></p>
 <h3 id="reciprocal-pairs">Reciprocal pairs<a class="heading-link" href="#reciprocal-pairs" aria-label="Copy link to Reciprocal pairs" title="Copy link to this heading"></a></h3>
 <p>The dyadic family in <span class="math-inline">\(\mathbb R^4\)</span> with sides <span class="math-inline">\((s,s^{-1},t,t^{-1})\)</span> excludes <span class="math-inline">\((+,+,-)\)</span> on <span class="math-inline">\((1,2,3)\)</span> and <span class="math-inline">\((1,2,4)\)</span>, and <span class="math-inline">\((-,+,+)\)</span> on <span class="math-inline">\((1,3,4)\)</span> and <span class="math-inline">\((2,3,4)\)</span>. Its sharp endpoint power for Lebesgue measure is <span class="math-inline">\(2\)</span>. Thus an exclusion on every triple allows the strong power <span class="math-inline">\(2\)</span> and can still require two logarithms at the endpoint.</p>
-<p><a href="source/lean/Zygmund/Specification/DependentSideExamples.lean.html#L81">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/ReciprocalPairs.lean.html#L245">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/DependentSideExamples.lean.html#L81" data-statement-preview="statement-previews/5003c00bdf7e2954236e.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/ReciprocalPairs.lean.html#L245">Proof</a></p>
 <p><a id="result-common-pattern"></a></p>
 <p><a id="corollary-a-common-excluded-pattern"></a></p>
 <h3 id="a-common-excluded-pattern">A common excluded pattern<a class="heading-link" href="#a-common-excluded-pattern" aria-label="Copy link to A common excluded pattern" title="Copy link to this heading"></a></h3>
@@ -276,7 +276,7 @@ the <a href="#result-soria-count">incomparable-vector count</a> with <span class
 <p>Consequently, if <span class="math-inline">\(V\subset\{0,\ldots,T\}^m\)</span>,
 every incomparable <span class="math-inline">\(\mathcal A\subset V\)</span> satisfies <span class="math-inline">\(\#\mathcal A\lesssim(1+T)^{m-5/2}\)</span>.
 The same bound holds for <span class="math-inline">\(W_{\mathcal E}(T)\)</span> if <span class="math-inline">\(\mathcal E\subset\mathcal{D}\)</span> has the common exclusion.</p>
-<p><a href="source/lean/Zygmund/Specification/DyadicSideLengths.lean.html#L97">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/SuccessiveMonotonicity.lean.html#L77">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/DyadicSideLengths.lean.html#L97" data-statement-preview="statement-previews/5faed8cc2ed55efb970f.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/SuccessiveMonotonicity.lean.html#L77">Proof</a></p>
 <p><a id="result-coupled-graph"></a></p>
 <p><a id="lemma-a-common-exclusion-from-successive-monotone-dependence"></a></p>
 <h3 id="a-common-exclusion-from-successive-monotone-dependence">A common exclusion from successive monotone dependence<a class="heading-link" href="#a-common-exclusion-from-successive-monotone-dependence" aria-label="Copy link to A common exclusion from successive monotone dependence" title="Copy link to this heading"></a></h3>
@@ -288,12 +288,12 @@ with free sides <span class="math-inline">\(s_1,\ldots,s_{k-1},t\)</span> and de
 Whichever <span class="math-inline">\(k+1\)</span> coordinates are retained, <span class="math-inline">\(\Gamma\)</span> excludes
 the pattern <span class="math-inline">\((\underbrace{+,\ldots,+}_{k-1},-,+)\)</span> on those coordinates.
 The same holds for <span class="math-inline">\(\mathcal{D}_\Gamma\)</span> when <span class="math-inline">\(\Gamma\subset\mathbb{Z}^{k+r}\)</span>.</p>
-<p><a href="source/lean/Zygmund/Specification/DyadicSideLengths.lean.html#L116">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/SuccessiveMonotonicity.lean.html#L170">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/DyadicSideLengths.lean.html#L116" data-statement-preview="statement-previews/f402ec67ed9381d953b4.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/SuccessiveMonotonicity.lean.html#L170">Proof</a></p>
 <p><a id="result-dyadic-soria-family"></a>
 <a id="example-the-dyadic-soria-family-with-sides-ststst2"></a></p>
 <h3 id="sharp-strong-estimates-for-the-dyadic-soria-family">Sharp strong estimates for the dyadic Soria family<a class="heading-link" href="#sharp-strong-estimates-for-the-dyadic-soria-family" aria-label="Copy link to Sharp strong estimates for the dyadic Soria family" title="Copy link to this heading"></a></h3>
 <p>In the dyadic family with sides <span class="math-inline">\((s,t,st,st^2)\)</span>, every triple of coordinates in the order <span class="math-inline">\((s,st,st^2,t)\)</span> excludes <span class="math-inline">\((+,-,+)\)</span>. The weighted strong bound is <span class="math-inline">\(O_\mu((p')^2)\)</span> and the endpoint is weak <span class="math-inline">\(L(\log L)^{3/2}(\mu)\)</span> for rectangular <span class="math-inline">\(A_\infty\)</span> densities. For Lebesgue measure the strong norm is <span class="math-inline">\(\sim(p')^2\)</span>.</p>
-<p><a href="source/lean/Zygmund/Statements/SupportingEstimates.lean.html#L31">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/DyadicSoria.lean.html#L147">Proof</a></p>
+<p><a href="source/lean/Zygmund/Statements/SupportingEstimates.lean.html#L31" data-statement-preview="statement-previews/5b0fb6c58ea65340dd88.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/DyadicSoria.lean.html#L147">Proof</a></p>
 <p><a id="remark-two-coordinates-ordered-together"></a>
 <a id="result-ordered-coordinate-pair"></a></p>
 <h3 id="the-endpoint-for-two-coordinates-ordered-together">The endpoint for two coordinates ordered together<a class="heading-link" href="#the-endpoint-for-two-coordinates-ordered-together" aria-label="Copy link to The endpoint for two coordinates ordered together" title="Copy link to this heading"></a></h3>
@@ -301,7 +301,7 @@ The same holds for <span class="math-inline">\(\mathcal{D}_\Gamma\)</span> when 
 <div class="math-display">\[\#\mathcal A=\#\pi_{\{1,2\}}(\mathcal A)\le 2T+1.\]</div>
 <p>The continuous family satisfies weak <span class="math-inline">\(L\log L(\mu)\)</span> for rectangular <span class="math-inline">\(A_\infty\)</span> densities.
 The two free sides force this power for Lebesgue measure.</p>
-<p><a href="source/lean/Zygmund/Specification/DependentSideExamples.lean.html#L96">OrderedCoordinatePairBounds</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/OrderedPair.lean.html#L184">Proof</a> · <a href="source/lean/Zygmund/Specification/ConcreteDependentSideExamples.lean.html#L88">RoundedOrderedPairLabelBound</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/OrderedPair.lean.html#L100">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/DependentSideExamples.lean.html#L96" data-statement-preview="statement-previews/38047c4f44b8833ac227.json">OrderedCoordinatePairBounds</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/OrderedPair.lean.html#L184">Proof</a> · <a href="source/lean/Zygmund/Specification/ConcreteDependentSideExamples.lean.html#L88" data-statement-preview="statement-previews/518dcbb13a1d75bf08e9.json">RoundedOrderedPairLabelBound</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/OrderedPair.lean.html#L100">Proof</a></p>
 <p><a id="result-monomial-exclusions"></a></p>
 <p><a id="lemma-exclusions-for-monomial-sides"></a></p>
 <h3 id="exclusions-for-monomial-sides">Exclusions for monomial sides<a class="heading-link" href="#exclusions-for-monomial-sides" aria-label="Copy link to Exclusions for monomial sides" title="Copy link to this heading"></a></h3>
@@ -311,7 +311,7 @@ The two free sides force this power for Lebesgue measure.</p>
 <p><strong>(2)</strong> If <span class="math-inline">\(k\ge2\)</span>, <span class="math-inline">\(m=k+2\)</span> and all <span class="math-inline">\(a_{ji}\ge0\)</span>, then <span class="math-inline">\(\Gamma\)</span> satisfies
 the two exclusion hypotheses of the <a href="#result-soria-count">incomparable-vector count</a>
 with distinguished coordinates <span class="math-inline">\(k+1,k+2\)</span>.</p>
-<p><a href="source/lean/Zygmund/Specification/DyadicSideLengths.lean.html#L132">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/MonomialBounds.lean.html#L142">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/DyadicSideLengths.lean.html#L132" data-statement-preview="statement-previews/57b8794c071d158c981d.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/MonomialBounds.lean.html#L142">Proof</a></p>
 <p><a id="result-soria-count-lower"></a></p>
 <p><a id="lemma-sharpness-of-the-incomparable-count-for-ststst2"></a></p>
 <h3 id="sharpness-of-the-incomparable-count-for-ststst2">Sharpness of the incomparable count for <span class="math-inline">\((s,t,st,st^2)\)</span><a class="heading-link" href="#sharpness-of-the-incomparable-count-for-ststst2" aria-label="Copy link to Sharpness of the incomparable count for (s,t,st,st^2)" title="Copy link to this heading"></a></h3>
@@ -320,6 +320,6 @@ with sides <span class="math-inline">\((s,t,st,st^2)\)</span>. For every integer
 <div class="math-display">\[W_{\mathcal E}(N^2-1)\ge N^3.\]</div>
 <p>Hence a bound <span class="math-inline">\(W_{\mathcal E}(T)\lesssim(1+T)^\alpha\)</span> for all integers <span class="math-inline">\(T\ge0\)</span>
 requires <span class="math-inline">\(\alpha\ge3/2\)</span>.</p>
-<p><a href="source/lean/Zygmund/Specification/DyadicSideLengths.lean.html#L147">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/DyadicSoria.lean.html#L164">Proof</a></p>
+<p><a href="source/lean/Zygmund/Specification/DyadicSideLengths.lean.html#L147" data-statement-preview="statement-previews/4480e78d838bab90a0dc.json">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/DyadicSoria.lean.html#L164">Proof</a></p>
 <p>Thus the exponent <span class="math-inline">\(3/2\)</span> in the incomparable count is sharp.</p>
 <nav class="guide-end" aria-label="Guide navigation"><a href="supporting-statements.html">Return to · Supporting results</a><a href="#label-counts-and-overlap-estimates">Back to top ↑</a></nav></article><p class="guide-live" role="status" aria-live="polite"></p><dialog class="guide-search" aria-labelledby="guide-search-title"><form method="dialog"><label id="guide-search-title" for="guide-query">Search guides</label><button>Close</button></form><input id="guide-query" type="search" autocomplete="off" placeholder="Search by result, term or phrase"><p class="search-status" role="status"></p><ul class="search-results"></ul></dialog></main><footer>Henri Martikainen · Lean 4 and Mathlib · <a href="third-party.html">Apache-2.0 &amp; acknowledgments</a></footer></body></html>

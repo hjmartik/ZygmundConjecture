@@ -10,7 +10,7 @@
 .lean-reader-ready .source .lean-step {display:inline-grid;place-items:center}
 .source .lean-step::before {content:'';width:.43em;height:.43em;transform:rotate(45deg);border:1.5px solid currentColor}
 .source .lean-step:is(:hover,:focus-visible,[aria-expanded=true])::before {background:currentColor}
-.source [data-tip]:is(:hover,:focus-visible),.source [data-tip].lean-active {background:var(--hover,#e5edef);color:var(--heading,#183747);border-radius:2px}
+.source [data-tip]:is(:hover,:focus-visible),.source [data-tip].lean-active {background:var(--hover,#e5edef);border-radius:2px}
 .lean-inspecting :is([data-tip],a[data-upstream-name]) {cursor:help}
 .lean-panel-links {display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:.6rem}
 #lean-tip,.lean-panel {color:var(--ink,#1c2e38);background:var(--paper,#fff);border:1px solid var(--outline,#84959c);border-radius:6px;box-shadow:0 5px 22px #19354329;z-index:10}

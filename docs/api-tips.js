@@ -12,6 +12,7 @@
   function hide() {
     clearTimeout(timer);
     if (target?.getAttribute('aria-describedby') === popup.id) target.removeAttribute('aria-describedby');
+    if (target?.getAttribute('aria-details')===popup.id) target.removeAttribute('aria-details');
     target = null;
     popup.hidden = true;
   }
@@ -33,10 +34,10 @@
           if (!r.ok) throw Error('Unavailable tips');
           return r.json();
         }).catch(err => { pending = null; throw err; });
-        const tips = await pending;
+        const [tips] = await Promise.all([pending,window.loadLeanCardNames()]);
         if (a !== target || (!Object.hasOwn(tips,name) && !a.dataset.upstreamSource)) return;
-        const [signature,doc] = tips[name] ?? [name,''];
-        popup.replaceChildren(...window.leanDeclarationContents(signature,doc));
+        const row = tips[name] ?? [name,''];
+        popup.replaceChildren(...window.leanDeclarationContents(...row));
         if (a.dataset.upstreamSource) {
           const pin = document.createElement('a');
           pin.href = a.dataset.upstreamSource;
@@ -47,7 +48,10 @@
           popup.append(pin, ' · ', docs);
         }
         popup.hidden = false;
-        a.setAttribute('aria-describedby',popup.id);
+        const interactive=!!popup.querySelector('a');
+        popup.setAttribute('role',interactive?'dialog':'tooltip');
+        if (interactive) popup.setAttribute('aria-label','Lean type and documentation');
+        a.setAttribute(interactive?'aria-details':'aria-describedby',popup.id);
         const r=a.getBoundingClientRect(), s=popup.getBoundingClientRect();
         popup.style.left = Math.max(8,Math.min(r.left,document.documentElement.clientWidth-s.width-8))+'px';
         popup.style.top = (r.bottom+s.height+6 < innerHeight ? r.bottom+4 : Math.max(8,r.top-s.height-4))+'px';

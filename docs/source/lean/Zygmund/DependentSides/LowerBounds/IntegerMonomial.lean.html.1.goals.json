@@ -1,1 +1,1 @@
-{"steps":[[67,7,"exact (congrArg (fun v : ℤ => (2 : ℝ) ^ v) (huΓ j hj)).trans (hpow_prod u j)",[]],[68,3,"rwa [hEq] at hdyadic",[]]],"goals":[],"strings":[]}
+{"steps":[[67,7,"exact (congrArg (fun v : ℤ => (2 : ℝ) ^ v) (huΓ j hj)).trans (hpow_prod u j)",[]],[68,3,"rwa [hEq] at hdyadic",[]]],"goals":[],"strings":[],"marks":[]}

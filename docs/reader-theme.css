@@ -17,8 +17,7 @@
   --literal: light-dark(#8d451b, #f2be91);
   --comment: light-dark(#52655d, #a4bdaa);
   --definition: light-dark(#184f68, #a9c8fa);
-  --ident: light-dark(#214f68, #b6d5ef);
-  --variable: light-dark(#313947, #e2e8f2);
+  --variable: light-dark(#85354b, #f1adc2);
   --reference: light-dark(#00516a, #89d6dd);
   --reference-rule: light-dark(#547987, #8faebf);
   --ui-font: system-ui, sans-serif;
@@ -91,16 +90,23 @@
 [data-reader-view="guide"] :is(.math-inline,.math-display,mjx-container) { color: var(--ink); }
 [data-reader-view="guide"] .source .number { color: var(--muted); }
 [data-reader-view="guide"] .source .line:target { background: var(--target); }
+.lean-expression .lean-kw,
 [data-reader-view="guide"] .source .lean-kw { color: var(--keyword); }
+.lean-expression .lean-lit,
 [data-reader-view="guide"] .source .lean-lit { color: var(--literal); }
+.lean-expression .lean-comment,
 [data-reader-view="guide"] .source .lean-comment { color: var(--comment); }
 [data-reader-view="guide"] .source .lean-def { color: var(--definition); }
-[data-reader-view="guide"] .source .lean-ident { color: var(--ident); }
+.lean-expression .lean-constant,
+.lean-expression .lean-ident,
+[data-reader-view="guide"] .source .lean-ident { color: var(--reference); }
+.lean-expression .lean-local,
 [data-reader-view="guide"] .source .lean-var { color: var(--variable); }
 [data-reader-view="guide"] .source .lean-ref { color: var(--reference); text-decoration-color: var(--reference-rule); }
 [data-reader-view="guide"] .source .lean-ref span { color: inherit; }
 [data-reader-view="guide"] .source .lean-ref:is(:hover,:focus-visible) {
-  color: var(--link-hover);
+  color: var(--reference);
+  text-decoration-style: solid;
   background: var(--hover);
 }
 
@@ -239,4 +245,19 @@
   [data-reader-view] .reader-masthead, [data-reader-view="api"] body > :is(.reader-tools,nav) { display: none; }
   [data-reader-view="api"] body { display: block; }
   [data-reader-view="api"] main { margin: 0; padding: 0; }
+}
+
+.lean-expression .lean-goal {color:var(--keyword);font-weight:700}
+
+/* A proof state's binders, local variables and constants use distinct cues
+   even when a visitor reads without colour. */
+.lean-expression a.lean-constant {text-decoration:underline dotted var(--reference-rule);text-underline-offset:.16em}
+.lean-expression a.lean-constant:is(:hover,:focus-visible) {color:var(--reference);text-decoration-style:solid}
+.lean-expression .lean-namespace {color:var(--muted)}
+.lean-expression .lean-card-name {color:var(--heading);font-weight:700}
+.lean-expression a.lean-card-heading {text-decoration:none}
+.lean-expression a.lean-card-heading strong {text-decoration:underline dotted var(--reference-rule);text-underline-offset:.16em}
+
+@media (max-width:650px) {
+  [data-reader-view="api"] .decl .gh_link {float:none;display:block;text-align:start;margin:0 0 .35em}
 }

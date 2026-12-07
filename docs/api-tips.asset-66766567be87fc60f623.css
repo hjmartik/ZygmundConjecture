@@ -1,0 +1,11 @@
+.api-name-tip {position:fixed;z-index:10;max-width:min(39rem,calc(100vw - 16px));max-height:45vh;overflow:auto;padding:.65rem .9rem;border:1px solid var(--outline);border-radius:6px;color:var(--ink);background:var(--paper);box-shadow:0 5px 22px #15203029}
+.api-name-tip pre,.api-name-tip p {margin:.25rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.api-name-tip pre {font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+.api-name-tip p {font:14px/1.45 system-ui,sans-serif}
+
+[data-reader-view="api"] :is(.decl_kind,.api-keyword) {color:var(--keyword)}
+[data-reader-view="api"] .api-numeral {color:var(--literal)}
+[data-reader-view="api"] .upstream-ref {color:var(--definition);text-decoration:underline dotted var(--reference-rule);text-underline-offset:.16em}
+[data-reader-view="api"] .upstream-ref:hover {color:var(--link-hover);text-decoration-style:solid}
+
+.structure_field > .proof-links {display:block;margin:.2rem 0 .65rem;font: .85rem/1.4 system-ui,sans-serif}
