@@ -1,16 +1,14 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html data-reader-view="guide" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Previewing and rebuilding the website · Zygmund and Rey in Lean</title>
 <meta name="description" content="Lean 4 formalization of proofs of the Zygmund conjecture and Rey’s exponential integrability conjecture, with theorem statements and reproducible verification.">
-<link rel="stylesheet" href="style.css">
-<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'local'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
-</head><body><header><nav aria-label="Main navigation">
-<a href="index.html">Overview</a><a href="main-statements.html">Main theorems</a>
-<a href="supporting-statements.html">Supporting results</a>
-<a href="definitions.html">Reading the Lean definitions</a>
-<a href="verifying.html">Verification</a>
-</nav></header><main><h1 id="previewing-and-rebuilding-the-website">Previewing and rebuilding the website</h1>
+<script src="reader-theme.js"></script><link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="reader-theme.css"></head><body><div class="reader-masthead" role="banner"><div class="reader-masthead-inner">
+<a class="reader-home" href="index.html">Zygmund and Rey in Lean</a>
+<label class="reader-preference" hidden>Theme <select id="reader-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<nav class="reader-nav" aria-label="Main navigation"><a href="main-statements.html">Main theorems</a><a href="supporting-statements.html">Supporting results</a><a href="definitions.html">Reading the Lean definitions</a><a href="library.html">Lean library</a><a href="verifying.html">Verification</a></nav>
+</div></div><main><h1 id="previewing-and-rebuilding-the-website">Previewing and rebuilding the website</h1>
 <p>These instructions explain how to preview and rebuild the optional website
 from the repository&#39;s Markdown and Lean files. The generated pages in <code>docs/</code>
 present the mathematical statements, specification guide, verification
@@ -18,10 +16,8 @@ instructions and browsable Lean sources.</p>
 <p>For a local preview from the repository root:</p>
 <pre><code class="language-sh">python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 </code></pre>
-<p>Then open <code>http://127.0.0.1:8000</code>. Math rendering uses the pinned MathJax 3.2.2
-script from jsDelivr; opening a page with network access therefore requests that
-script from the jsDelivr CDN. The text and source pages remain readable without it.
-No analytics, cookies or external fonts are added by the site itself.</p>
+<p>Then open <code>http://127.0.0.1:8000</code>. The site serves its own copy of MathJax
+3.2.2 to typeset formulas in the guides and declaration reference.</p>
 <p>The HTML is generated from the Markdown documents and exact Lean source
 inventory. Displayed equations use GitHub&#39;s fenced <code>math</code> blocks; inline math
 uses dollar-and-backtick delimiters. Equation references use the same numbers
@@ -30,10 +26,43 @@ in both editions. The website places those numbers at the right margin.</p>
 <pre><code class="language-sh">npm install --prefix .tools/site --ignore-scripts --save-exact marked@17.0.5
 node tools/build-site.mjs --marked-module .tools/site/node_modules/marked/lib/marked.esm.js
 </code></pre>
-<p>Marked is a build-time dependency and is not vendored. MathJax is loaded from
-its public CDN, not copied into this repository. Their respective upstream
-licenses remain applicable to those tools.</p>
+<p>Marked is used only when building the website.</p>
 <p>The <a href="https://hjmartik.github.io/ZygmundConjecture/">published website</a> serves
 the generated pages in <code>docs/</code>. The same guides can also be read as rendered
 Markdown in the <a href="https://github.com/hjmartik/ZygmundConjecture">GitHub repository</a>.</p>
+<h2 id="lean-library-browser">Lean library browser</h2>
+<p>The declaration reference covers the independent specification. Its search also finds named proofs throughout the library. From a statement, choose <strong>source</strong> to read its declaration or follow a proof link. Results with two proof routes identify each by its mathematical method.</p>
+<p>In a proof, follow a project lemma to its definition in the source browser. Hover over a name to see its type and documentation, or select <strong>Inspect names</strong> to use the keyboard or touch. A diamond beside a line opens the hypotheses and goals recorded by Lean. If several tactics begin on the same line, the panel lets you choose the step.</p>
+<p>In the source browser and declaration reference, linked Lean and Mathlib names open their source at the revision used here. The hover card also offers the current Mathlib documentation. The <strong>Theme</strong> menu applies across the guides, source and declaration reference.</p>
+<p>The API pages in <code>docs/api/</code> are generated with doc-gen4 on Lean 4.36.0. An ordinary website rebuild reuses them. To regenerate them, build the independent specification with Lake and use a separate doc-gen4 checkout. From the root of the public repository, using a fresh temporary directory:</p>
+<pre><code class="language-sh">work=$(mktemp -d)
+git clone https://github.com/leanprover/doc-gen4.git &quot;$work/doc-gen4&quot;
+git -C &quot;$work/doc-gen4&quot; checkout --detach b3ed25bf7905565f793c47f2a13737d742d96f14
+git -C &quot;$work/doc-gen4&quot; apply &quot;$PWD/tools/site/doc-gen4-equations.patch&quot; &quot;$PWD/tools/site/doc-gen4-upstream.patch&quot;
+(cd &quot;$work/doc-gen4&quot; &amp;&amp; lake build)
+revision=$(git rev-parse HEAD)
+(cd lean &amp;&amp; lake build +Zygmund.Statements:elabArts +Zygmund.Specification:elabArts &amp;&amp; \
+  lake env node ../tools/site/build-api.mjs &quot;$work/doc-gen4/.lake/build/bin/doc-gen4&quot; &quot;$work/output&quot; &quot;$revision&quot;)
+</code></pre>
+<p>The two patches retain long definition equations and the elaborated names needed to link upstream declarations. Replace the staged website’s <code>docs/api/</code> with the contents of <code>$work/output/doc/</code>, then run the website generator above. Project source links use the original line numbers in the website’s source browser.</p>
+<h3 id="highlighted-proof-sources">Highlighted proof sources</h3>
+<p>The website generator colors the original source using Verso and links uses of library declarations to the locations recorded by Lean 4.36.0. The compact source index in <code>tools/site/source-index.json.gz</code> lets an ordinary website build reuse that information. Each entry is bound to its source file by SHA-256. The reader’s browser fetches type information and tactic states for the part of a file being inspected.</p>
+<p>To regenerate the index after changing Lean sources, use the matching Verso release and a fresh work directory. From the repository root:</p>
+<pre><code class="language-sh">work=$(mktemp -d)
+git clone --branch v4.36.0 https://github.com/leanprover/verso.git &quot;$work/verso&quot;
+git -C &quot;$work/verso&quot; checkout --detach 6674cf83c82a2c260bf5827d44e58f26568f7cbe
+git -C &quot;$work/verso&quot; apply &quot;$PWD/tools/site/notation-verso.patch&quot;
+(cd &quot;$work/verso&quot; &amp;&amp; lake build verso-literate)
+revision=$(git rev-parse HEAD)
+(cd lean &amp;&amp; lake build Zygmund ZygmundExamples &amp;&amp; \
+  lake env node ../tools/site/collect-source.mjs \
+    &quot;$work/verso/.lake/build/bin/verso-literate&quot; &quot;$work/source&quot; &quot;$revision&quot;)
+</code></pre>
+<p>The Verso patch records where Lean expands finite-sum notation. The collector also indexes upstream declaration locations and the project’s named proofs. Regenerate the declaration pages if their upstream links have changed, then run the website generator. The finished site serves static files.</p>
+<h2 id="website-software">Website software</h2>
+<p>The site includes MathJax 3.2.2, its <a href="vendor/mathjax-3.2.2/LICENSE">Apache license</a>,
+and the <a href="vendor/mathjax-3.2.2/THIRD-PARTY-NOTICES.txt">notices for the renderer, accessibility tools, and fonts</a>. The declaration reference
+uses doc-gen4, and the source browser uses highlighting data produced with Verso.
+See the <a href="files/tools/site/licenses/tooling-notices.txt">tooling notices</a> and the
+<a href="files/tools/site/licenses/verso.txt">Verso license</a>.</p>
 </main><footer>Henri Martikainen · Lean 4 and Mathlib · <a href="third-party.html">Apache-2.0 &amp; acknowledgments</a></footer></body></html>

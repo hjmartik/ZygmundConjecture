@@ -1,0 +1,1 @@
+{"steps":[[58,59,"by",[0]],[59,3,"ext x",[1]],[60,3,"simp [setShadow]",[]]],"goals":[["",0,[1,2,3,4]],["",5,[1,2,3,4,6]]],"strings":["⊢ setShadow S ↑s = ⋃ R ∈ s, S R","m : ℕ","d : Fin m → ℕ","S : Rectangle d → Set (Point d)","s : Finset (Rectangle d)","⊢ x ∈ setShadow S ↑s ↔ x ∈ ⋃ R ∈ s, S R","x : Point d"]}

@@ -1,22 +1,20 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html data-reader-view="guide" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Checking the formalization · Zygmund and Rey in Lean</title>
 <meta name="description" content="Lean 4 formalization of proofs of the Zygmund conjecture and Rey’s exponential integrability conjecture, with theorem statements and reproducible verification.">
-<link rel="stylesheet" href="style.css">
-<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'local'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
-</head><body><header><nav aria-label="Main navigation">
-<a href="index.html">Overview</a><a href="main-statements.html">Main theorems</a>
-<a href="supporting-statements.html">Supporting results</a>
-<a href="definitions.html">Reading the Lean definitions</a>
-<a href="verifying.html">Verification</a>
-</nav></header><main><h1 id="checking-the-formalization">Checking the formalization</h1>
+<script src="reader-theme.js"></script><link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="reader-theme.css"><link rel="stylesheet" href="guide-reader.css"><script defer src="guide-reader.js"></script></head><body><div class="reader-masthead" role="banner"><div class="reader-masthead-inner">
+<a class="reader-home" href="index.html">Zygmund and Rey in Lean</a>
+<label class="reader-preference" hidden>Theme <select id="reader-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<nav class="reader-nav" aria-label="Main navigation"><a href="main-statements.html">Main theorems</a><a href="supporting-statements.html">Supporting results</a><a href="definitions.html">Reading the Lean definitions</a><a href="library.html">Lean library</a><a href="verifying.html">Verification</a></nav>
+</div></div><main class="guide-layout"><h1 id="checking-the-formalization">Checking the formalization</h1><a class="guide-skip" href="#guide-text">Skip to guide text</a><aside class="guide-rail"><button class="guide-search-open" hidden type="button">Search guides</button><details class="guide-outline" open><summary>On this page</summary><nav aria-label="On this page"><div class="outline-section"><a href="#what-we-verified-for-this-release">What we verified for this release</a></div><div class="outline-section"><a href="#how-the-verification-works">How the verification works</a></div><div class="outline-section"><a href="#build-the-library-locally">Build the library locally</a><ul class="outline-children"><li><a href="#compare-the-local-build-on-macos">Compare the local build on macOS</a></li></ul></div></nav></details></aside><article class="guide-content" id="guide-text" tabindex="-1">
 <p><a id="mathematical-scope"></a>
 <a id="checking-scope"></a>
 <a id="what-has-been-checked"></a>
 <a id="what-is-being-checked"></a>
 <a id="versions-and-setup-details"></a></p>
-<h2 id="what-we-verified-for-this-release">What we verified for this release</h2>
+<h2 id="what-we-verified-for-this-release">What we verified for this release<a class="heading-link" href="#what-we-verified-for-this-release" aria-label="Copy link to What we verified for this release" title="Copy link to this heading"></a></h2>
 <p>We ran <code>lake comparator --paranoid</code> on the main theorems and supporting results. Comparator checked that the theorem statements in the proof library and the definitions they use agree with the independent Lean specification. All six kernels, including con-leche and con-ron, then checked and accepted the proofs. The proofs use only the standard Lean axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The axiom check follows every lemma a proof depends on, so it also rules out an admitted proof (<code>sorry</code>) anywhere in that chain. <a href="main-statements.html">Main theorems</a> · <a href="supporting-statements.html">Supporting results</a> · <a href="definitions.html">Definition guide</a></p>
 <p>We also ran con-leche and con-ron separately on both the specification and the proof library. Each independently confirmed that the library supplied what the specification required for all 276 comparison targets. We ran these checks in a fresh Linux virtual machine with <strong>Lean 4.36.0 and Mathlib v4.36.0</strong>. <a href="files/verification/RESULTS.json">Verification record</a> · <a href="files/verification/comparator/TARGETS.json">Comparison targets</a> · <a href="files/verification/inputs/PIN.json">Pinned versions</a></p>
 <p>Independent reviewers checked that the Lean statements and definitions faithfully express the results of the paper. Separate reviews checked that the formal proofs follow the paper’s arguments.</p>
@@ -25,7 +23,7 @@
 <a id="what-the-programs-do"></a>
 <a id="what-that-command-checks"></a>
 <a id="what-remains-trusted"></a></p>
-<h2 id="how-the-verification-works">How the verification works</h2>
+<h2 id="how-the-verification-works">How the verification works<a class="heading-link" href="#how-the-verification-works" aria-label="Copy link to How the verification works" title="Copy link to this heading"></a></h2>
 <p>Lean checks the proofs when you build the library with Lake. To compare them with the independent specification, you can run Comparator and the standalone checkers directly.</p>
 <p>For convenience, this repository includes <code>zygmund-verify</code>, the Rust command-line tool we used for the Linux release checks. It sets up separate builds with read-only inputs and no network access using Bubblewrap, runs the checking tools, and records their results. <a href="https://github.com/hjmartik/ZygmundConjecture/tree/main/verifier/">Rust CLI source</a></p>
 <ul>
@@ -40,7 +38,7 @@
 <a id="repeat-the-release-check-on-linux"></a></p>
 <p>To reproduce the release verification, follow the <a href="linux-setup.html">Linux instructions</a>.</p>
 <p><a id="ordinary-compilation"></a></p>
-<h2 id="build-the-library-locally">Build the library locally</h2>
+<h2 id="build-the-library-locally">Build the library locally<a class="heading-link" href="#build-the-library-locally" aria-label="Copy link to Build the library locally" title="Copy link to this heading"></a></h2>
 <p>To read the proofs interactively on macOS or Linux, install <a href="https://github.com/leanprover/elan">elan</a> and run these commands from the top of the repository.</p>
 <pre><code class="language-sh">cd lean
 lake exe cache get
@@ -48,9 +46,9 @@ lake build Zygmund
 </code></pre>
 <p>Open <code>lean/</code> as your editor’s Lean project. Use <code>import Zygmund.Statements</code> for the independent specification or <code>import Zygmund</code> for the public proofs. To explore the optional examples, run <code>lake build ZygmundExamples</code> and use <code>import ZygmundExamples</code>.</p>
 <p><a id="local-checking-on-macos"></a></p>
-<h3 id="compare-the-local-build-on-macos">Compare the local build on macOS</h3>
+<h3 id="compare-the-local-build-on-macos">Compare the local build on macOS<a class="heading-link" href="#compare-the-local-build-on-macos" aria-label="Copy link to Compare the local build on macOS" title="Copy link to this heading"></a></h3>
 <p>After the local build, stay in <code>lean/</code> and run the following command with Python 3 and a fresh output directory. This shorter check runs paranoid Comparator on the local build and trusts the local project code. It runs without the Linux sandbox.</p>
 <pre><code class="language-sh">lake env python3 -B ../tools/local-comparison.py ../mac-comparison
 </code></pre>
 <p>Lean prints warnings about the open proof obligations when compiling the Challenge. The Solution supplies those proofs. On success Comparator reports <code>Your solution is okay!</code>.</p>
-</main><footer>Henri Martikainen · Lean 4 and Mathlib · <a href="third-party.html">Apache-2.0 &amp; acknowledgments</a></footer></body></html>
+<nav class="guide-end" aria-label="Guide navigation"><a href="definitions.html">Previous · Reading the Lean definitions</a><a href="#checking-the-formalization">Back to top ↑</a></nav></article><p class="guide-live" role="status" aria-live="polite"></p><dialog class="guide-search" aria-labelledby="guide-search-title"><form method="dialog"><label id="guide-search-title" for="guide-query">Search guides</label><button>Close</button></form><input id="guide-query" type="search" autocomplete="off" placeholder="Search by result, term or phrase"><p class="search-status" role="status"></p><ul class="search-results"></ul></dialog></main><footer>Henri Martikainen · Lean 4 and Mathlib · <a href="third-party.html">Apache-2.0 &amp; acknowledgments</a></footer></body></html>

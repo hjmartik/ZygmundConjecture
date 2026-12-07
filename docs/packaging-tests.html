@@ -1,16 +1,14 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html data-reader-view="guide" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tests of the checking programs · Zygmund and Rey in Lean</title>
 <meta name="description" content="Lean 4 formalization of proofs of the Zygmund conjecture and Rey’s exponential integrability conjecture, with theorem statements and reproducible verification.">
-<link rel="stylesheet" href="style.css">
-<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'local'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
-</head><body><header><nav aria-label="Main navigation">
-<a href="index.html">Overview</a><a href="main-statements.html">Main theorems</a>
-<a href="supporting-statements.html">Supporting results</a>
-<a href="definitions.html">Reading the Lean definitions</a>
-<a href="verifying.html">Verification</a>
-</nav></header><main><h1 id="tests-of-the-checking-programs">Tests of the checking programs</h1>
+<script src="reader-theme.js"></script><link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="reader-theme.css"><link rel="stylesheet" href="guide-reader.css"><script defer src="guide-reader.js"></script></head><body><div class="reader-masthead" role="banner"><div class="reader-masthead-inner">
+<a class="reader-home" href="index.html">Zygmund and Rey in Lean</a>
+<label class="reader-preference" hidden>Theme <select id="reader-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<nav class="reader-nav" aria-label="Main navigation"><a href="main-statements.html">Main theorems</a><a href="supporting-statements.html">Supporting results</a><a href="definitions.html">Reading the Lean definitions</a><a href="library.html">Lean library</a><a href="verifying.html">Verification</a></nav>
+</div></div><main class="guide-layout"><h1 id="tests-of-the-checking-programs">Tests of the checking programs</h1><a class="guide-skip" href="#guide-text">Skip to guide text</a><aside class="guide-rail"><button class="guide-search-open" hidden type="button">Search guides</button></aside><article class="guide-content" id="guide-text" tabindex="-1">
 <p>The Linux verification driver runs the following controls before checking the project.</p>
 <table>
 <thead>
@@ -45,4 +43,4 @@
 </tr>
 </tbody></table>
 <p>The matching and mismatching exports are in <a href="https://github.com/hjmartik/ZygmundConjecture/tree/main/verification/comparator/controls/">the control cases</a>. The <a href="files/verifier/src/verify.rs">verification driver</a> checks the exit statuses, messages and target names. The checker outcomes are in <code>controls.json</code>. The sandbox test is recorded in the command log (<code>commands.jsonl</code>). The final <code>PASS.json</code> records the SHA-256 digests of both files. <a href="files/verification/records/linux/controls.json">Release control outcomes</a> · <a href="files/verification/records/linux/commands.jsonl">Release command journal</a></p>
-</main><footer>Henri Martikainen · Lean 4 and Mathlib · <a href="third-party.html">Apache-2.0 &amp; acknowledgments</a></footer></body></html>
+<nav class="guide-end" aria-label="Guide navigation"><a href="verifying.html">Return to · Verification</a><a href="#tests-of-the-checking-programs">Back to top ↑</a></nav></article><p class="guide-live" role="status" aria-live="polite"></p><dialog class="guide-search" aria-labelledby="guide-search-title"><form method="dialog"><label id="guide-search-title" for="guide-query">Search guides</label><button>Close</button></form><input id="guide-query" type="search" autocomplete="off" placeholder="Search by result, term or phrase"><p class="search-status" role="status"></p><ul class="search-results"></ul></dialog></main><footer>Henri Martikainen · Lean 4 and Mathlib · <a href="third-party.html">Apache-2.0 &amp; acknowledgments</a></footer></body></html>

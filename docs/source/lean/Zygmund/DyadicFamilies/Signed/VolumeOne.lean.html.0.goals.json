@@ -1,0 +1,1 @@
+{"steps":[[63,37,"by",[0]],[64,3,"have _ := hd",[1]]],"goals":[["",0,[1,2,3,4]],["",0,[1,2,3,4,5]]],"strings":["⊢ I ∈ volumeOneDyadic d ↔ ∃ k, (∀ (i : Fin m), I i ∈ shiftedCubes (fun x => 0) (k i)) ∧ ∑ i, ↑(d i) * k i = 0","m : ℕ","d : Fin m → ℕ","hd : ∀ (i : Fin m), 0 < d i","I : Rectangle d","x✝ : ∀ (i : Fin m), 0 < d i"]}

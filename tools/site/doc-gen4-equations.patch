@@ -1,0 +1,13 @@
+diff --git a/DocGen4/Process/Base.lean b/DocGen4/Process/Base.lean
+index 6c424ab..995fecb 100644
+--- a/DocGen4/Process/Base.lean
++++ b/DocGen4/Process/Base.lean
+@@ -122,7 +122,7 @@ Equations exceeding this limit are stored as NULL blobs in the database (only `t
+ preserved). The `equationsWereOmitted` field in `DefinitionInfo` is set when any equation exceeds
+ this limit, causing the rendering code in `DocGen4/Output/Definition.lean` to show a notice.
+ -/
+-def equationLimit : Nat := 200
++def equationLimit : Nat := 4096
+
+ /--
+ Information about a `def` declaration, note that partial defs are handled by `OpaqueInfo`.

@@ -1,0 +1,44 @@
+--- a/src/verso-literate/VersoLiterateMain.lean
++++ b/src/verso-literate/VersoLiterateMain.lean
+@@ -660,6 +660,26 @@
+
+ end ImageCollection
+
++
++/-- Read the actual macro expansion and the original range of its sum symbol. -/
++private def finiteSumRange? (i : MacroExpansionInfo) : Option (Nat × Nat) := do
++  guard (i.stx.getKind == `BigOperators.bigsum)
++  let .atom (.original _ a _ b) "∑" := i.stx[0] | none
++  guard (i.output.getKind == `Lean.Parser.Term.app)
++  let .ident _ _ _ [.decl `Finset.sum []] := i.output[0] | none
++  return (a.byteIdx, b.byteIdx)
++
++private partial def sumRanges (t : InfoTree) (ranges : Array (Nat × Nat)) : Array (Nat × Nat) := Id.run do
++  match t with
++  | .context _ child => return sumRanges child ranges
++  | .hole _ => return ranges
++  | .node info children =>
++    let mut acc := ranges
++    if let .ofMacroExpansionInfo expansion := info then
++      if let some range := finiteSumRange? expansion then acc := acc.push range
++    for child in children do acc := sumRanges child acc
++    return acc
++
+ unsafe def go (suppressedNamespaces : Array Name) (extraImports : Array Name) (mod : String) (leanOptions : Options) (importArts : NameMap ImportArtifacts) (out : IO.FS.Stream) : IO UInt32 := do
+   try
+     initSearchPath (← findSysroot)
+@@ -722,6 +742,13 @@
+     let images := collectItemImages items
+     let items := exportItems items
+
+-    out.putStrLn (json%{"module": $mod, "items": $(toJson items), "images": $(toJson images)}).compress
++    let sumNotation := if contents.contains '∑' then Id.run do
++      let mut ranges := #[]
++      for item in res.items do
++        for t in item.info do ranges := sumRanges t ranges
++      return json%{"source": $contents, "ranges": $(toJson ranges)}
++    else Json.null
++    out.putStrLn (json%{"module": $mod, "items": $(toJson items), "images": $(toJson images),
++      "sumNotation": $sumNotation}).compress
+
+     return (0 : UInt32)

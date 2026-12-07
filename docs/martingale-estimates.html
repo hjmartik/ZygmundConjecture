@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html data-reader-view="guide" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Martingale estimates for Rey’s conjecture · Zygmund and Rey in Lean</title>
 <meta name="description" content="Lean 4 formalization of proofs of the Zygmund conjecture and Rey’s exponential integrability conjecture, with theorem statements and reproducible verification.">
-<link rel="stylesheet" href="style.css">
+<script src="reader-theme.js"></script><link rel="stylesheet" href="style.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'local'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
-</head><body><header><nav aria-label="Main navigation">
-<a href="index.html">Overview</a><a href="main-statements.html">Main theorems</a>
-<a href="supporting-statements.html">Supporting results</a>
-<a href="definitions.html">Reading the Lean definitions</a>
-<a href="verifying.html">Verification</a>
-</nav></header><main><p><a id="the-martingale-proof-of-the-maximal-and-overlap-estimates"></a></p>
-<h1 id="martingale-estimates-for-reys-conjecture">Martingale estimates for Rey’s conjecture</h1>
+<script defer src="mathjax-menu.js"></script>
+<script defer src="vendor/mathjax-3.2.2/tex-svg.js"></script>
+<link rel="stylesheet" href="reader-theme.css"><link rel="stylesheet" href="guide-reader.css"><script defer src="guide-reader.js"></script></head><body><div class="reader-masthead" role="banner"><div class="reader-masthead-inner">
+<a class="reader-home" href="index.html">Zygmund and Rey in Lean</a>
+<label class="reader-preference" hidden>Theme <select id="reader-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<nav class="reader-nav" aria-label="Main navigation"><a href="main-statements.html">Main theorems</a><a href="supporting-statements.html">Supporting results</a><a href="definitions.html">Reading the Lean definitions</a><a href="library.html">Lean library</a><a href="verifying.html">Verification</a></nav>
+</div></div><main class="guide-layout"><p><a id="the-martingale-proof-of-the-maximal-and-overlap-estimates"></a></p>
+<h1 id="martingale-estimates-for-reys-conjecture">Martingale estimates for Rey’s conjecture</h1><a class="guide-skip" href="#guide-text">Skip to guide text</a><aside class="guide-rail"><button class="guide-search-open" hidden type="button">Search guides</button><details class="guide-outline" open><summary>On this page</summary><nav aria-label="On this page"><div class="outline-section"><a href="#square-function-estimates">Square-function estimates</a><ul class="outline-children"><li><a href="#averages-and-martingale-differences">Averages and martingale differences</a></li><li><a href="#product-maximal-square-function-estimate">Product maximal square-function estimate</a></li><li><a href="#a-scalar-estimate">A scalar estimate</a></li><li><a href="#a-weighted-square-function-estimate">A weighted square-function estimate</a></li><li><a href="#a-product-square-function-estimate">A product square-function estimate</a></li></ul></div><div class="outline-section"><a href="#cross-coordinate-averaging-and-the-projection">Cross-coordinate averaging and the projection</a><ul class="outline-children"><li><a href="#finite-dyadic-setting">Finite dyadic setting</a></li><li><a href="#the-finite-formula-for-the-martingale-projection">The finite formula for the martingale projection</a></li><li><a href="#formula-in-fewer-coordinates">Formula in fewer coordinates</a></li><li><a href="#cross-coordinate-averages">Cross-coordinate averages</a></li><li><a href="#differences-of-the-projected-function">Differences of the projected function</a></li><li><a href="#two-descriptions-of-the-averaging-rectangles">Two descriptions of the averaging rectangles</a></li><li><a href="#containment-of-averaging-rectangles">Containment of averaging rectangles</a></li><li><a href="#geometry-of-the-enlarged-family">Geometry of the enlarged family</a></li><li><a href="#formula-in-fewer-coordinates-on-the-enlarged-family">Formula in fewer coordinates on the enlarged family</a></li></ul></div><div class="outline-section"><a href="#estimates-for-the-projected-function">Estimates for the projected function</a><ul class="outline-children"><li><a href="#square-functions-of-the-projection">Square functions of the projection</a></li><li><a href="#reduction-to-square-functions">Reduction to square functions</a></li><li><a href="#a-square-function-estimate-for-the-projected-function">A square-function estimate for the projected function</a></li><li><a href="#maximal-estimate-for-the-projected-function">Maximal estimate for the projected function</a></li><li><a href="#preserved-averages">Preserved averages</a></li><li><a href="#finite-maximal-estimate">Finite maximal estimate</a></li></ul></div></nav></details></aside><article class="guide-content" id="guide-text" tabindex="-1">
 <p><a id="result-weighted-maximal"></a>
 <a id="result-overlap"></a>
 <a id="corollary-uniform-weighted-bounds-from-the-lebesgue-maximal-estimate"></a>
@@ -20,13 +20,13 @@
 <a id="theorem-maximal-estimate"></a></p>
 <p>The weighted maximal and sparse overlap bounds are stated in <a href="main-statements.html#rey-maximal-sparse-overlap">A strengthening of Rey’s conjecture</a>.</p>
 <p><a href="supporting-statements.html#topic-maximal-estimates-and-slicing">Supporting results</a> · <a href="main-statements.html#setting-and-notation">Setting and notation</a></p>
-<ul>
+<ul class="guide-original-outline">
 <li><a href="#square-function-estimates">Square-function estimates</a></li>
 <li><a href="#cross-coordinate-averaging-and-the-projection">Cross-coordinate averaging and the projection</a></li>
 <li><a href="#estimates-for-the-projected-function">Estimates for the projected function</a></li>
 </ul>
-<h2 id="square-function-estimates">Square-function estimates</h2>
-<h3 id="averages-and-martingale-differences">Averages and martingale differences</h3>
+<h2 id="square-function-estimates">Square-function estimates<a class="heading-link" href="#square-function-estimates" aria-label="Copy link to Square-function estimates" title="Copy link to this heading"></a></h2>
+<h3 id="averages-and-martingale-differences">Averages and martingale differences<a class="heading-link" href="#averages-and-martingale-differences" aria-label="Copy link to Averages and martingale differences" title="Copy link to this heading"></a></h3>
 <p>For a cube <span class="math-inline">\(Q\)</span>, let <span class="math-inline">\(\mathrm{ch}(Q)\)</span> be its dyadic children,
 obtained by halving each side. Define</p>
 <div class="math-display">\[\langle u\rangle_Q=\frac1{|Q|}\int_Q u,
@@ -48,7 +48,7 @@ average.</p>
 <a id="maximalsquare-function-estimate"></a>
 <a id="maximal-square-function-estimate"></a></p>
 <p><a id="lemma-product-maximal-square-function-estimate"></a></p>
-<h3 id="product-maximal-square-function-estimate">Product maximal square-function estimate</h3>
+<h3 id="product-maximal-square-function-estimate">Product maximal square-function estimate<a class="heading-link" href="#product-maximal-square-function-estimate" aria-label="Copy link to Product maximal square-function estimate" title="Copy link to this heading"></a></h3>
 <p>Let <span class="math-inline">\(m\ge1\)</span> and <span class="math-inline">\(g\in L^1_{\mathrm{loc}}(\mathbb{R}^d)\)</span>. Suppose that
 <span class="math-inline">\(g=\sum_{I\in\mathcal H}\Delta_Ig\)</span> for a finite <span class="math-inline">\(\mathcal H\subset\mathcal{D}\)</span>. Then</p>
 <div class="math-display">\[\|\mathcal M_{\mathcal{D}}g\|_p\leq C_d\|S_{\mathcal{D}}g\|_p,
@@ -58,7 +58,7 @@ average.</p>
 <p><a id="result-scalar-estimate"></a>
 <a id="scalar-estimate"></a></p>
 <p><a id="lemma-a-scalar-estimate"></a></p>
-<h3 id="a-scalar-estimate">A scalar estimate</h3>
+<h3 id="a-scalar-estimate">A scalar estimate<a class="heading-link" href="#a-scalar-estimate" aria-label="Copy link to A scalar estimate" title="Copy link to this heading"></a></h3>
 <p>For <span class="math-inline">\(a\in\mathbb R\)</span> and <span class="math-inline">\(b&gt;0\)</span>, set <span class="math-inline">\(\Psi_p(a,b)=a^2/b^{2-p}\)</span>.</p>
 <p>Let <span class="math-inline">\(1&lt;p\leq2\)</span>, <span class="math-inline">\(a,h,\eta\in\mathbb{R}\)</span>, and <span class="math-inline">\(b&gt;0\)</span> with <span class="math-inline">\(b+\eta&gt;0\)</span>.
 Then</p>
@@ -72,7 +72,7 @@ Then</p>
 <p><a id="result-weighted-square"></a>
 <a id="one-coordinate-weighted-square-function-estimate"></a></p>
 <p><a id="lemma-a-weighted-square-function-estimate"></a></p>
-<h3 id="a-weighted-square-function-estimate">A weighted square-function estimate</h3>
+<h3 id="a-weighted-square-function-estimate">A weighted square-function estimate<a class="heading-link" href="#a-weighted-square-function-estimate" aria-label="Copy link to A weighted square-function estimate" title="Copy link to this heading"></a></h3>
 <p>Fix <span class="math-inline">\(i\)</span> and <span class="math-inline">\(I_0^i\in\mathcal{D}^i\)</span>. Let <span class="math-inline">\(u,v\in L^1(I_0^i)\)</span> with
 <span class="math-inline">\(v&gt;0\)</span> almost everywhere. Then</p>
 <div class="math-display">\[\sum_{\substack{Q\in\mathcal{D}^i\\Q\subset I_0^i}}\int_Q
@@ -83,7 +83,7 @@ Then</p>
 <p><a id="result-product-square"></a>
 <a id="product-weighted-square-function-estimate"></a></p>
 <p><a id="corollary-a-product-square-function-estimate"></a></p>
-<h3 id="a-product-square-function-estimate">A product square-function estimate</h3>
+<h3 id="a-product-square-function-estimate">A product square-function estimate<a class="heading-link" href="#a-product-square-function-estimate" aria-label="Copy link to A product square-function estimate" title="Copy link to this heading"></a></h3>
 <p>Let <span class="math-inline">\(m\ge1\)</span>, <span class="math-inline">\(I_0\in\mathcal{D}\)</span>, and <span class="math-inline">\(u,v\in L^1(I_0)\)</span> with <span class="math-inline">\(v&gt;0\)</span> almost everywhere.
 Then for every nonempty <span class="math-inline">\(A\subset\{1,\ldots,m\}\)</span> we have</p>
 <div class="math-display">\[\sum_{\substack{K^A\in\mathcal{D}^A\\K^A\subset I_0^A}}\int_{K^A\times I_0^{A^c}}
@@ -93,9 +93,9 @@ Then for every nonempty <span class="math-inline">\(A\subset\{1,\ldots,m\}\)</sp
 \int_{I_0}\frac{|u|^2}{v^{2-p}},
 \qquad1 \lt p\leq2.\]</div>
 <p><a href="source/lean/Zygmund/Specification/Projection.lean.html#L76">Lean statement</a> · <a href="source/lean/Zygmund/MaximalEstimates/ProductMaximalSquareFunctions.lean.html#L110">Proof</a></p>
-<h2 id="cross-coordinate-averaging-and-the-projection">Cross-coordinate averaging and the projection</h2>
+<h2 id="cross-coordinate-averaging-and-the-projection">Cross-coordinate averaging and the projection<a class="heading-link" href="#cross-coordinate-averaging-and-the-projection" aria-label="Copy link to Cross-coordinate averaging and the projection" title="Copy link to this heading"></a></h2>
 <p><a id="projection-identities-and-estimates"></a></p>
-<h3 id="finite-dyadic-setting">Finite dyadic setting</h3>
+<h3 id="finite-dyadic-setting">Finite dyadic setting<a class="heading-link" href="#finite-dyadic-setting" aria-label="Copy link to Finite dyadic setting" title="Copy link to this heading"></a></h3>
 <p>Let <span class="math-inline">\(m\geq2\)</span>. Fix <span class="math-inline">\(I_0\in\mathcal D\)</span> and <span class="math-inline">\(k\in\mathbb Z\)</span> with
 <span class="math-inline">\(2^{-k}\leq\ell(I_0^i)\)</span> for every <span class="math-inline">\(i\)</span>. Set</p>
 <div class="math-display">\[\mathcal D_0^i
@@ -117,7 +117,7 @@ cubes.</p>
 <p><a id="result-projection"></a>
 <a id="the-projection"></a></p>
 <p><a id="definition-the-martingale-projection"></a></p>
-<h3 id="the-finite-formula-for-the-martingale-projection">The finite formula for the martingale projection</h3>
+<h3 id="the-finite-formula-for-the-martingale-projection">The finite formula for the martingale projection<a class="heading-link" href="#the-finite-formula-for-the-martingale-projection" aria-label="Copy link to The finite formula for the martingale projection" title="Copy link to this heading"></a></h3>
 <p>Fix a family <span class="math-inline">\(\mathcal G\subset\mathcal{D}_0\)</span>. Its martingale projection is</p>
 <div class="math-display">\[F_{\mathcal G} :=f-\sum_{\substack{L\in\mathcal{D}\\
 L\subset I\text{ for some }I\in\mathcal G}}
@@ -129,7 +129,7 @@ L\subset I\text{ for some }I\in\mathcal G}}
 <p><a id="result-lower-coordinate-averages"></a>
 <a id="averages-in-fewer-coordinates"></a></p>
 <p><a id="lemma-formula-in-fewer-coordinates"></a></p>
-<h3 id="formula-in-fewer-coordinates">Formula in fewer coordinates</h3>
+<h3 id="formula-in-fewer-coordinates">Formula in fewer coordinates<a class="heading-link" href="#formula-in-fewer-coordinates" aria-label="Copy link to Formula in fewer coordinates" title="Copy link to this heading"></a></h3>
 <p>Suppose <span class="math-inline">\(R\in\mathcal{D}_0\)</span> is contained
 in some <span class="math-inline">\(I\in\mathcal G\)</span>. Then for every <span class="math-inline">\(x\in R\)</span> we have</p>
 <div class="math-display">\[E_RF_{\mathcal G}(x)
@@ -138,7 +138,7 @@ in some <span class="math-inline">\(I\in\mathcal G\)</span>. Then for every <spa
 <p>The formula also holds for every <span class="math-inline">\(R\in\mathcal{D}_0\)</span> with
 <span class="math-inline">\(\ell(R^i)=2^{-k}\)</span> for some <span class="math-inline">\(i\)</span>.</p>
 <p><a href="source/lean/Zygmund/Specification/Projection.lean.html#L114">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/MartingaleProjection.lean.html#L363">Proof</a></p>
-<h3 id="cross-coordinate-averages">Cross-coordinate averages</h3>
+<h3 id="cross-coordinate-averages">Cross-coordinate averages<a class="heading-link" href="#cross-coordinate-averages" aria-label="Copy link to Cross-coordinate averages" title="Copy link to this heading"></a></h3>
 <p>For <span class="math-inline">\(j\in\{1,\ldots,m\}\)</span>, put <span class="math-inline">\(A_j=\{1,\ldots,m\}\setminus\{j\}\)</span>.
 For <span class="math-inline">\(K^{A_j}\in\mathcal D_0^{A_j}\)</span>, set</p>
 <div class="math-display">\[\mathcal A_{K^{A_j}}
@@ -150,14 +150,14 @@ For <span class="math-inline">\(K^{A_j}\in\mathcal D_0^{A_j}\)</span>, set</p>
 <p>acting in coordinate <span class="math-inline">\(j\)</span>.</p>
 <p><a id="result-cross"></a></p>
 <p><a id="lemma-differences-of-the-projected-function"></a></p>
-<h3 id="differences-of-the-projected-function">Differences of the projected function</h3>
+<h3 id="differences-of-the-projected-function">Differences of the projected function<a class="heading-link" href="#differences-of-the-projected-function" aria-label="Copy link to Differences of the projected function" title="Copy link to this heading"></a></h3>
 <p>Fix <span class="math-inline">\(1\le j\le m\)</span>. For every <span class="math-inline">\(K^{A_j}\in\mathcal{D}_0^{A_j}\)</span> we have</p>
 <div class="math-display">\[\Delta_{K^{A_j}}F_{\mathcal G}=X_{K^{A_j}}\Delta_{K^{A_j}}f.\]</div>
 <p><a href="source/lean/Zygmund/Specification/Projection.lean.html#L122">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/MartingaleProjection.lean.html#L288">Proof</a></p>
 <p><a id="result-averaging-rectangles"></a>
 <a id="averaging-rectangles"></a></p>
 <p><a id="definition-averaging-rectangles"></a></p>
-<h3 id="two-descriptions-of-the-averaging-rectangles">Two descriptions of the averaging rectangles</h3>
+<h3 id="two-descriptions-of-the-averaging-rectangles">Two descriptions of the averaging rectangles<a class="heading-link" href="#two-descriptions-of-the-averaging-rectangles" aria-label="Copy link to Two descriptions of the averaging rectangles" title="Copy link to this heading"></a></h3>
 <p>Define the family of averaging rectangles by</p>
 <div class="math-display">\[\begin{aligned}
 \mathcal B
@@ -170,21 +170,21 @@ For <span class="math-inline">\(K^{A_j}\in\mathcal D_0^{A_j}\)</span>, set</p>
 <p>The rectangles in <span class="math-inline">\(\mathcal B\)</span> cover <span class="math-inline">\(I_0\)</span>. Put <span class="math-inline">\(\widehat{\mathcal G}=\mathcal G\cup\mathcal B\)</span>.</p>
 <p><a id="result-averaging-rectangle-containment"></a></p>
 <p><a id="lemma-containment-of-averaging-rectangles"></a></p>
-<h3 id="containment-of-averaging-rectangles">Containment of averaging rectangles</h3>
+<h3 id="containment-of-averaging-rectangles">Containment of averaging rectangles<a class="heading-link" href="#containment-of-averaging-rectangles" aria-label="Copy link to Containment of averaging rectangles" title="Copy link to this heading"></a></h3>
 <p>Every <span class="math-inline">\(R\in\mathcal B\cap\mathcal{D}_0^\circ\)</span> is contained in some
 <span class="math-inline">\(I\in\mathcal G\)</span>.</p>
 <p><a href="source/lean/Zygmund/Specification/Projection.lean.html#L139">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/MartingaleProjection.lean.html#L330">Proof</a></p>
 <p><a id="result-averaging-geometry"></a>
 <a id="unchanged-projection-and-weak-incomparability"></a></p>
 <p><a id="lemma-geometry-of-the-enlarged-family"></a></p>
-<h3 id="geometry-of-the-enlarged-family">Geometry of the enlarged family</h3>
+<h3 id="geometry-of-the-enlarged-family">Geometry of the enlarged family<a class="heading-link" href="#geometry-of-the-enlarged-family" aria-label="Copy link to Geometry of the enlarged family" title="Copy link to this heading"></a></h3>
 <p>Let <span class="math-inline">\(R\in\mathcal B\)</span> and <span class="math-inline">\(I\in\mathcal G\)</span>. Then</p>
 <div class="math-display">\[R\subset I\quad\Longrightarrow\quad R^i=I^i\text{ for some }i.\]</div>
 <p><a href="source/lean/Zygmund/Specification/Projection.lean.html#L145">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/MartingaleProjection.lean.html#L338">Proof</a></p>
 <p><a id="result-representation"></a>
 <a id="representation-of-the-averages"></a></p>
 <p><a id="lemma-formula-in-fewer-coordinates-on-the-enlarged-family"></a></p>
-<h3 id="formula-in-fewer-coordinates-on-the-enlarged-family">Formula in fewer coordinates on the enlarged family</h3>
+<h3 id="formula-in-fewer-coordinates-on-the-enlarged-family">Formula in fewer coordinates on the enlarged family<a class="heading-link" href="#formula-in-fewer-coordinates-on-the-enlarged-family" aria-label="Copy link to Formula in fewer coordinates on the enlarged family" title="Copy link to this heading"></a></h3>
 <p>For every <span class="math-inline">\(R\in\widehat{\mathcal G}\)</span>, the projected average on <span class="math-inline">\(R\)</span> satisfies</p>
 <div class="math-display">\[E_RF_{\mathcal G}(x)
 =\sum_{B\subsetneq\{1,\ldots,m\}}
@@ -195,8 +195,8 @@ For <span class="math-inline">\(K^{A_j}\in\mathcal D_0^{A_j}\)</span>, set</p>
 <div class="math-display">\[E_RF_{\mathcal G}=E_Rf .\]</div>
 <p>This applies to every <span class="math-inline">\(R\in\mathcal B\)</span>.</p>
 <p><a href="source/lean/Zygmund/Specification/Projection.lean.html#L152">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/MartingaleProjection.lean.html#L345">Proof</a></p>
-<h2 id="estimates-for-the-projected-function">Estimates for the projected function</h2>
-<h3 id="square-functions-of-the-projection">Square functions of the projection</h3>
+<h2 id="estimates-for-the-projected-function">Estimates for the projected function<a class="heading-link" href="#estimates-for-the-projected-function" aria-label="Copy link to Estimates for the projected function" title="Copy link to this heading"></a></h2>
+<h3 id="square-functions-of-the-projection">Square functions of the projection<a class="heading-link" href="#square-functions-of-the-projection" aria-label="Copy link to Square functions of the projection" title="Copy link to this heading"></a></h3>
 <p>Write <span class="math-inline">\(F=F_{\mathcal G}\)</span>. For <span class="math-inline">\(j=1,\ldots,m\)</span>, define</p>
 <div class="math-display">\[S_{A_j}F
  =\left(\sum_{K^{A_j}\in(\mathcal D_0^{A_j})^\circ}
@@ -205,7 +205,7 @@ For <span class="math-inline">\(K^{A_j}\in\mathcal D_0^{A_j}\)</span>, set</p>
 WF=\left(\sum_{j=1}^m(S_{A_j}F)^2\right)^{1/2}.\]</div>
 <p><a id="result-maximal-to-square"></a></p>
 <p><a id="lemma-reduction-to-square-functions"></a></p>
-<h3 id="reduction-to-square-functions">Reduction to square functions</h3>
+<h3 id="reduction-to-square-functions">Reduction to square functions<a class="heading-link" href="#reduction-to-square-functions" aria-label="Copy link to Reduction to square functions" title="Copy link to this heading"></a></h3>
 <p>For <span class="math-inline">\(1&lt;p\leq3/2\)</span> we have</p>
 <div class="math-display">\[\|\mathcal M_{\widehat{\mathcal G}}F\|_p
 \leq C_{m,d}(p')^{m-2}\|f\|_p+C_{m,d}\|WF\|_p.\]</div>
@@ -214,7 +214,7 @@ WF=\left(\sum_{j=1}^m(S_{A_j}F)^2\right)^{1/2}.\]</div>
 <p><a id="result-projected-square"></a>
 <a id="square-function-estimate-for-the-projected-function"></a></p>
 <p><a id="lemma-a-square-function-estimate-for-the-projected-function"></a></p>
-<h3 id="a-square-function-estimate-for-the-projected-function">A square-function estimate for the projected function</h3>
+<h3 id="a-square-function-estimate-for-the-projected-function">A square-function estimate for the projected function<a class="heading-link" href="#a-square-function-estimate-for-the-projected-function" aria-label="Copy link to A square-function estimate for the projected function" title="Copy link to this heading"></a></h3>
 <p>For <span class="math-inline">\(1&lt;p\leq2\)</span>, the square function <span class="math-inline">\(WF\)</span> satisfies</p>
 <div class="math-display">\[\int_{I_0}\frac{(WF)^2}{(M_{\mathcal B}f)^{2-p}}
 \leq C_{m,d}(p')^{m-1}\|f\|_p^p.\]</div>
@@ -222,20 +222,20 @@ WF=\left(\sum_{j=1}^m(S_{A_j}F)^2\right)^{1/2}.\]</div>
 <p><a href="source/lean/Zygmund/Specification/Projection.lean.html#L189">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/MartingaleProjection.lean.html#L511">Proof</a></p>
 <p><a id="result-projected-maximal"></a></p>
 <p><a id="lemma-maximal-estimate-for-the-projected-function"></a></p>
-<h3 id="maximal-estimate-for-the-projected-function">Maximal estimate for the projected function</h3>
+<h3 id="maximal-estimate-for-the-projected-function">Maximal estimate for the projected function<a class="heading-link" href="#maximal-estimate-for-the-projected-function" aria-label="Copy link to Maximal estimate for the projected function" title="Copy link to this heading"></a></h3>
 <p>For <span class="math-inline">\(1&lt;p\leq\tfrac32\)</span> we have</p>
 <div class="math-display">\[\|\mathcal M_{\mathcal G}F_{\mathcal G}\|_p
 \leq C_{m,d}(p')^{m-1}\|f\|_p.\]</div>
 <p><a href="source/lean/Zygmund/Specification/Projection.lean.html#L200">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/MartingaleProjection.lean.html#L487">Proof</a></p>
 <p><a id="result-preserved-averages"></a></p>
 <p><a id="lemma-preserved-averages"></a></p>
-<h3 id="preserved-averages">Preserved averages</h3>
+<h3 id="preserved-averages">Preserved averages<a class="heading-link" href="#preserved-averages" aria-label="Copy link to Preserved averages" title="Copy link to this heading"></a></h3>
 <p>If <span class="math-inline">\(\mathcal G\)</span> is weakly incomparable, then</p>
 <div class="math-display">\[E_Rf=E_RF_{\mathcal G},\qquad R\in\mathcal G.\]</div>
 <p><a href="source/lean/Zygmund/Specification/Projection.lean.html#L162">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/MartingaleProjection.lean.html#L480">Proof</a></p>
 <p><a id="result-represented-bound"></a></p>
 <p><a id="corollary-finite-maximal-estimate"></a></p>
-<h3 id="finite-maximal-estimate">Finite maximal estimate</h3>
+<h3 id="finite-maximal-estimate">Finite maximal estimate<a class="heading-link" href="#finite-maximal-estimate" aria-label="Copy link to Finite maximal estimate" title="Copy link to this heading"></a></h3>
 <p>Let <span class="math-inline">\(m\ge2\)</span> and take <span class="math-inline">\(I_0\)</span>, <span class="math-inline">\(k\)</span>, and <span class="math-inline">\(\mathcal{D}_0\)</span> as in the <a href="#finite-dyadic-setting">finite dyadic setting</a>.
 Let <span class="math-inline">\(f\)</span> be supported on <span class="math-inline">\(I_0\)</span>, strictly positive there and constant on
 every product of smallest cubes. If
@@ -243,4 +243,4 @@ every product of smallest cubes. If
 <div class="math-display">\[\|M_{\mathcal G}f\|_p\leq C_{m,d}(p')^{m-1}\|f\|_p,
 \qquad1 \lt p \lt \infty.\]</div>
 <p><a href="source/lean/Zygmund/Specification/Projection.lean.html#L207">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/MartingaleProjection.lean.html#L615">Proof</a></p>
-</main><footer>Henri Martikainen · Lean 4 and Mathlib · <a href="third-party.html">Apache-2.0 &amp; acknowledgments</a></footer></body></html>
+<nav class="guide-end" aria-label="Guide navigation"><a href="supporting-statements.html">Return to · Supporting results</a><a href="#martingale-estimates-for-reys-conjecture">Back to top ↑</a></nav></article><p class="guide-live" role="status" aria-live="polite"></p><dialog class="guide-search" aria-labelledby="guide-search-title"><form method="dialog"><label id="guide-search-title" for="guide-query">Search guides</label><button>Close</button></form><input id="guide-query" type="search" autocomplete="off" placeholder="Search by result, term or phrase"><p class="search-status" role="status"></p><ul class="search-results"></ul></dialog></main><footer>Henri Martikainen · Lean 4 and Mathlib · <a href="third-party.html">Apache-2.0 &amp; acknowledgments</a></footer></body></html>

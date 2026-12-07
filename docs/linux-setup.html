@@ -1,32 +1,30 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html data-reader-view="guide" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Verify the proofs on Linux · Zygmund and Rey in Lean</title>
 <meta name="description" content="Lean 4 formalization of proofs of the Zygmund conjecture and Rey’s exponential integrability conjecture, with theorem statements and reproducible verification.">
-<link rel="stylesheet" href="style.css">
-<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'local'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
-</head><body><header><nav aria-label="Main navigation">
-<a href="index.html">Overview</a><a href="main-statements.html">Main theorems</a>
-<a href="supporting-statements.html">Supporting results</a>
-<a href="definitions.html">Reading the Lean definitions</a>
-<a href="verifying.html">Verification</a>
-</nav></header><main><h1 id="verify-the-proofs-on-linux">Verify the proofs on Linux</h1>
+<script src="reader-theme.js"></script><link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="reader-theme.css"><link rel="stylesheet" href="guide-reader.css"><script defer src="guide-reader.js"></script></head><body><div class="reader-masthead" role="banner"><div class="reader-masthead-inner">
+<a class="reader-home" href="index.html">Zygmund and Rey in Lean</a>
+<label class="reader-preference" hidden>Theme <select id="reader-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<nav class="reader-nav" aria-label="Main navigation"><a href="main-statements.html">Main theorems</a><a href="supporting-statements.html">Supporting results</a><a href="definitions.html">Reading the Lean definitions</a><a href="library.html">Lean library</a><a href="verifying.html">Verification</a></nav>
+</div></div><main class="guide-layout"><h1 id="verify-the-proofs-on-linux">Verify the proofs on Linux</h1><a class="guide-skip" href="#guide-text">Skip to guide text</a><aside class="guide-rail"><button class="guide-search-open" hidden type="button">Search guides</button><details class="guide-outline" open><summary>On this page</summary><nav aria-label="On this page"><div class="outline-section"><a href="#1-prepare-the-vm">1. Prepare the VM</a></div><div class="outline-section"><a href="#2-obtain-the-repository">2. Obtain the repository</a></div><div class="outline-section"><a href="#3-obtain-the-verifier">3. Obtain the verifier</a></div><div class="outline-section"><a href="#4-run-the-verification">4. Run the verification</a><ul class="outline-children"><li><a href="#check-your-result">Check your result</a></li></ul></div></nav></details></aside><article class="guide-content" id="guide-text" tabindex="-1">
 <p>These instructions reproduce our release check using <code>zygmund-verify</code>, the Rust CLI we provide to automate the procedure. Run it from an ordinary user account in a fresh Linux VM. It obtains the pinned Lean toolchain, Mathlib and the checkers, then runs the proof checks offline. For an ordinary build with Lake, see <a href="verifying.html#build-the-library-locally">Build the library locally</a>.</p>
 <p><a id="what-the-sandbox-protects"></a></p>
-<h2 id="1-prepare-the-vm">1. Prepare the VM</h2>
+<h2 id="1-prepare-the-vm">1. Prepare the VM<a class="heading-link" href="#1-prepare-the-vm" aria-label="Copy link to 1. Prepare the VM" title="Copy link to this heading"></a></h2>
 <p>The release check completed on an 8 GiB Ubuntu ARM64 VM with one build job and no swap. The VM had 60 GiB of free disk space before verification. Building Mathlib from source requires more space than using its official cache.</p>
 <p>On Ubuntu or Debian, install the system packages.</p>
 <pre><code class="language-sh">sudo apt-get update
 sudo apt-get install bubblewrap git elan build-essential curl ca-certificates zstd gzip pkg-config
 </code></pre>
 <p>Install <a href="https://rustup.rs/">Rustup</a> for the ordinary user and run <code>rustup toolchain install stable</code>. The verifier uses Rust to build the standalone con-ron checker even when you use the prebuilt verifier. Bubblewrap needs permission to create unprivileged user namespaces. If its startup check fails on Ubuntu, check the kernel log for an AppArmor denial involving user namespaces.</p>
-<h2 id="2-obtain-the-repository">2. Obtain the repository</h2>
+<h2 id="2-obtain-the-repository">2. Obtain the repository<a class="heading-link" href="#2-obtain-the-repository" aria-label="Copy link to 2. Obtain the repository" title="Copy link to this heading"></a></h2>
 <pre><code class="language-sh">git clone https://github.com/hjmartik/ZygmundConjecture.git
 cd ZygmundConjecture
 </code></pre>
 <p>Check out the release you want to verify. Run the remaining commands from the repository root.</p>
 <p><a id="3-prepare-the-libraries-and-test-the-setup"></a></p>
-<h2 id="3-obtain-the-verifier">3. Obtain the verifier</h2>
+<h2 id="3-obtain-the-verifier">3. Obtain the verifier<a class="heading-link" href="#3-obtain-the-verifier" aria-label="Copy link to 3. Obtain the verifier" title="Copy link to this heading"></a></h2>
 <p>To build the verifier from the source in this checkout, run</p>
 <pre><code class="language-sh">cargo build --locked --release --manifest-path verifier/Cargo.toml
 verifier=./verifier/target/release/zygmund-verify
@@ -37,13 +35,13 @@ chmod +x zygmund-verify-aarch64-unknown-linux-gnu
 verifier=./zygmund-verify-aarch64-unknown-linux-gnu
 </code></pre>
 <p><a id="4-check-the-statements-and-proofs"></a></p>
-<h2 id="4-run-the-verification">4. Run the verification</h2>
+<h2 id="4-run-the-verification">4. Run the verification<a class="heading-link" href="#4-run-the-verification" aria-label="Copy link to 4. Run the verification" title="Copy link to this heading"></a></h2>
 <pre><code class="language-sh">&quot;$verifier&quot; check --allow-downloads --jobs 1
 </code></pre>
 <p>On the first run, <code>--allow-downloads</code> lets the verifier install the pinned dependencies in the work directory. For a later run with the same installation, you can omit that option. Each run produces fresh evidence. By default, the verifier stores its installation and results in <code>../zygmund-verification</code>, next to the repository. To choose another directory, use <code>--work DIR</code>.</p>
-<h3 id="check-your-result">Check your result</h3>
+<h3 id="check-your-result">Check your result<a class="heading-link" href="#check-your-result" aria-label="Copy link to Check your result" title="Copy link to this heading"></a></h3>
 <p>A successful run writes <code>PASS.json</code> in the directory printed by the CLI. Its <code>verdicts</code> field shows that all six kernels in <code>lake comparator --paranoid</code> accepted the proofs and that both standalone checkers confirmed every comparison target. If a check fails, the CLI prints the error and the path to its diagnostics. <a href="files/verification/records/linux/PASS.json">Published Linux run</a></p>
 <p>When you repeat the check for this release, <code>reference_status: matched</code> also confirms that your run reproduced the published target list and both export files. <a href="files/verification/RESULTS.json">Release verification record</a></p>
 <p>The matching <a href="https://github.com/hjmartik/ZygmundConjecture/releases">GitHub release</a> includes <code>zygmund-verification-linux-aarch64.tar.gz</code> with the published run’s logs, exports and receipts. <a href="files/verification/records/linux/zygmund-verification-linux-aarch64.tar.gz.sha256">Evidence archive checksum</a></p>
 <p>Keep the run directory, including its <code>exports/</code> and <code>logs/</code>, together with the provisioning receipt identified in <code>PASS.json</code> if you want to preserve the evidence for your run.</p>
-</main><footer>Henri Martikainen · Lean 4 and Mathlib · <a href="third-party.html">Apache-2.0 &amp; acknowledgments</a></footer></body></html>
+<nav class="guide-end" aria-label="Guide navigation"><a href="verifying.html">Return to · Verification</a><a href="#verify-the-proofs-on-linux">Back to top ↑</a></nav></article><p class="guide-live" role="status" aria-live="polite"></p><dialog class="guide-search" aria-labelledby="guide-search-title"><form method="dialog"><label id="guide-search-title" for="guide-query">Search guides</label><button>Close</button></form><input id="guide-query" type="search" autocomplete="off" placeholder="Search by result, term or phrase"><p class="search-status" role="status"></p><ul class="search-results"></ul></dialog></main><footer>Henri Martikainen · Lean 4 and Mathlib · <a href="third-party.html">Apache-2.0 &amp; acknowledgments</a></footer></body></html>

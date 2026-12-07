@@ -1,0 +1,32 @@
+diff --git a/DocGen4/Output/Base.lean b/DocGen4/Output/Base.lean
+index bd7e695..2e32200 100644
+--- a/DocGen4/Output/Base.lean
++++ b/DocGen4/Output/Base.lean
+@@ -368,8 +368,8 @@ partial def renderedCodeToHtmlAux (code : RenderedCode) : HtmlM (Bool × Array H
+               -- Step 3: Give up
+               return (innerHasAnchor, fn innerHtml)
+           | none =>
+-            -- Step 3: Give up
+-            return (innerHasAnchor, fn innerHtml)
++            -- Keep the elaborator's name for the site's pinned upstream source index.
++            return (innerHasAnchor, #[html%{<span data-lean-name={name.toString}>{innerHtml}</span>}])
+     | .sort _ =>
+       let link := s!"{← getRoot}foundational_types.html"
+       -- Avoid nested anchors
+diff --git a/DocGen4/RenderedCode.lean b/DocGen4/RenderedCode.lean
+index 21849f6..10d7742 100644
+--- a/DocGen4/RenderedCode.lean
++++ b/DocGen4/RenderedCode.lean
+@@ -269,6 +269,12 @@ partial def renderTagged (doc : CodeWithInfos) : RenderedCode := Id.run do
+           return .append #[.tag (.sort sortFormer) (.text sortPrefix), .text restStr]
+         | _ =>
+           .tag (.sort none) <$> renderTagged t
++      | .app .. =>
++        -- Sum notation often has no separate source token for its elaborated head.
++        if termInfo.expr.consumeMData.getAppFn.constName? == some `Finset.sum then
++          return .tag (.const `Finset.sum) (← renderTagged t)
++        else
++          .tag .otherExpr <$> renderTagged t
+       | _ => .tag .otherExpr <$> renderTagged t
+     | _ => .tag .otherExpr <$> renderTagged t
+   | .append xs => xs.mapM renderTagged <&> (·.foldl (init := .empty) (· ++ ·))

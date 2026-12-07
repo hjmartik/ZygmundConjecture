@@ -1,0 +1,1 @@
+{"steps":[[63,61,"by",[0]],[64,3,"simp only [exp, EReal.coe_ennreal_ofReal, max_eq_left hr, EReal.exp_coe]",[]]],"goals":[["",0,[1,2]]],"strings":["⊢ exp (ENNReal.ofReal r) = ENNReal.ofReal (Real.exp r)","r : ℝ","hr : 0 ≤ r"]}

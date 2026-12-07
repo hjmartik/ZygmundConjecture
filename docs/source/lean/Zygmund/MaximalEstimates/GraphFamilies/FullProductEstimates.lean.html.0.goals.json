@@ -1,0 +1,1 @@
+{"steps":[[11,79,"by",[0]],[12,3,"exact ⟨continuousJMZUpper, continuousJMZLower, exactGraphSliceSelection⟩",[]]],"goals":[["",0,[]]],"strings":["⊢ FullOpenMaximalUpper ∧ FullOpenMaximalLower ∧ ExactGraphSliceSelection"]}

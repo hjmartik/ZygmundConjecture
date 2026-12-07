@@ -1,0 +1,27 @@
+Website tooling
+
+doc-gen4
+  https://github.com/leanprover/doc-gen4/tree/b3ed25bf7905565f793c47f2a13737d742d96f14
+  License: Apache-2.0. The generated declaration reference includes its
+  license in docs/api/licenses/doc-gen4.txt.
+
+  The patches shipped with this repository modify DocGen4/Output/Base.lean
+  and DocGen4/RenderedCode.lean (Copyright (c) 2021 Henrik Böving. All
+  rights reserved.) and DocGen4/Process/Base.lean (Copyright (c) 2022
+  Henrik Böving. All rights reserved.). The credited authors are Henrik
+  Böving and, for RenderedCode.lean, David Thrane Christiansen. The changes
+  preserve long definition equations and link upstream declarations.
+
+Verso
+  https://github.com/leanprover/verso/tree/6674cf83c82a2c260bf5827d44e58f26568f7cbe
+  License: Apache-2.0. The upstream license text accompanies this file as
+  verso.txt. The patch to src/verso-literate/VersoLiterateMain.lean
+  extracts notation information for the highlighted source browser.
+  Copyright (c) 2023-2024 Lean FRO LLC. All rights reserved.
+  Author: David Thrane Christiansen.
+
+Lean 4 and Mathlib
+  The source browser and declaration reference include documentation and type
+  signatures from Lean 4 and Mathlib, both distributed under Apache-2.0.
+  https://github.com/leanprover/lean4/tree/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+  https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842

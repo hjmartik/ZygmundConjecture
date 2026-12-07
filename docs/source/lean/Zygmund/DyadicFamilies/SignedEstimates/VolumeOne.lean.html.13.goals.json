@@ -1,0 +1,1 @@
+{"steps":[[833,5,"exact Set.pi_mono fun k _ => Set.Ico_subset_Ico (h _ _).2 (h _ _).1",[]]],"goals":[],"strings":[]}

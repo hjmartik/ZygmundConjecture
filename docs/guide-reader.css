@@ -1,0 +1,77 @@
+.guide-layout {max-width:940px;min-width:0}
+.guide-layout article {min-width:0}
+.guide-skip {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.guide-skip:focus {position:fixed;top:.5rem;left:.5rem;z-index:8;clip-path:none;width:auto;height:auto;padding:.35rem .65rem;background:var(--paper);color:var(--link)}
+.guide-rail {font: .89rem/1.45 var(--ui-font);margin-bottom:1.5rem}
+.guide-rail button,.guide-search button,.guide-menu summary,.guide-outline summary {font:inherit;color:var(--link);cursor:pointer}
+.guide-rail button,.guide-search button {border:1px solid var(--rule);border-radius:.3rem;background:var(--paper);padding:.35rem .65rem}
+.guide-outline {margin-top:.8rem}
+.guide-outline nav {display:grid;gap:.1rem;margin:.45rem 0}
+.guide-outline nav a {padding:.3rem .6rem;border-inline-start:2px solid transparent;color:var(--muted)}
+.guide-outline nav a:hover,.guide-outline nav a:focus-visible {color:var(--link);text-decoration:underline}
+.guide-outline a[aria-current] {border-color:var(--link);color:var(--heading);background:var(--surface)}
+.guide-original-outline {display:none}
+.guide-content :is(h2,h3,h4) {position:relative}
+.heading-alias {display:block;height:0;overflow:hidden}
+.heading-link {display:inline-block;width:1.35em;text-align:center;text-decoration:none!important;opacity:0;font:.7em/1 var(--ui-font)}
+.heading-link::after {content:'#'}
+:is(h2,h3,h4):hover>.heading-link,.heading-link:focus-visible {opacity:1}
+@media (hover:none){.heading-link {opacity:.8}}
+.guide-end {display:flex;align-items:center;gap:.6em 1.5em;border-block-start:1px solid var(--rule);padding-top:1rem;margin-top:2.5rem;font: .9rem/1.5 var(--ui-font)}
+.guide-end a:last-child {margin-inline-start:auto}
+.guide-end a {text-decoration:underline}
+.guide-live:empty {display:none}
+.guide-live {position:fixed;bottom:1rem;right:1rem;margin:0;padding:.45rem .8rem;color:var(--ink);background:var(--paper);border:1px solid var(--outline);z-index:6;font: .85rem var(--ui-font)}
+.guide-search {width:min(36rem,calc(100% - 2rem));max-height:78vh;overflow:auto;border:1px solid var(--outline);border-radius:.5rem;background:var(--paper);color:var(--ink);padding:1.1rem;font:1rem/1.5 var(--ui-font)}
+.guide-search::backdrop {background:#17263470}
+.guide-search form {display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem}
+.guide-search input {width:100%;font:inherit;padding:.45rem .65rem;background:var(--paper);color:var(--ink);border:1px solid var(--outline)}
+.search-results {list-style:none;padding:0;margin:0}
+.search-results li+li {border-top:1px solid var(--rule)}
+.search-results li {padding:.45rem 0}
+.search-results small {display:block;color:var(--muted)}
+.search-status {font-size:.85rem;color:var(--muted)}
+:root.interactive-guide {scroll-behavior:auto;scroll-padding-top:0}
+.interactive-guide .guide-layout [id] {scroll-margin-top:calc(var(--guide-bar,4rem) + .8rem)}
+.interactive-guide .reader-masthead {position:sticky;top:0;z-index:5}
+.interactive-guide .reader-masthead.bar-away:not(:has(:focus-visible)) {transform:translateY(-105%)}
+.interactive-guide .reader-masthead-inner {display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;max-width:1280px;padding-block:.5rem}
+.interactive-guide .reader-preference {margin-left:auto;order:3}
+.interactive-guide .reader-nav {gap:.35rem 1rem}
+.guide-menu {position:relative}
+.guide-menu .reader-nav {position:absolute;left:0;top:calc(100% + .45rem);width:max-content;display:grid;padding:.65rem 1rem;border:1px solid var(--rule);background:var(--paper)}
+.guide-menu:not([open]) .reader-nav {display:none}
+@media(max-width:760px){.interactive-guide .reader-home {font-size:1rem}.interactive-guide .reader-masthead-inner {padding-inline:.8rem;gap:.3rem .7rem}.guide-rail {display:flex;align-items:baseline;gap:1.2rem;flex-wrap:wrap}.guide-outline {order:-1;margin:0}.guide-outline[open] {width:100%}}
+@media(min-width:1120px){
+ .guide-layout {max-width:1270px;display:grid;grid-template-columns:minmax(0,1fr) minmax(13rem,16rem);grid-template-rows:auto 1fr;column-gap:clamp(2rem,4vw,4.5rem)}
+ .guide-layout>h1 {grid-column:1;grid-row:1}
+ .guide-content {grid-column:1;grid-row:2}
+ .guide-rail {grid-column:2;grid-row:1 / span 2;align-self:start;position:sticky;top:calc(var(--guide-bar,4rem) + 1rem);margin:0;padding-left:1rem;border-left:1px solid var(--rule)}
+ .guide-outline nav {max-height:calc(100vh - var(--guide-bar,4rem) - 9rem);overflow:auto;overscroll-behavior:contain}
+}
+@media(print){.guide-rail,.heading-link,.guide-end,.guide-live,.guide-search,.interactive-guide .reader-masthead {display:none}.guide-layout {display:block}}
+.guide-content .math-display {min-width:0;max-width:100%;overflow-x:auto}
+.guide-content .math-display mjx-container[display="true"] {width:max-content;min-width:100%}
+.guide-equation {display:flex;align-items:center;gap:1em;margin:1rem 0}
+.equation-body {flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.25em 1em;min-width:0}
+.equation-condition,.equation-number {white-space:nowrap}
+.equation-number {margin-inline-start:auto;font-variant-numeric:tabular-nums}
+@media (max-width:600px){
+ .guide-equation {flex-direction:column;align-items:stretch;gap:.15em}
+ .equation-body {flex-direction:column;align-items:stretch}
+ .equation-condition,.equation-number {align-self:flex-end}
+}
+.guide-content .math-inline {overflow-wrap:anywhere}
+.guide-content .math-inline.wide-inline {display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle;padding-block:.15em}
+.guide-equation .equation-body mjx-container[display="true"] {margin:.25em 0}
+.outline-section a {display:block}
+.outline-children {list-style:none;margin:.1rem 0 .35rem;padding:0 0 0 .8rem;font-size:.93em}
+.outline-children li {margin:0}
+.interactive-guide .outline-section:not(.current-section):not(:has(.outline-children :focus))>.outline-children {display:none}
+.outline-section.current-section>a {color:var(--heading);font-weight:600}
+.search-excerpt {margin:.2rem 0 .15rem;font:.9rem/1.45 var(--ui-font)}
+@media (max-width:1119px){
+ .interactive-guide .reader-masthead-inner {flex-wrap:nowrap;justify-content:space-between}
+ .guide-menu .reader-nav {left:auto;right:0}
+ .guide-menu .reader-preference {margin:0;padding-top:.4rem;border-top:1px solid var(--rule)}
+}
