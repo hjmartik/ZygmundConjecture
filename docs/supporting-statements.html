@@ -49,7 +49,7 @@ is weakly incomparable with these signs.</p>
 \qquad \lambda&gt;0, \tag{3.1}\]</div>
 <p><a id="eq-family-strong"></a></p>
 <div class="math-display">\[\|M_{\mathcal E,\mu} f\|_{L^p(\mu)}
-\le C(p')^\beta\|f\|_{L^p(\mu)},\qquad 1&lt;p&lt;\infty . \tag{3.2}\]</div>
+\le C(p')^\beta\|f\|_{L^p(\mu)},\qquad 1 \lt p \lt \infty . \tag{3.2}\]</div>
 <p>For every <span class="math-inline">\(1/2\)</span>-sparse <span class="math-inline">\(\mathcal G\subset\mathcal E\)</span>, we ask for the exponential overlap estimate</p>
 <div class="math-display">\[\int_{\mathrm{sh}(\mathcal G)}\exp\!\left(c h_{\mathcal G}^{1/\gamma}\right)
 \,\mathrm{d}\mu\le C\mu(\mathrm{sh}(\mathcal G)). \tag{3.3}\]</div>
@@ -67,7 +67,7 @@ Suppose <span class="math-inline">\(M_{\mathcal E,\mu}\)</span> satisfies the en
 Then</p>
 <div class="math-display">\[\|M_{\mathcal E,\mu}f\|_{L^p(\mu)}
 \le C_\alpha A^{1/p}(p')^{\alpha+1}\|f\|_{L^p(\mu)},\qquad
-f\in L^p(\mu),\quad 1&lt;p&lt;\infty.\]</div>
+f\in L^p(\mu),\quad 1 \lt p \lt \infty.\]</div>
 <p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L67">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L83">Proof</a></p>
 <p><a id="result-moments-exponential"></a></p>
 <p><a id="lemma-moments-and-exponential-integrability"></a></p>
@@ -169,11 +169,11 @@ only on <span class="math-inline">\(\gamma,c,C\)</span> and <span class="math-in
 <h3 id="change-of-measure">Change of measure</h3>
 <p>Let <span class="math-inline">\(m\ge1\)</span> and <span class="math-inline">\(\mathcal G\subset\mathcal{D}\)</span>. Suppose that for some <span class="math-inline">\(\beta\geq0\)</span> and <span class="math-inline">\(C_0&lt;\infty\)</span> we have</p>
 <div class="math-display">\[\|M_{\mathcal G}f\|_p\leq C_0(p')^\beta\|f\|_p,
-\qquad 1&lt;p\leq2.\]</div>
+\qquad 1 \lt p\leq2.\]</div>
 <p>Then for every <span class="math-inline">\(\,\mathrm{d}\mu=\varrho\,\mathrm{d} x\)</span> with <span class="math-inline">\(\varrho\in A_\infty\)</span> we have</p>
 <div class="math-display">\[\|M_{\mathcal G,\mu}f\|_{L^p(\mu)}
 \lesssim_{\mu,C_0,\beta}(p')^\beta\|f\|_{L^p(\mu)},
-\qquad 1&lt;p&lt;\infty.\]</div>
+\qquad 1 \lt p \lt \infty.\]</div>
 <p><a href="source/lean/Zygmund/Specification/WeaklyIncomparable.lean.html#L22">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/FullGridBounds.lean.html#L116">Proof</a></p>
 <p><a id="result-weighted-maximal-comparison"></a></p>
 <p><a id="lemma-comparison-of-weighted-and-lebesgue-maximal-operators"></a></p>
@@ -183,7 +183,7 @@ only on <span class="math-inline">\(\gamma,c,C\)</span> and <span class="math-in
 Then</p>
 <div class="math-display">\[\|M_{\mathcal G,\mu}f\|_{L^p(\mu)}
 \lesssim_\mu\|\varrho^{-1}M_{\mathcal G}(\varrho f)\|_{L^p(\mu)},
-\qquad 1&lt;p&lt;\infty.\]</div>
+\qquad 1 \lt p \lt \infty.\]</div>
 <p><a href="source/lean/Zygmund/Specification/WeightedComparison.lean.html#L16">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/MeasureComparison.lean.html#L27">Proof</a></p>
 <p><a id="topic-maximal-estimates-and-slicing"></a>
 <a id="maximal-estimates-and-sparse-overlap"></a>
@@ -322,7 +322,7 @@ is weakly incomparable.</p>
 <h3 id="adjoining-an-independent-side">Adjoining an independent side</h3>
 <p>Let <span class="math-inline">\(m\ge2\)</span>, <span class="math-inline">\(\mathcal E'\subset\mathcal{D}^1\times\cdots\times\mathcal{D}^{m-1}\)</span> and
 <span class="math-inline">\(\beta\ge0\)</span>. Suppose that for some <span class="math-inline">\(B&lt;\infty\)</span> the Lebesgue maximal operator satisfies</p>
-<div class="math-display">\[\|M_{\mathcal E'}\|_{L^p\to L^p}\le B(p')^\beta,\qquad 1&lt;p\le2 . \tag{4.49}\]</div>
+<div class="math-display">\[\|M_{\mathcal E'}\|_{L^p\to L^p}\le B(p')^\beta,\qquad 1 \lt p\le2 . \tag{4.49}\]</div>
 <p>Then for every <span class="math-inline">\(\,\mathrm{d}\mu=\varrho\,\mathrm{d} x\)</span> satisfying (4.42)
 with <span class="math-inline">\(j=m\)</span>, every <span class="math-inline">\(f\in L^1_{\mathrm{loc}}(\mu)\)</span> and every <span class="math-inline">\(\lambda&gt;0\)</span> we have</p>
 <div class="math-display">\[\mu(\{M_{\mathcal E'\times\mathcal{D}^m,\,\mu}f&gt;\lambda\})
@@ -433,7 +433,7 @@ these lines over <span class="math-inline">\(\delta\in2^\mathbb{Z}\)</span>.</p>
 <h3 id="incomparable-cells-for-a-lacunary-log-ratio">Incomparable cells for a lacunary log-ratio</h3>
 <p>Let <span class="math-inline">\(T\ge0\)</span> be an integer. For <span class="math-inline">\(i=1,2,3\)</span>, let</p>
 <div class="math-display">\[\mathbb{R}=\bigsqcup_{j=0}^{T}I^i_j,\qquad
-\sup I^i_j\le\inf I^i_{j+1}\quad(0\le j&lt;T)\]</div>
+\sup I^i_j\le\inf I^i_{j+1}\quad(0\le j \lt T)\]</div>
 <p>be a partition into intervals. Put</p>
 <div class="math-display">\[\begin{aligned}
 B_u &amp; =I^1_{u_1}\times I^2_{u_2}\times I^3_{u_3},
@@ -471,7 +471,7 @@ B_u &amp; =I^1_{u_1}\times I^2_{u_2}\times I^3_{u_3},
 <h2 id="integer-powers-in-the-strong-lp-estimate">Integer powers in the strong <span class="math-inline">\(L^p\)</span> estimate</h2>
 <p><strong>Additional result.</strong> The paper mentions the integer power of the strong norm after the theorem on <a href="main-statements.html#dependent-side-estimates">several dependent sides</a>. The general statement and its proof are included here.</p>
 <p>For Lebesgue measure and every nonempty translation-invariant family <span class="math-inline">\(\mathcal E\)</span> of axis-parallel rectangles in <span class="math-inline">\(\mathbb R^m\)</span>, there is an integer <span class="math-inline">\(0\le k\le m\)</span> for which</p>
-<div class="math-display">\[\|M_{\mathcal E}\|_{L^p\to L^p}\sim_{\mathcal E}(p')^k,\qquad 1&lt;p&lt;\infty.\]</div>
+<div class="math-display">\[\|M_{\mathcal E}\|_{L^p\to L^p}\sim_{\mathcal E}(p')^k,\qquad 1 \lt p \lt \infty.\]</div>
 <p>The integer is determined by the side lengths. The constants in the comparison may depend on the family.</p>
 <p><a href="source/lean/Zygmund/Statements/StrongGrowth.lean.html#L21">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/IntegerPowers.lean.html#L41">Proof</a></p>
 <p>Write <span class="math-inline">\([q]=\{0,\ldots,q-1\}\)</span>. Let <span class="math-inline">\(V\subset\mathbb{Z}^m\)</span> and fix a nonempty set

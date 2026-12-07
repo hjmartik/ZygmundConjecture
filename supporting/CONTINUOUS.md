@@ -129,7 +129,7 @@ $`A_\infty`$, the maximal operator satisfies
 
 ```math
 \|M_{\mathcal R(S),\mu}f\|_{L^p(\mu)}
-\le C_\mu(p')^k\|f\|_{L^p(\mu)},\qquad 1<p<\infty.
+\le C_\mu(p')^k\|f\|_{L^p(\mu)},\qquad 1 \lt p \lt \infty.
 ```
 
 [Lean statement](../lean/Zygmund/Specification/DependentSides.lean#L19) · [Proof](../lean/Zygmund/Proofs/DependentSides/ProjectionExclusions.lean#L96)
@@ -216,7 +216,7 @@ The constants are independent of $`\phi`$ and the $`\chi_j`$. Taking $`k=r=2`$ g
 Fix $`1\le k<m`$. For real exponents $`a_{ji}`$, $`1\le i\le k<j\le m`$, put
 
 ```math
-S=\left\{s\in(0,\infty)^m \colon s_j=\prod_{i=1}^k s_i^{a_{ji}},\ k<j\le m\right\}.
+S=\left\{s\in(0,\infty)^m \colon s_j=\prod_{i=1}^k s_i^{a_{ji}},\ k \lt j\le m\right\}.
 ```
 
 Let $`\,\mathrm{d}\mu=\varrho\,\mathrm{d} x`$ with $`\varrho`$ in rectangular $`A_\infty`$.
@@ -240,7 +240,7 @@ also hold in each product grid for the family $`\mathcal{D}_\Gamma`$ with
 
 ```math
 \Gamma=\bigl\{v\in\mathbb{Z}^m\colon v_j=\textstyle\sum_{i=1}^k a_{ji}v_i,\
-k<j\le m\bigr\}.
+k \lt j\le m\bigr\}.
 ```
 
 The strong bound in (1) is the upper bound in part (3) of [Several dependent sides](../MAIN-STATEMENTS.md#dependent-side-estimates).
@@ -270,7 +270,7 @@ Let $`\mathcal E`$ consist of all rectangles in $`\mathcal{D}`$ with side length
 $`(s,\sigma(s))`$, $`s\in(2^\mathbb{Z})^k`$. Then for Lebesgue measure
 
 ```math
-\|M_{\mathcal E}\|_{p\to p}\gtrsim(p')^k,\qquad 1<p<\infty.
+\|M_{\mathcal E}\|_{p\to p}\gtrsim(p')^k,\qquad 1 \lt p \lt \infty.
 ```
 
 Consequently, if $`M_{\mathcal E}`$ satisfies a weak $`L(\log L)^\alpha`$ endpoint estimate, then $`\alpha\ge k-1`$.

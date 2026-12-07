@@ -121,6 +121,7 @@ We built the specification and proofs separately with Lean 4.36.0 and Mathlib v4
 | [Main theorems](MAIN-STATEMENTS.md) and [Supporting results](SUPPORTING-STATEMENTS.md) | Mathematical statements in prose and notation. The main guide presents related cases together. The supporting guide groups lemmas and additional results by topic. |
 | [Reading the Lean definitions](lean/Zygmund/Statements/DEFINITIONS.md) | Where to find the rectangle families, maximal operators and counting functions used in the theorems |
 | [Lean proof library](lean/Zygmund/) | Lean sources for the proofs of the main and supporting results, organized by mathematical subject |
+| [Verification guide](VERIFYING.md) | What was checked, how the proofs were compared with the independent specification, and where to find the verification records. |
 | [Reproduce the verification on Linux](verification/LINUX-SETUP.md) | We provide `zygmund-verify`, a Rust CLI that runs the release checks for you. [Source](verifier/) · [Download the Linux ARM64 executable](https://github.com/hjmartik/ZygmundConjecture/releases) |
 
 To use the main and supporting theorems in Lean, write [`import Zygmund`](lean/Zygmund.lean). The [illustrative examples](lean/ZygmundExamples.lean) have a separate import, `ZygmundExamples`.

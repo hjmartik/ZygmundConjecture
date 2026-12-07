@@ -92,7 +92,7 @@ with mixed signs <span class="math-inline">\((P_+,P_-)\)</span>. Then <span clas
 <p>In the standard dyadic grid in <span class="math-inline">\(m\ge2\)</span> parameters, the family <span class="math-inline">\(\mathcal V=\{I\in\mathcal{D} \colon |I|=1\}\)</span>
 is incomparable, realizes every mixed pattern and satisfies <span class="math-inline">\(\mathcal V\subset\mathcal Z_\Phi\)</span> for</p>
 <div class="math-display">\[\Phi(k_1,\ldots,k_{m-1})
-=\left\lfloor-\frac1{d_m}\sum_{i&lt;m}d_i k_i\right\rfloor .\]</div>
+=\left\lfloor-\frac1{d_m}\sum_{i \lt m}d_i k_i\right\rfloor .\]</div>
 <p>If <span class="math-inline">\(M_{\mathcal V}\)</span> satisfies the Lebesgue
 <a href="supporting-statements.html#topic-fixed-family-estimates">endpoint estimate (3.1)</a> with power <span class="math-inline">\(\alpha\)</span>, then <span class="math-inline">\(\alpha\ge m-1\)</span>.
 The same lower bound holds for <span class="math-inline">\(\mathcal R_\phi\)</span> with
@@ -247,7 +247,7 @@ Suppose that <span class="math-inline">\(V\)</span> has the following exclusions
 Then for every <span class="math-inline">\(\,\mathrm{d}\mu=\varrho\,\mathrm{d} x\)</span> with <span class="math-inline">\(\varrho\)</span> in rectangular
 <span class="math-inline">\(A_\infty\)</span>, the maximal operator satisfies</p>
 <div class="math-display">\[\|M_{\mathcal E,\mu}f\|_{L^p(\mu)}
-\le C_\mu(p')^k\|f\|_{L^p(\mu)},\qquad 1&lt;p&lt;\infty.\]</div>
+\le C_\mu(p')^k\|f\|_{L^p(\mu)},\qquad 1 \lt p \lt \infty.\]</div>
 <p><a href="source/lean/Zygmund/Specification/DyadicSideLengths.lean.html#L71">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/ProjectionExclusions.lean.html#L107">Proof</a></p>
 <p><a id="result-dyadic-soria"></a></p>
 <p><a id="corollary-endpoint-with-two-distinguished-coordinates"></a></p>
@@ -305,7 +305,7 @@ The two free sides force this power for Lebesgue measure.</p>
 <p><a id="lemma-exclusions-for-monomial-sides"></a></p>
 <h3 id="exclusions-for-monomial-sides">Exclusions for monomial sides</h3>
 <p>Let <span class="math-inline">\(1\le k&lt;m\)</span> and <span class="math-inline">\(a_{ji}\in\mathbb{R}\)</span> for <span class="math-inline">\(1\le i\le k&lt;j\le m\)</span>. Put</p>
-<div class="math-display">\[\Gamma=\bigl\{u\in\mathbb{R}^m\colon u_j=\textstyle\sum_{i=1}^k a_{ji}u_i,\quad k&lt;j\le m\bigr\}.\]</div>
+<div class="math-display">\[\Gamma=\bigl\{u\in\mathbb{R}^m\colon u_j=\textstyle\sum_{i=1}^k a_{ji}u_i,\quad k \lt j\le m\bigr\}.\]</div>
 <p><strong>(1)</strong> <span class="math-inline">\(\Gamma\)</span> excludes a pattern on every set of <span class="math-inline">\(k+1\)</span> coordinates.</p>
 <p><strong>(2)</strong> If <span class="math-inline">\(k\ge2\)</span>, <span class="math-inline">\(m=k+2\)</span> and all <span class="math-inline">\(a_{ji}\ge0\)</span>, then <span class="math-inline">\(\Gamma\)</span> satisfies
 the two exclusion hypotheses of the <a href="#result-soria-count">incomparable-vector count</a>

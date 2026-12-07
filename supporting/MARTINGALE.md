@@ -105,7 +105,7 @@ $`v>0`$ almost everywhere. Then
 \sum_{\substack{Q\in\mathcal{D}^i\\Q\subset I_0^i}}\int_Q
 \frac{|\Delta_Qu|^2}{\langle v\rangle_Q^{2-p}}
 \leq2^{d_i(2-p)}\frac{3-p}{p-1}\int_{I_0^i}\frac{|u|^2}{v^{2-p}},
-\qquad1<p\leq2. \tag{4.17}
+\qquad1 \lt p\leq2. \tag{4.17}
 ```
 
 [Lean statement](../lean/Zygmund/Specification/Projection.lean#L64) · [Proof](../lean/Zygmund/MaximalEstimates/ProductMaximalSquareFunctions.lean#L80)
@@ -126,7 +126,7 @@ Then for every nonempty $`A\subset\{1,\ldots,m\}`$ we have
 \leq2^{(2-p)\sum_{i\in A}d_i}
 \left(\frac{3-p}{p-1}\right)^{\#A}
 \int_{I_0}\frac{|u|^2}{v^{2-p}},
-\qquad1<p\leq2. \tag{4.20}
+\qquad1 \lt p\leq2. \tag{4.20}
 ```
 
 [Lean statement](../lean/Zygmund/Specification/Projection.lean#L76) · [Proof](../lean/Zygmund/MaximalEstimates/ProductMaximalSquareFunctions.lean#L110)
@@ -405,7 +405,7 @@ $`\mathcal G\subset\mathcal{D}_0`$ is weakly incomparable, then
 
 ```math
 \|M_{\mathcal G}f\|_p\leq C_{m,d}(p')^{m-1}\|f\|_p,
-\qquad1<p<\infty.
+\qquad1 \lt p \lt \infty.
 ```
 
 [Lean statement](../lean/Zygmund/Specification/Projection.lean#L207) · [Proof](../lean/Zygmund/Proofs/Maximal/MartingaleProjection.lean#L615)

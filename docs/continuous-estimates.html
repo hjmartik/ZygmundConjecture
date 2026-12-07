@@ -82,7 +82,7 @@ excluding prescribed patterns applies with the same power to
 Then for <span class="math-inline">\(\,\mathrm{d}\mu=\varrho\,\mathrm{d} x\)</span> with <span class="math-inline">\(\varrho\)</span> in rectangular
 <span class="math-inline">\(A_\infty\)</span>, the maximal operator satisfies</p>
 <div class="math-display">\[\|M_{\mathcal R(S),\mu}f\|_{L^p(\mu)}
-\le C_\mu(p')^k\|f\|_{L^p(\mu)},\qquad 1&lt;p&lt;\infty.\]</div>
+\le C_\mu(p')^k\|f\|_{L^p(\mu)},\qquad 1 \lt p \lt \infty.\]</div>
 <p><a href="source/lean/Zygmund/Specification/DependentSides.lean.html#L19">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/ProjectionExclusions.lean.html#L96">Proof</a></p>
 <p><a id="result-continuous-two-coordinates"></a></p>
 <p><a id="corollary-endpoint-with-two-distinguished-side-lengths"></a></p>
@@ -132,7 +132,7 @@ with <span class="math-inline">\(\alpha=k\)</span> and the strong estimate <a hr
 <p><a id="corollary-monomial-families-with-k-free-sides"></a></p>
 <h3 id="monomial-families-with-k-free-sides">Monomial families with <span class="math-inline">\(k\)</span> free sides</h3>
 <p>Fix <span class="math-inline">\(1\le k&lt;m\)</span>. For real exponents <span class="math-inline">\(a_{ji}\)</span>, <span class="math-inline">\(1\le i\le k&lt;j\le m\)</span>, put</p>
-<div class="math-display">\[S=\left\{s\in(0,\infty)^m \colon s_j=\prod_{i=1}^k s_i^{a_{ji}},\ k&lt;j\le m\right\}.\]</div>
+<div class="math-display">\[S=\left\{s\in(0,\infty)^m \colon s_j=\prod_{i=1}^k s_i^{a_{ji}},\ k \lt j\le m\right\}.\]</div>
 <p>Let <span class="math-inline">\(\,\mathrm{d}\mu=\varrho\,\mathrm{d} x\)</span> with <span class="math-inline">\(\varrho\)</span> in rectangular <span class="math-inline">\(A_\infty\)</span>.
 The following bounds are uniform in the exponents.</p>
 <p><strong>(1)</strong> For <span class="math-inline">\(1&lt;p&lt;\infty\)</span> the strong norm satisfies</p>
@@ -145,7 +145,7 @@ the endpoint estimate holds with <span class="math-inline">\(\alpha=k-1\)</span>
 <p><strong>(4)</strong> For integer exponents, the estimates in parts (1)–(3)
 also hold in each product grid for the family <span class="math-inline">\(\mathcal{D}_\Gamma\)</span> with</p>
 <div class="math-display">\[\Gamma=\bigl\{v\in\mathbb{Z}^m\colon v_j=\textstyle\sum_{i=1}^k a_{ji}v_i,\
-k&lt;j\le m\bigr\}.\]</div>
+k \lt j\le m\bigr\}.\]</div>
 <p>The strong bound in (1) is the upper bound in part (3) of <a href="main-statements.html#dependent-side-estimates">Several dependent sides</a>.</p>
 <p><a href="source/lean/Zygmund/Specification/DependentSides.lean.html#L113">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/MonomialBounds.lean.html#L283">Proof</a></p>
 <h4 id="two-five-side-families">Two five-side families</h4>
@@ -159,7 +159,7 @@ k&lt;j\le m\bigr\}.\]</div>
 <p>Let <span class="math-inline">\(1\le k&lt;m\)</span> and <span class="math-inline">\(\sigma\colon(2^\mathbb{Z})^k\to(2^\mathbb{Z})^{m-k}\)</span>.
 Let <span class="math-inline">\(\mathcal E\)</span> consist of all rectangles in <span class="math-inline">\(\mathcal{D}\)</span> with side lengths
 <span class="math-inline">\((s,\sigma(s))\)</span>, <span class="math-inline">\(s\in(2^\mathbb{Z})^k\)</span>. Then for Lebesgue measure</p>
-<div class="math-display">\[\|M_{\mathcal E}\|_{p\to p}\gtrsim(p')^k,\qquad 1&lt;p&lt;\infty.\]</div>
+<div class="math-display">\[\|M_{\mathcal E}\|_{p\to p}\gtrsim(p')^k,\qquad 1 \lt p \lt \infty.\]</div>
 <p>Consequently, if <span class="math-inline">\(M_{\mathcal E}\)</span> satisfies a weak <span class="math-inline">\(L(\log L)^\alpha\)</span> endpoint estimate, then <span class="math-inline">\(\alpha\ge k-1\)</span>.</p>
 <p>Both lower bounds also hold for the family of all rectangles
 with sides <span class="math-inline">\((s,\sigma(s))\)</span>, <span class="math-inline">\(s\in(2^\mathbb{Z})^k\)</span>, for any

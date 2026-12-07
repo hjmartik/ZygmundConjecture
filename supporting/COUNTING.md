@@ -140,7 +140,7 @@ is incomparable, realizes every mixed pattern and satisfies $`\mathcal V\subset\
 
 ```math
 \Phi(k_1,\ldots,k_{m-1})
-=\left\lfloor-\frac1{d_m}\sum_{i<m}d_i k_i\right\rfloor .
+=\left\lfloor-\frac1{d_m}\sum_{i \lt m}d_i k_i\right\rfloor .
 ```
 
 If $`M_{\mathcal V}`$ satisfies the Lebesgue
@@ -425,7 +425,7 @@ $`A_\infty`$, the maximal operator satisfies
 
 ```math
 \|M_{\mathcal E,\mu}f\|_{L^p(\mu)}
-\le C_\mu(p')^k\|f\|_{L^p(\mu)},\qquad 1<p<\infty.
+\le C_\mu(p')^k\|f\|_{L^p(\mu)},\qquad 1 \lt p \lt \infty.
 ```
 
 [Lean statement](../lean/Zygmund/Specification/DyadicSideLengths.lean#L71) · [Proof](../lean/Zygmund/Proofs/DependentSides/ProjectionExclusions.lean#L107)
@@ -529,7 +529,7 @@ The two free sides force this power for Lebesgue measure.
 Let $`1\le k<m`$ and $`a_{ji}\in\mathbb{R}`$ for $`1\le i\le k<j\le m`$. Put
 
 ```math
-\Gamma=\bigl\{u\in\mathbb{R}^m\colon u_j=\textstyle\sum_{i=1}^k a_{ji}u_i,\quad k<j\le m\bigr\}.
+\Gamma=\bigl\{u\in\mathbb{R}^m\colon u_j=\textstyle\sum_{i=1}^k a_{ji}u_i,\quad k \lt j\le m\bigr\}.
 ```
 
 **(1)** $`\Gamma`$ excludes a pattern on every set of $`k+1`$ coordinates.

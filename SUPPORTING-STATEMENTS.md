@@ -60,7 +60,7 @@ The endpoint and strong estimates are
 
 ```math
 \|M_{\mathcal E,\mu} f\|_{L^p(\mu)}
-\le C(p')^\beta\|f\|_{L^p(\mu)},\qquad 1<p<\infty . \tag{3.2}
+\le C(p')^\beta\|f\|_{L^p(\mu)},\qquad 1 \lt p \lt \infty . \tag{3.2}
 ```
 
 For every $`1/2`$-sparse $`\mathcal G\subset\mathcal E`$, we ask for the exponential overlap estimate
@@ -94,7 +94,7 @@ Then
 ```math
 \|M_{\mathcal E,\mu}f\|_{L^p(\mu)}
 \le C_\alpha A^{1/p}(p')^{\alpha+1}\|f\|_{L^p(\mu)},\qquad
-f\in L^p(\mu),\quad 1<p<\infty.
+f\in L^p(\mu),\quad 1 \lt p \lt \infty.
 ```
 
 [Lean statement](lean/Zygmund/Specification/FixedFamily.lean#L67) · [Proof](lean/Zygmund/Proofs/Maximal/FixedFamily.lean#L83)
@@ -284,7 +284,7 @@ Let $`m\ge1`$ and $`\mathcal G\subset\mathcal{D}`$. Suppose that for some $`\bet
 
 ```math
 \|M_{\mathcal G}f\|_p\leq C_0(p')^\beta\|f\|_p,
-\qquad 1<p\leq2.
+\qquad 1 \lt p\leq2.
 ```
 
 Then for every $`\,\mathrm{d}\mu=\varrho\,\mathrm{d} x`$ with $`\varrho\in A_\infty`$ we have
@@ -292,7 +292,7 @@ Then for every $`\,\mathrm{d}\mu=\varrho\,\mathrm{d} x`$ with $`\varrho\in A_\in
 ```math
 \|M_{\mathcal G,\mu}f\|_{L^p(\mu)}
 \lesssim_{\mu,C_0,\beta}(p')^\beta\|f\|_{L^p(\mu)},
-\qquad 1<p<\infty.
+\qquad 1 \lt p \lt \infty.
 ```
 
 [Lean statement](lean/Zygmund/Specification/WeaklyIncomparable.lean#L22) · [Proof](lean/Zygmund/Proofs/LabelCounting/FullGridBounds.lean#L116)
@@ -310,7 +310,7 @@ Then
 ```math
 \|M_{\mathcal G,\mu}f\|_{L^p(\mu)}
 \lesssim_\mu\|\varrho^{-1}M_{\mathcal G}(\varrho f)\|_{L^p(\mu)},
-\qquad 1<p<\infty.
+\qquad 1 \lt p \lt \infty.
 ```
 
 [Lean statement](lean/Zygmund/Specification/WeightedComparison.lean#L16) · [Proof](lean/Zygmund/Proofs/Maximal/MeasureComparison.lean#L27)
@@ -503,7 +503,7 @@ Let $`m\ge2`$, $`\mathcal E'\subset\mathcal{D}^1\times\cdots\times\mathcal{D}^{m
 $`\beta\ge0`$. Suppose that for some $`B<\infty`$ the Lebesgue maximal operator satisfies
 
 ```math
-\|M_{\mathcal E'}\|_{L^p\to L^p}\le B(p')^\beta,\qquad 1<p\le2 . \tag{4.49}
+\|M_{\mathcal E'}\|_{L^p\to L^p}\le B(p')^\beta,\qquad 1 \lt p\le2 . \tag{4.49}
 ```
 
 Then for every $`\,\mathrm{d}\mu=\varrho\,\mathrm{d} x`$ satisfying (4.42)
@@ -636,7 +636,7 @@ Let $`T\ge0`$ be an integer. For $`i=1,2,3`$, let
 
 ```math
 \mathbb{R}=\bigsqcup_{j=0}^{T}I^i_j,\qquad
-\sup I^i_j\le\inf I^i_{j+1}\quad(0\le j<T)
+\sup I^i_j\le\inf I^i_{j+1}\quad(0\le j \lt T)
 ```
 
 be a partition into intervals. Put
@@ -708,7 +708,7 @@ The same sequence works for every such $`c`$ and $`\xi`$.
 For Lebesgue measure and every nonempty translation-invariant family $`\mathcal E`$ of axis-parallel rectangles in $`\mathbb R^m`$, there is an integer $`0\le k\le m`$ for which
 
 ```math
-\|M_{\mathcal E}\|_{L^p\to L^p}\sim_{\mathcal E}(p')^k,\qquad 1<p<\infty.
+\|M_{\mathcal E}\|_{L^p\to L^p}\sim_{\mathcal E}(p')^k,\qquad 1 \lt p \lt \infty.
 ```
 
 The integer is determined by the side lengths. The constants in the comparison may depend on the family.
