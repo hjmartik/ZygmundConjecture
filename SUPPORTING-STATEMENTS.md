@@ -53,21 +53,23 @@ The endpoint and strong estimates are
 \mu(\{M_{\mathcal E,\mu}f>\lambda\})
 \le C\int_{\mathbb{R}^d}\frac{|f|}{\lambda}
 \left[\log\!\left(e+\frac{|f|}{\lambda}\right)\right]^\alpha\,\mathrm{d}\mu,
-\qquad \lambda>0, \tag{3.1}
+\qquad \lambda>0, \qquad\text{(1)}
 ```
 
 <a id="eq-family-strong"></a>
 
 ```math
 \|M_{\mathcal E,\mu} f\|_{L^p(\mu)}
-\le C(p')^\beta\|f\|_{L^p(\mu)},\qquad 1 \lt p \lt \infty . \tag{3.2}
+\le C(p')^\beta\|f\|_{L^p(\mu)},\qquad 1 \lt p \lt \infty . \qquad\text{(2)}
 ```
 
 For every $`1/2`$-sparse $`\mathcal G\subset\mathcal E`$, we ask for the exponential overlap estimate
 
+<a id="eq-family-overlap"></a>
+
 ```math
 \int_{\mathrm{sh}(\mathcal G)}\exp\!\left(c h_{\mathcal G}^{1/\gamma}\right)
-\,\mathrm{d}\mu\le C\mu(\mathrm{sh}(\mathcal G)). \tag{3.3}
+\,\mathrm{d}\mu\le C\mu(\mathrm{sh}(\mathcal G)). \qquad\text{(3)}
 ```
 
 Here $`\alpha,\beta\ge0`$ and $`\gamma>0`$.
@@ -75,9 +77,11 @@ For a class of families the constants are uniform over the class.
 
 The implications from sparse overlap to strong and endpoint estimates use the halo bound
 
+<a id="eq-family-halo"></a>
+
 ```math
 \mu(\{M_{\mathcal E,\mu}\mathbf{1}_U\ge1/2\})\le K\mu(U)
-\qquad\text{for every finite union }U\text{ of members of }\mathcal E. \tag{3.4}
+\qquad\text{for every finite union }U\text{ of members of }\mathcal E. \qquad\text{(4)}
 ```
 
 <a id="result-fixed-endpoint-strong"></a>
@@ -88,7 +92,7 @@ The implications from sparse overlap to strong and endpoint estimates use the ha
 
 Let $`\mu`$ be a locally finite Borel measure on $`\mathbb{R}^d`$.
 Suppose $`M_{\mathcal E,\mu}`$ satisfies the endpoint estimate
-(3.1) with power $`\alpha\ge0`$ and constant $`A`$.
+[(1)](#eq-family-endpoint) with power $`\alpha\ge0`$ and constant $`A`$.
 Then
 
 ```math
@@ -135,7 +139,7 @@ q^\gamma\mu(\Omega)^{1/q},\qquad q\ge1.
 
 Let $`\mu`$ be a locally finite Borel measure on $`\mathbb{R}^d`$.
 Suppose $`M_{\mathcal E,\mu}`$ satisfies the strong estimate
-(3.2) with power $`\beta\ge0`$ and constant $`B>0`$.
+[(2)](#eq-family-strong) with power $`\beta\ge0`$ and constant $`B>0`$.
 Then for every $`0<\eta\le1`$ and every $`\eta`$-sparse
 $`\mathcal G\subset\mathcal E`$ we have
 
@@ -175,7 +179,7 @@ Then $`\mathcal G`$ is $`1/2`$-sparse. For $`1\le n\le N`$ we have
 \subset\{M_{\mathcal E,\mu}\mathbf{1}_{U_n}\ge1/2\}.
 ```
 
-In particular, under (3.4),
+In particular, under [(4)](#eq-family-halo),
 $`\mu(\bigcup_{j\le n}I_j)\le K\mu(U_n)`$.
 
 [Lean statement](lean/Zygmund/Specification/FixedFamily.lean#L109) · [Proof](lean/Zygmund/Proofs/Maximal/FixedFamily.lean#L109)
@@ -203,7 +207,7 @@ subfamilies pass to $`\mathcal E`$.
 ### From sparse overlap to strong $`L^p`$
 
 Let $`\mu`$ be a locally finite Borel measure on $`\mathbb{R}^d`$ and assume
-(3.4) for $`\mathcal E`$ with constant $`K`$. Fix $`1<p<\infty`$.
+[(4)](#eq-family-halo) for $`\mathcal E`$ with constant $`K`$. Fix $`1<p<\infty`$.
 Suppose that, for some $`A>0`$, every finite $`1/2`$-sparse $`\mathcal G\subset\mathcal E`$ satisfies
 
 ```math
@@ -254,17 +258,17 @@ then
 ### From sparse overlap to the endpoint
 
 Let $`\mu`$ be a locally finite Borel measure on $`\mathbb{R}^d`$ and assume
-(3.4) for $`\mathcal E`$. Suppose that for some $`\gamma>0`$ every
-finite $`1/2`$-sparse $`\mathcal G\subset\mathcal E`$ satisfies (3.3)
+[(4)](#eq-family-halo) for $`\mathcal E`$. Suppose that for some $`\gamma>0`$ every
+finite $`1/2`$-sparse $`\mathcal G\subset\mathcal E`$ satisfies [(3)](#eq-family-overlap)
 with the same constants $`c,C>0`$. Then $`M_{\mathcal E,\mu}`$ satisfies
-(3.1) with $`\alpha=\gamma`$ and a constant depending
+[(1)](#eq-family-endpoint) with $`\alpha=\gamma`$ and a constant depending
 only on $`\gamma,c,C`$ and $`K`$.
 
 [Lean statement](lean/Zygmund/Specification/FixedFamily.lean#L167) · [Proof](lean/Zygmund/Proofs/Maximal/FixedFamily.lean#L203)
 
 ### The optimal powers for a fixed family
 
-Assume the halo bound (3.4). Let $`\alpha,\beta,\gamma`$ be the infima of the admissible powers in the endpoint estimate (3.1), the strong estimate (3.2) and the sparse overlap estimate (3.3), respectively. Whenever these infima are finite,
+Assume the halo bound [(4)](#eq-family-halo). Let $`\alpha,\beta,\gamma`$ be the infima of the admissible powers in the endpoint estimate [(1)](#eq-family-endpoint), the strong estimate [(2)](#eq-family-strong) and the sparse overlap estimate [(3)](#eq-family-overlap), respectively. Whenever these infima are finite,
 
 ```math
 \alpha\le\beta=\gamma\le\alpha+1.
@@ -404,7 +408,7 @@ $`\,\mathrm{d}\mu_t(x')=\varrho(x',t)\,\mathrm{d} x'`$. For some $`s>1`$, assume
 
 ```math
 A=\mathop{\mathrm{ess\,sup}}_{t\in\mathbb R^{d_j}}
-[\varrho(\cdot,t)]_{A_s(\mathbb R^{d-d_j})}<\infty. \tag{4.42}
+[\varrho(\cdot,t)]_{A_s(\mathbb R^{d-d_j})}<\infty. \qquad\text{(5)}
 ```
 
 Write $`\mathcal{D}'=\mathcal{D}^1\times\cdots\times\mathcal{D}^{m-1}`$ and, for $`I\in\mathcal{D}`$,
@@ -431,7 +435,7 @@ $`t\in\mathbb{R}^{d_m}`$, $`\mathcal G_t`$ is $`1/2`$-sparse and
 
 ```math
 \mathrm{sh}(\mathcal F_t)\subset
-\{M_{\mathcal{D}'}\mathbf{1}_{\mathrm{sh}(\mathcal G_t)}\ge\tfrac12\}. \tag{4.43}
+\{M_{\mathcal{D}'}\mathbf{1}_{\mathrm{sh}(\mathcal G_t)}\ge\tfrac12\}.
 ```
 
 [Lean statement](lean/Zygmund/Specification/Slicing.lean#L51) · [Proof](lean/Zygmund/Proofs/Maximal/SliceEndpoints.lean#L38)
@@ -443,7 +447,7 @@ $`t\in\mathbb{R}^{d_m}`$, $`\mathcal G_t`$ is $`1/2`$-sparse and
 ### Endpoint from overlap on the selected slices
 
 Let $`m\ge2`$, $`\mathcal E\subset\mathcal{D}`$, and suppose that $`\,\mathrm{d}\mu=\varrho\,\mathrm{d} x`$
-satisfies (4.42) with $`j=m`$. For each finite
+satisfies [(5)](#eq-slice-weight) with $`j=m`$. For each finite
 $`\mathcal F\subset\mathcal E`$, take the selection $`\mathcal G`$ given by
 the [ordered selection algorithm](#result-selection). For almost every $`t`$, its slice $`\mathcal G_t`$
 is $`\eta`$-sparse for $`\mu_t`$, where $`\eta=2^{-s}A^{-1}`$.
@@ -453,12 +457,12 @@ Suppose that for some $`B>0`$ and $`\beta\ge0`$, every such selection satisfies
 ```math
 \|h_{\mathcal G_t}\|_{L^q(\mu_t)}
 \le Bq^\beta\mu_t(\mathrm{sh}(\mathcal G_t))^{1/q},
-\qquad 2\le q<\infty, \tag{4.44}
+\qquad 2\le q<\infty,
 ```
 
 for almost every $`t`$. Then $`M_{\mathcal E,\mu}`$ satisfies
-(3.1) with $`\alpha=\beta`$ and constant depending
-only on $`m,d,s,B,\beta`$ and the essential supremum in (4.42).
+[(1)](#eq-family-endpoint) with $`\alpha=\beta`$ and constant depending
+only on $`m,d,s,B,\beta`$ and the essential supremum in [(5)](#eq-slice-weight).
 
 [Lean statement](lean/Zygmund/Specification/Slicing.lean#L87) · [Proof](lean/Zygmund/Proofs/Maximal/OrderedSliceSelection.lean#L340)
 
@@ -482,16 +486,16 @@ is weakly incomparable.
 
 ### Sparse overlap under the slice condition
 
-Let $`m\ge3`$ and suppose $`\mathcal E\subset\mathcal D`$ is weakly incomparable with signs $`(P_+,P_-)`$, where $`P_+=\{j\}`$ or $`P_-=\{j\}`$. Assume (4.42) on the slices $`x_j=t`$ and let $`\mathcal G\subset\mathcal E`$ be
+Let $`m\ge3`$ and suppose $`\mathcal E\subset\mathcal D`$ is weakly incomparable with signs $`(P_+,P_-)`$, where $`P_+=\{j\}`$ or $`P_-=\{j\}`$. Assume [(5)](#eq-slice-weight) on the slices $`x_j=t`$ and let $`\mathcal G\subset\mathcal E`$ be
 $`\eta`$-sparse with respect to $`\mu`$, $`0<\eta\le1`$. Then
 
 ```math
 \int_{\mathrm{sh}(\mathcal G)}
 \exp\!\left(c(\eta h_{\mathcal G})^{1/(m-1)}\right)\,\mathrm{d}\mu
-\leq C\mu(\mathrm{sh}(\mathcal G)), \tag{4.48}
+\leq C\mu(\mathrm{sh}(\mathcal G)),
 ```
 
-where $`c,C>0`$ depend only on $`m,d,s`$ and the essential supremum in (4.42).
+where $`c,C>0`$ depend only on $`m,d,s`$ and the essential supremum in [(5)](#eq-slice-weight).
 
 [Lean statement](lean/Zygmund/Specification/Slicing.lean#L129) · [Proof](lean/Zygmund/Proofs/Maximal/SliceEndpoints.lean#L109)
 
@@ -503,10 +507,10 @@ Let $`m\ge2`$, $`\mathcal E'\subset\mathcal{D}^1\times\cdots\times\mathcal{D}^{m
 $`\beta\ge0`$. Suppose that for some $`B<\infty`$ the Lebesgue maximal operator satisfies
 
 ```math
-\|M_{\mathcal E'}\|_{L^p\to L^p}\le B(p')^\beta,\qquad 1 \lt p\le2 . \tag{4.49}
+\|M_{\mathcal E'}\|_{L^p\to L^p}\le B(p')^\beta,\qquad 1 \lt p\le2 .
 ```
 
-Then for every $`\,\mathrm{d}\mu=\varrho\,\mathrm{d} x`$ satisfying (4.42)
+Then for every $`\,\mathrm{d}\mu=\varrho\,\mathrm{d} x`$ satisfying [(5)](#eq-slice-weight)
 with $`j=m`$, every $`f\in L^1_{\mathrm{loc}}(\mu)`$ and every $`\lambda>0`$ we have
 
 ```math
@@ -515,7 +519,7 @@ with $`j=m`$, every $`f\in L^1_{\mathrm{loc}}(\mu)`$ and every $`\lambda>0`$ we 
 \left[\log\!\left(e+\frac{|f|}{\lambda}\right)\right]^\beta\,\mathrm{d}\mu,
 ```
 
-where $`C`$ depends only on $`m,d,s,B,\beta`$ and the essential supremum in (4.42).
+where $`C`$ depends only on $`m,d,s,B,\beta`$ and the essential supremum in [(5)](#eq-slice-weight).
 
 [Lean statement](lean/Zygmund/Specification/Slicing.lean#L139) · [Proof](lean/Zygmund/Proofs/Maximal/SliceEndpoints.lean#L144)
 

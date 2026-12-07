@@ -108,8 +108,13 @@ for (const [source, destination] of pages) {
   let html = parser.parse(text);
   equations.forEach(({value, display}, i) => {
     const token = `RZMATH${i}END`;
-    if (display) html = html.replace(`<p>${token}</p>`, `<div class="math-display">\\[${escape(value.trim())}\\]</div>`);
-    else html = html.replaceAll(token, `<span class="math-inline">\\(${escape(value)}\\)</span>`);
+    if (display) {
+      // GitHub shows the trailing number as ordinary math. Pages aligns it at the margin.
+      const tex = value.trim().replace(/\\qquad\\text\{\(([1-9]\d*)\)\}$/, '\\tag{$1}');
+      html = html.replace(`<p>${token}</p>`, () => `<div class="math-display">\\[${escape(tex)}\\]</div>`);
+    } else {
+      html = html.replaceAll(token, `<span class="math-inline">\\(${escape(value)}\\)</span>`);
+    }
   });
   if (/RZMATH\d+END/.test(html)) throw Error('Unrendered math placeholder');
   const title = fs.readFileSync(path.join(root, source), 'utf8').match(/^# (.+)$/m)[1];

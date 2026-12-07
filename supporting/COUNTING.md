@@ -36,13 +36,13 @@ For $`0\le T\le L`$, the two counts satisfy
 ```math
 N_{\mathcal E}(L)\lesssim\left(\frac{1+L}{1+T}\right)^m N_{\mathcal E}(T),
 \qquad
-W_{\mathcal E}(L)\lesssim\left(\frac{1+L}{1+T}\right)^m W_{\mathcal E}(T). \tag{5.2}
+W_{\mathcal E}(L)\lesssim\left(\frac{1+L}{1+T}\right)^m W_{\mathcal E}(T).
 ```
 
 If $`\mathcal E'\subset\mathcal{D}^1\times\cdots\times\mathcal{D}^{m-1}`$, then
 
 ```math
-W_{\mathcal E'\times\mathcal{D}^m}(T)\le N_{\mathcal E'}(T). \tag{5.3}
+W_{\mathcal E'\times\mathcal{D}^m}(T)\le N_{\mathcal E'}(T).
 ```
 
 [LabelCountComparison](../lean/Zygmund/Specification/Counting.lean#L47) · [Proof](../lean/Zygmund/Proofs/SupportingCounts.lean#L33) · [LabelCountRescaling](../lean/Zygmund/Specification/Counting.lean#L56) · [Proof](../lean/Zygmund/Proofs/LabelCounting/BudgetRescaling.lean#L17) · [IndependentSideWidthCount](../lean/Zygmund/Specification/Counting.lean#L66) · [Proof](../lean/Zygmund/Proofs/LabelCounting/FullGridBounds.lean#L26)
@@ -144,7 +144,7 @@ is incomparable, realizes every mixed pattern and satisfies $`\mathcal V\subset\
 ```
 
 If $`M_{\mathcal V}`$ satisfies the Lebesgue
-[endpoint estimate (3.1)](../SUPPORTING-STATEMENTS.md#topic-fixed-family-estimates) with power $`\alpha`$, then $`\alpha\ge m-1`$.
+[endpoint estimate (1)](../SUPPORTING-STATEMENTS.md#eq-family-endpoint) with power $`\alpha`$, then $`\alpha\ge m-1`$.
 The same lower bound holds for $`\mathcal R_\phi`$ with
 $`\phi(s)=(\prod_{i<m}s_i^{d_i})^{-1/d_m}`$.
 
@@ -160,9 +160,11 @@ Let $`m\ge3`$, fix the signs $`(P_+,P_-)`$, and take $`\mu`$ to be Lebesgue meas
 
 For a measurable set $`E`$ and $`K\ge0`$, keep the rectangles on which $`E`$ has $`\mu`$-density at least $`2^{-K}`$, writing $`\mathcal G_K(E)=\{I\in\mathcal G\colon\mu(E\cap I)\ge2^{-K}\mu(I)\}`$. The small mutual overlap condition is
 
+<a id="eq-small-mutual-overlap"></a>
+
 ```math
 |I\cap\mathrm{sh}(\mathcal G\setminus\{I\})|\le\rho_\mu|I|
-\qquad(I\in\mathcal G). \tag{5.5}
+\qquad(I\in\mathcal G). \qquad\text{(1)}
 ```
 
 <a id="result-label-local-width"></a>
@@ -173,7 +175,7 @@ For a measurable set $`E`$ and $`K\ge0`$, keep the rectangles on which $`E`$ has
 
 Let $`\,\mathrm{d}\mu=\varrho\,\mathrm{d} x`$ with $`\varrho\in A_\infty`$.
 There exists $`0<\rho_\mu<1/2`$ such that if a finite
-$`\mathcal G\subset\mathcal E\subset\mathcal{D}`$ satisfies (5.5),
+$`\mathcal G\subset\mathcal E\subset\mathcal{D}`$ satisfies [(1)](#eq-small-mutual-overlap),
 then for every measurable $`E`$ of finite $`\mu`$-measure and every $`K\ge0`$ we have
 
 ```math
@@ -221,7 +223,7 @@ $`\mu`$-measure and every $`K\ge0`$ we have
 
 ```math
 \sum_{I\in\mathcal G_K(E)}\mu(E\cap I)
-\lesssim_\mu N_{\mathcal E}(C_m(K+1))\,\mu(E). \tag{5.8}
+\lesssim_\mu N_{\mathcal E}(C_m(K+1))\,\mu(E).
 ```
 
 The constant $`C_m`$ depends only on $`m`$.
@@ -265,7 +267,7 @@ Let $`\kappa=2\sqrt2/3<1`$. For every $`P\in\mathcal A`$ and integer $`n\ge1`$ w
 
 ```math
 \nu(\{y\in F\cap P\colon h_P(y)\ge n\})
-\le \kappa^{n-1}\sqrt{\nu(P)\nu(F\cap P)} . \tag{5.9}
+\le \kappa^{n-1}\sqrt{\nu(P)\nu(F\cap P)} .
 ```
 
 [Lean statement](../lean/Zygmund/Specification/DensityStops.lean#L121) · [Proof](../lean/Zygmund/Proofs/LabelCounting/StoppingLabels.lean#L80)
@@ -315,7 +317,7 @@ Then
 
 ```math
 \mu\Bigl(\bigcup_{J\in\mathcal J} B_Q(J)\Bigr)
-\le 4mB_\mu\left(\frac{|\mathrm{sh}(\mathcal J)|}{|Q|}\right)^{\delta/m}\mu(F). \tag{5.13}
+\le 4mB_\mu\left(\frac{|\mathrm{sh}(\mathcal J)|}{|Q|}\right)^{\delta/m}\mu(F).
 ```
 
 [Lean statement](../lean/Zygmund/Specification/DensityFibres.lean#L61) · [Proof](../lean/Zygmund/Proofs/LabelCounting/RectangularShadows.lean#L82)
@@ -335,7 +337,7 @@ Compress the labels on a finite chain of grid cubes to $`0,\ldots,n`$. There are
 
 Let $`m\ge3`$ and let $`\,\mathrm{d}\mu=\varrho\,\mathrm{d} x`$ with $`\varrho`$ in rectangular $`A_\infty`$.
 Suppose $`\mathcal G\subset\mathcal{D}`$ is weakly incomparable with mixed signs
-and satisfies the [small mutual overlap condition (5.5)](#local-overlap-and-stopping-cubes) with $`\rho_\mu`$ from
+and satisfies the [small mutual overlap condition (1)](#eq-small-mutual-overlap) with $`\rho_\mu`$ from
 the [local overlap bound](#result-label-local-width). Then
 
 ```math
@@ -356,7 +358,7 @@ For ordinary weak incomparability, the sparse overlap power $`1/(m-1)`$ remains 
 \le C|\mathrm{sh}(\mathcal G)|
 ```
 
-holds with uniform constants $`c,C>0`$ for every finite family $`\mathcal G`$ of volume-one standard dyadic rectangles satisfying (5.5) with threshold $`\rho`$, then $`\xi\le 1/(m-1)`$.
+holds with uniform constants $`c,C>0`$ for every finite family $`\mathcal G`$ of volume-one standard dyadic rectangles satisfying [(1)](#eq-small-mutual-overlap) with threshold $`\rho`$, then $`\xi\le 1/(m-1)`$.
 
 [Lean statement](../lean/Zygmund/Specification/CountingOverlap.lean#L137) · [Proof](../lean/Zygmund/Proofs/LabelCounting/FullGridBounds.lean#L104)
 

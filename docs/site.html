@@ -24,8 +24,8 @@ script from the jsDelivr CDN. The text and source pages remain readable without 
 No analytics, cookies or external fonts are added by the site itself.</p>
 <p>The HTML is generated from the Markdown documents and exact Lean source
 inventory. Displayed equations use GitHub&#39;s fenced <code>math</code> blocks; inline math
-uses dollar-and-backtick delimiters. The generator preserves the same TeX
-expressions for the website.</p>
+uses dollar-and-backtick delimiters. Equation references use the same numbers
+in both editions. The website places those numbers at the right margin.</p>
 <p>To rebuild the pages locally (optional), use Node.js 20+ and Marked 17.0.5:</p>
 <pre><code class="language-sh">npm install --prefix .tools/site --ignore-scripts --save-exact marked@17.0.5
 node tools/build-site.mjs --marked-module .tools/site/node_modules/marked/lib/marked.esm.js

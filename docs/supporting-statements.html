@@ -46,24 +46,26 @@ is weakly incomparable with these signs.</p>
 <div class="math-display">\[\mu(\{M_{\mathcal E,\mu}f&gt;\lambda\})
 \le C\int_{\mathbb{R}^d}\frac{|f|}{\lambda}
 \left[\log\!\left(e+\frac{|f|}{\lambda}\right)\right]^\alpha\,\mathrm{d}\mu,
-\qquad \lambda&gt;0, \tag{3.1}\]</div>
+\qquad \lambda&gt;0, \tag{1}\]</div>
 <p><a id="eq-family-strong"></a></p>
 <div class="math-display">\[\|M_{\mathcal E,\mu} f\|_{L^p(\mu)}
-\le C(p')^\beta\|f\|_{L^p(\mu)},\qquad 1 \lt p \lt \infty . \tag{3.2}\]</div>
+\le C(p')^\beta\|f\|_{L^p(\mu)},\qquad 1 \lt p \lt \infty . \tag{2}\]</div>
 <p>For every <span class="math-inline">\(1/2\)</span>-sparse <span class="math-inline">\(\mathcal G\subset\mathcal E\)</span>, we ask for the exponential overlap estimate</p>
+<p><a id="eq-family-overlap"></a></p>
 <div class="math-display">\[\int_{\mathrm{sh}(\mathcal G)}\exp\!\left(c h_{\mathcal G}^{1/\gamma}\right)
-\,\mathrm{d}\mu\le C\mu(\mathrm{sh}(\mathcal G)). \tag{3.3}\]</div>
+\,\mathrm{d}\mu\le C\mu(\mathrm{sh}(\mathcal G)). \tag{3}\]</div>
 <p>Here <span class="math-inline">\(\alpha,\beta\ge0\)</span> and <span class="math-inline">\(\gamma&gt;0\)</span>.
 For a class of families the constants are uniform over the class.</p>
 <p>The implications from sparse overlap to strong and endpoint estimates use the halo bound</p>
+<p><a id="eq-family-halo"></a></p>
 <div class="math-display">\[\mu(\{M_{\mathcal E,\mu}\mathbf{1}_U\ge1/2\})\le K\mu(U)
-\qquad\text{for every finite union }U\text{ of members of }\mathcal E. \tag{3.4}\]</div>
+\qquad\text{for every finite union }U\text{ of members of }\mathcal E. \tag{4}\]</div>
 <p><a id="result-fixed-endpoint-strong"></a></p>
 <p><a id="lemma-from-the-endpoint-to-strong-lp"></a></p>
 <h3 id="from-the-endpoint-to-strong-lp">From the endpoint to strong <span class="math-inline">\(L^p\)</span></h3>
 <p>Let <span class="math-inline">\(\mu\)</span> be a locally finite Borel measure on <span class="math-inline">\(\mathbb{R}^d\)</span>.
 Suppose <span class="math-inline">\(M_{\mathcal E,\mu}\)</span> satisfies the endpoint estimate
-(3.1) with power <span class="math-inline">\(\alpha\ge0\)</span> and constant <span class="math-inline">\(A\)</span>.
+<a href="#eq-family-endpoint">(1)</a> with power <span class="math-inline">\(\alpha\ge0\)</span> and constant <span class="math-inline">\(A\)</span>.
 Then</p>
 <div class="math-display">\[\|M_{\mathcal E,\mu}f\|_{L^p(\mu)}
 \le C_\alpha A^{1/p}(p')^{\alpha+1}\|f\|_{L^p(\mu)},\qquad
@@ -89,7 +91,7 @@ q^\gamma\mu(\Omega)^{1/q},\qquad q\ge1.\]</div>
 <h3 id="from-strong-lp-to-sparse-overlap">From strong <span class="math-inline">\(L^p\)</span> to sparse overlap</h3>
 <p>Let <span class="math-inline">\(\mu\)</span> be a locally finite Borel measure on <span class="math-inline">\(\mathbb{R}^d\)</span>.
 Suppose <span class="math-inline">\(M_{\mathcal E,\mu}\)</span> satisfies the strong estimate
-(3.2) with power <span class="math-inline">\(\beta\ge0\)</span> and constant <span class="math-inline">\(B&gt;0\)</span>.
+<a href="#eq-family-strong">(2)</a> with power <span class="math-inline">\(\beta\ge0\)</span> and constant <span class="math-inline">\(B&gt;0\)</span>.
 Then for every <span class="math-inline">\(0&lt;\eta\le1\)</span> and every <span class="math-inline">\(\eta\)</span>-sparse
 <span class="math-inline">\(\mathcal G\subset\mathcal E\)</span> we have</p>
 <div class="math-display">\[\|\eta h_{\mathcal G}\|_{L^q(\mu)}
@@ -109,7 +111,7 @@ start with <span class="math-inline">\(U_0=\varnothing\)</span> and choose <span
 <p>Then <span class="math-inline">\(\mathcal G\)</span> is <span class="math-inline">\(1/2\)</span>-sparse. For <span class="math-inline">\(1\le n\le N\)</span> we have</p>
 <div class="math-display">\[\bigcup_{\substack{j\le n\\\mu(I_j)&gt;0}}I_j
 \subset\{M_{\mathcal E,\mu}\mathbf{1}_{U_n}\ge1/2\}.\]</div>
-<p>In particular, under (3.4),
+<p>In particular, under <a href="#eq-family-halo">(4)</a>,
 <span class="math-inline">\(\mu(\bigcup_{j\le n}I_j)\le K\mu(U_n)\)</span>.</p>
 <p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L109">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L109">Proof</a></p>
 <p><a id="result-fixed-finite-reduction"></a></p>
@@ -127,7 +129,7 @@ subfamilies pass to <span class="math-inline">\(\mathcal E\)</span>.</p>
 <p><a id="proposition-from-sparse-overlap-to-strong-lp"></a></p>
 <h3 id="from-sparse-overlap-to-strong-lp">From sparse overlap to strong <span class="math-inline">\(L^p\)</span></h3>
 <p>Let <span class="math-inline">\(\mu\)</span> be a locally finite Borel measure on <span class="math-inline">\(\mathbb{R}^d\)</span> and assume
-(3.4) for <span class="math-inline">\(\mathcal E\)</span> with constant <span class="math-inline">\(K\)</span>. Fix <span class="math-inline">\(1&lt;p&lt;\infty\)</span>.
+<a href="#eq-family-halo">(4)</a> for <span class="math-inline">\(\mathcal E\)</span> with constant <span class="math-inline">\(K\)</span>. Fix <span class="math-inline">\(1&lt;p&lt;\infty\)</span>.
 Suppose that, for some <span class="math-inline">\(A&gt;0\)</span>, every finite <span class="math-inline">\(1/2\)</span>-sparse <span class="math-inline">\(\mathcal G\subset\mathcal E\)</span> satisfies</p>
 <div class="math-display">\[\|h_{\mathcal G}\|_{L^{2p'}(\mu)}\le A\mu(\mathrm{sh}(\mathcal G))^{1/(2p')} .\]</div>
 <p>Then</p>
@@ -153,14 +155,14 @@ If for some <span class="math-inline">\(c,C,\gamma&gt;0\)</span> we have</p>
 <p><a id="proposition-from-sparse-overlap-to-the-endpoint"></a></p>
 <h3 id="from-sparse-overlap-to-the-endpoint">From sparse overlap to the endpoint</h3>
 <p>Let <span class="math-inline">\(\mu\)</span> be a locally finite Borel measure on <span class="math-inline">\(\mathbb{R}^d\)</span> and assume
-(3.4) for <span class="math-inline">\(\mathcal E\)</span>. Suppose that for some <span class="math-inline">\(\gamma&gt;0\)</span> every
-finite <span class="math-inline">\(1/2\)</span>-sparse <span class="math-inline">\(\mathcal G\subset\mathcal E\)</span> satisfies (3.3)
+<a href="#eq-family-halo">(4)</a> for <span class="math-inline">\(\mathcal E\)</span>. Suppose that for some <span class="math-inline">\(\gamma&gt;0\)</span> every
+finite <span class="math-inline">\(1/2\)</span>-sparse <span class="math-inline">\(\mathcal G\subset\mathcal E\)</span> satisfies <a href="#eq-family-overlap">(3)</a>
 with the same constants <span class="math-inline">\(c,C&gt;0\)</span>. Then <span class="math-inline">\(M_{\mathcal E,\mu}\)</span> satisfies
-(3.1) with <span class="math-inline">\(\alpha=\gamma\)</span> and a constant depending
+<a href="#eq-family-endpoint">(1)</a> with <span class="math-inline">\(\alpha=\gamma\)</span> and a constant depending
 only on <span class="math-inline">\(\gamma,c,C\)</span> and <span class="math-inline">\(K\)</span>.</p>
 <p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L167">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L203">Proof</a></p>
 <h3 id="the-optimal-powers-for-a-fixed-family">The optimal powers for a fixed family</h3>
-<p>Assume the halo bound (3.4). Let <span class="math-inline">\(\alpha,\beta,\gamma\)</span> be the infima of the admissible powers in the endpoint estimate (3.1), the strong estimate (3.2) and the sparse overlap estimate (3.3), respectively. Whenever these infima are finite,</p>
+<p>Assume the halo bound <a href="#eq-family-halo">(4)</a>. Let <span class="math-inline">\(\alpha,\beta,\gamma\)</span> be the infima of the admissible powers in the endpoint estimate <a href="#eq-family-endpoint">(1)</a>, the strong estimate <a href="#eq-family-strong">(2)</a> and the sparse overlap estimate <a href="#eq-family-overlap">(3)</a>, respectively. Whenever these infima are finite,</p>
 <div class="math-display">\[\alpha\le\beta=\gamma\le\alpha+1.\]</div>
 <p><a href="source/lean/Zygmund/Specification/FixedFamily.lean.html#L175">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/FixedFamily.lean.html#L250">Proof</a></p>
 <h2 id="change-of-measure-for-dyadic-maximal-operators">Change of measure for dyadic maximal operators</h2>
@@ -265,7 +267,7 @@ Then</p>
 <span class="math-inline">\(\,\mathrm{d}\mu_t(x')=\varrho(x',t)\,\mathrm{d} x'\)</span>. For some <span class="math-inline">\(s&gt;1\)</span>, assume that the rectangular <span class="math-inline">\(A_s\)</span> characteristics of the complementary slices are essentially bounded:</p>
 <p><a id="eq-slice-weight"></a></p>
 <div class="math-display">\[A=\mathop{\mathrm{ess\,sup}}_{t\in\mathbb R^{d_j}}
-[\varrho(\cdot,t)]_{A_s(\mathbb R^{d-d_j})}&lt;\infty. \tag{4.42}\]</div>
+[\varrho(\cdot,t)]_{A_s(\mathbb R^{d-d_j})}&lt;\infty. \tag{5}\]</div>
 <p>Write <span class="math-inline">\(\mathcal{D}'=\mathcal{D}^1\times\cdots\times\mathcal{D}^{m-1}\)</span> and, for <span class="math-inline">\(I\in\mathcal{D}\)</span>,
 let <span class="math-inline">\(I'=I^1\times\cdots\times I^{m-1}\in\mathcal{D}'\)</span>.
 For <span class="math-inline">\(\mathcal F\subset\mathcal{D}\)</span> and <span class="math-inline">\(t\in\mathbb{R}^{d_m}\)</span>, define</p>
@@ -281,23 +283,23 @@ For <span class="math-inline">\(\mathcal F\subset\mathcal{D}\)</span> and <span 
 <span class="math-inline">\(1/2\)</span>-sparse <span class="math-inline">\(\mathcal G\subset\mathcal F\)</span> such that for each
 <span class="math-inline">\(t\in\mathbb{R}^{d_m}\)</span>, <span class="math-inline">\(\mathcal G_t\)</span> is <span class="math-inline">\(1/2\)</span>-sparse and</p>
 <div class="math-display">\[\mathrm{sh}(\mathcal F_t)\subset
-\{M_{\mathcal{D}'}\mathbf{1}_{\mathrm{sh}(\mathcal G_t)}\ge\tfrac12\}. \tag{4.43}\]</div>
+\{M_{\mathcal{D}'}\mathbf{1}_{\mathrm{sh}(\mathcal G_t)}\ge\tfrac12\}.\]</div>
 <p><a href="source/lean/Zygmund/Specification/Slicing.lean.html#L51">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/SliceEndpoints.lean.html#L38">Proof</a></p>
 <p><a id="result-selected-slice-endpoint"></a></p>
 <p><a id="lemma-endpoint-from-overlap-on-the-selected-slices"></a></p>
 <h3 id="endpoint-from-overlap-on-the-selected-slices">Endpoint from overlap on the selected slices</h3>
 <p>Let <span class="math-inline">\(m\ge2\)</span>, <span class="math-inline">\(\mathcal E\subset\mathcal{D}\)</span>, and suppose that <span class="math-inline">\(\,\mathrm{d}\mu=\varrho\,\mathrm{d} x\)</span>
-satisfies (4.42) with <span class="math-inline">\(j=m\)</span>. For each finite
+satisfies <a href="#eq-slice-weight">(5)</a> with <span class="math-inline">\(j=m\)</span>. For each finite
 <span class="math-inline">\(\mathcal F\subset\mathcal E\)</span>, take the selection <span class="math-inline">\(\mathcal G\)</span> given by
 the <a href="#result-selection">ordered selection algorithm</a>. For almost every <span class="math-inline">\(t\)</span>, its slice <span class="math-inline">\(\mathcal G_t\)</span>
 is <span class="math-inline">\(\eta\)</span>-sparse for <span class="math-inline">\(\mu_t\)</span>, where <span class="math-inline">\(\eta=2^{-s}A^{-1}\)</span>.</p>
 <p>Suppose that for some <span class="math-inline">\(B&gt;0\)</span> and <span class="math-inline">\(\beta\ge0\)</span>, every such selection satisfies</p>
 <div class="math-display">\[\|h_{\mathcal G_t}\|_{L^q(\mu_t)}
 \le Bq^\beta\mu_t(\mathrm{sh}(\mathcal G_t))^{1/q},
-\qquad 2\le q&lt;\infty, \tag{4.44}\]</div>
+\qquad 2\le q&lt;\infty,\]</div>
 <p>for almost every <span class="math-inline">\(t\)</span>. Then <span class="math-inline">\(M_{\mathcal E,\mu}\)</span> satisfies
-(3.1) with <span class="math-inline">\(\alpha=\beta\)</span> and constant depending
-only on <span class="math-inline">\(m,d,s,B,\beta\)</span> and the essential supremum in (4.42).</p>
+<a href="#eq-family-endpoint">(1)</a> with <span class="math-inline">\(\alpha=\beta\)</span> and constant depending
+only on <span class="math-inline">\(m,d,s,B,\beta\)</span> and the essential supremum in <a href="#eq-slice-weight">(5)</a>.</p>
 <p><a href="source/lean/Zygmund/Specification/Slicing.lean.html#L87">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/OrderedSliceSelection.lean.html#L340">Proof</a></p>
 <p><a id="result-rounded-slices"></a></p>
 <p><a id="lemma-weak-incomparability-of-slices"></a></p>
@@ -311,24 +313,24 @@ is weakly incomparable.</p>
 <a id="sparse-φ-zygmund-overlap-estimate"></a></p>
 <p><a id="corollary-sparse-overlap-under-the-slice-condition"></a></p>
 <h3 id="sparse-overlap-under-the-slice-condition">Sparse overlap under the slice condition</h3>
-<p>Let <span class="math-inline">\(m\ge3\)</span> and suppose <span class="math-inline">\(\mathcal E\subset\mathcal D\)</span> is weakly incomparable with signs <span class="math-inline">\((P_+,P_-)\)</span>, where <span class="math-inline">\(P_+=\{j\}\)</span> or <span class="math-inline">\(P_-=\{j\}\)</span>. Assume (4.42) on the slices <span class="math-inline">\(x_j=t\)</span> and let <span class="math-inline">\(\mathcal G\subset\mathcal E\)</span> be
+<p>Let <span class="math-inline">\(m\ge3\)</span> and suppose <span class="math-inline">\(\mathcal E\subset\mathcal D\)</span> is weakly incomparable with signs <span class="math-inline">\((P_+,P_-)\)</span>, where <span class="math-inline">\(P_+=\{j\}\)</span> or <span class="math-inline">\(P_-=\{j\}\)</span>. Assume <a href="#eq-slice-weight">(5)</a> on the slices <span class="math-inline">\(x_j=t\)</span> and let <span class="math-inline">\(\mathcal G\subset\mathcal E\)</span> be
 <span class="math-inline">\(\eta\)</span>-sparse with respect to <span class="math-inline">\(\mu\)</span>, <span class="math-inline">\(0&lt;\eta\le1\)</span>. Then</p>
 <div class="math-display">\[\int_{\mathrm{sh}(\mathcal G)}
 \exp\!\left(c(\eta h_{\mathcal G})^{1/(m-1)}\right)\,\mathrm{d}\mu
-\leq C\mu(\mathrm{sh}(\mathcal G)), \tag{4.48}\]</div>
-<p>where <span class="math-inline">\(c,C&gt;0\)</span> depend only on <span class="math-inline">\(m,d,s\)</span> and the essential supremum in (4.42).</p>
+\leq C\mu(\mathrm{sh}(\mathcal G)),\]</div>
+<p>where <span class="math-inline">\(c,C&gt;0\)</span> depend only on <span class="math-inline">\(m,d,s\)</span> and the essential supremum in <a href="#eq-slice-weight">(5)</a>.</p>
 <p><a href="source/lean/Zygmund/Specification/Slicing.lean.html#L129">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/SliceEndpoints.lean.html#L109">Proof</a></p>
 <p><a id="result-independent-factor"></a></p>
 <h3 id="adjoining-an-independent-side">Adjoining an independent side</h3>
 <p>Let <span class="math-inline">\(m\ge2\)</span>, <span class="math-inline">\(\mathcal E'\subset\mathcal{D}^1\times\cdots\times\mathcal{D}^{m-1}\)</span> and
 <span class="math-inline">\(\beta\ge0\)</span>. Suppose that for some <span class="math-inline">\(B&lt;\infty\)</span> the Lebesgue maximal operator satisfies</p>
-<div class="math-display">\[\|M_{\mathcal E'}\|_{L^p\to L^p}\le B(p')^\beta,\qquad 1 \lt p\le2 . \tag{4.49}\]</div>
-<p>Then for every <span class="math-inline">\(\,\mathrm{d}\mu=\varrho\,\mathrm{d} x\)</span> satisfying (4.42)
+<div class="math-display">\[\|M_{\mathcal E'}\|_{L^p\to L^p}\le B(p')^\beta,\qquad 1 \lt p\le2 .\]</div>
+<p>Then for every <span class="math-inline">\(\,\mathrm{d}\mu=\varrho\,\mathrm{d} x\)</span> satisfying <a href="#eq-slice-weight">(5)</a>
 with <span class="math-inline">\(j=m\)</span>, every <span class="math-inline">\(f\in L^1_{\mathrm{loc}}(\mu)\)</span> and every <span class="math-inline">\(\lambda&gt;0\)</span> we have</p>
 <div class="math-display">\[\mu(\{M_{\mathcal E'\times\mathcal{D}^m,\,\mu}f&gt;\lambda\})
 \le C\int_{\mathbb{R}^d}\frac{|f|}{\lambda}
 \left[\log\!\left(e+\frac{|f|}{\lambda}\right)\right]^\beta\,\mathrm{d}\mu,\]</div>
-<p>where <span class="math-inline">\(C\)</span> depends only on <span class="math-inline">\(m,d,s,B,\beta\)</span> and the essential supremum in (4.42).</p>
+<p>where <span class="math-inline">\(C\)</span> depends only on <span class="math-inline">\(m,d,s,B,\beta\)</span> and the essential supremum in <a href="#eq-slice-weight">(5)</a>.</p>
 <p><a href="source/lean/Zygmund/Specification/Slicing.lean.html#L139">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/SliceEndpoints.lean.html#L144">Proof</a></p>
 <p><a id="topic-counting-principle"></a>
 <a id="result-label-counts"></a>

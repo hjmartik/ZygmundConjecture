@@ -47,7 +47,7 @@ $`\tau_i\in\{0,1/3,2/3\}^{d_i}`$. In each grid define the
 
 ```math
 \mathcal E^\tau(S)=\bigl\{I\in\mathcal{D}_\tau \colon \ell(I^i)=2^{n(s_i)},\
-1\le i\le m,\text{ for some }(s_1,\ldots,s_m)\in S\bigr\}. \tag{7.1}
+1\le i\le m,\text{ for some }(s_1,\ldots,s_m)\in S\bigr\}.
 ```
 
 <a id="result-rounding-exclusions"></a>
@@ -69,15 +69,17 @@ $`\mathcal E^\tau(S)`$ excludes that pattern for every $`\tau`$.
 
 Let $`m\ge1`$ and $`S\subset(0,\infty)^m`$. Suppose that $`\mu`$ is a locally finite Borel measure, doubling on $`\mathcal R(S)`$ in the sense that
 
+<a id="eq-doubling"></a>
+
 ```math
-\mu(2R)\le C_{\mathrm{dbl}}\mu(R),\qquad R\in\mathcal R(S), \tag{7.2}
+\mu(2R)\le C_{\mathrm{dbl}}\mu(R),\qquad R\in\mathcal R(S), \qquad\text{(1)}
 ```
 
 where $`2R`$ is the concentric dilation by two. Then
 
 ```math
 M_{\mathcal R(S),\mu} f\le K\max_\tau M_{\mathcal E^\tau(S),\mu}f,
-\qquad K=K(d,C_{\mathrm{dbl}}). \tag{7.3}
+\qquad K=K(d,C_{\mathrm{dbl}}).
 ```
 
 Let $`\Theta\colon[0,\infty)\to[0,\infty)`$ be nondecreasing and doubling,
@@ -163,11 +165,11 @@ $`f\in L^1_{\mathrm{loc}}(\mu)`$ and $`\lambda>0`$ the maximal operator satisfie
 Fix integers $`m\ge3`$ and $`1\le k<m-1`$. Suppose $`S'\subset(0,\infty)^{m-1}`$
 excludes a pattern on every set of $`k+1`$ coordinates.
 Assume that $`\,\mathrm{d}\mu=\varrho\,\mathrm{d} x`$ satisfies the slice condition
-[(4.42)](../SUPPORTING-STATEMENTS.md#eq-slice-weight) with $`j=m`$ and the
-doubling condition (7.2) on
+[(5)](../SUPPORTING-STATEMENTS.md#eq-slice-weight) with $`j=m`$ and the
+doubling condition [(1)](#eq-doubling) on
 $`\mathcal R(S'\times(0,\infty))`$. Then $`M_{\mathcal R(S'\times(0,\infty)),\mu}`$ satisfies
 the weak $`L(\log L)^k(\mu)`$ endpoint estimate with a constant depending
-only on $`m,d,s,k`$, the essential supremum in [(4.42)](../SUPPORTING-STATEMENTS.md#eq-slice-weight) and the doubling constant.
+only on $`m,d,s,k`$, the essential supremum in [(5)](../SUPPORTING-STATEMENTS.md#eq-slice-weight) and the doubling constant.
 
 [Lean statement](../lean/Zygmund/Specification/DependentSides.lean#L39) · [Proof](../lean/Zygmund/Proofs/DependentSides/ContinuousTransfer.lean#L151)
 
@@ -197,11 +199,11 @@ $`\varrho`$ in rectangular $`A_\infty`$ on the corresponding product space.
 ```
 
 **(2)** For $`r=2`$, $`M_{\mathcal R(S),\mu}`$ satisfies the endpoint
-estimate [(3.1)](../SUPPORTING-STATEMENTS.md#eq-family-endpoint) with $`\alpha=k-\tfrac12`$.
+estimate [(1)](../SUPPORTING-STATEMENTS.md#eq-family-endpoint) with $`\alpha=k-\tfrac12`$.
 
 **(3)** For every $`r\ge1`$, the operator $`M_{\mathcal R(S\times(0,\infty)),\mu}`$
-obtained by adjoining an independent side satisfies [(3.1)](../SUPPORTING-STATEMENTS.md#eq-family-endpoint)
-with $`\alpha=k`$ and the strong estimate [(3.2)](../SUPPORTING-STATEMENTS.md#eq-family-strong) with $`\beta=k+1`$.
+obtained by adjoining an independent side satisfies [(1)](../SUPPORTING-STATEMENTS.md#eq-family-endpoint)
+with $`\alpha=k`$ and the strong estimate [(2)](../SUPPORTING-STATEMENTS.md#eq-family-strong) with $`\beta=k+1`$.
 
 The constants are independent of $`\phi`$ and the $`\chi_j`$. Taking $`k=r=2`$ gives the upper bounds in parts (1) and (2) of [Several dependent sides](../MAIN-STATEMENTS.md#dependent-side-estimates).
 
@@ -230,7 +232,7 @@ The following bounds are uniform in the exponents.
 ```
 
 **(2)** If $`k\ge2`$, $`m=k+2`$ and all $`a_{ji}\ge0`$, the endpoint
-estimate [(3.1)](../SUPPORTING-STATEMENTS.md#eq-family-endpoint) holds with $`\alpha=k-\tfrac12`$.
+estimate [(1)](../SUPPORTING-STATEMENTS.md#eq-family-endpoint) holds with $`\alpha=k-\tfrac12`$.
 
 **(3)** If $`k\ge2`$ and some $`i\le k`$ satisfies $`a_{ji}=0`$ for every $`j>k`$,
 the endpoint estimate holds with $`\alpha=k-1`$.

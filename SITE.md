@@ -18,8 +18,8 @@ No analytics, cookies or external fonts are added by the site itself.
 
 The HTML is generated from the Markdown documents and exact Lean source
 inventory. Displayed equations use GitHub's fenced `math` blocks; inline math
-uses dollar-and-backtick delimiters. The generator preserves the same TeX
-expressions for the website.
+uses dollar-and-backtick delimiters. Equation references use the same numbers
+in both editions. The website places those numbers at the right margin.
 
 To rebuild the pages locally (optional), use Node.js 20+ and Marked 17.0.5:
 

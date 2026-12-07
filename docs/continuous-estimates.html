@@ -38,7 +38,7 @@ from the lemma, where <span class="math-inline">\(\tau=(\tau_1,\ldots,\tau_m)\)<
 <span class="math-inline">\(\tau_i\in\{0,1/3,2/3\}^{d_i}\)</span>. In each grid define the
 <em>rounded family</em></p>
 <div class="math-display">\[\mathcal E^\tau(S)=\bigl\{I\in\mathcal{D}_\tau \colon \ell(I^i)=2^{n(s_i)},\
-1\le i\le m,\text{ for some }(s_1,\ldots,s_m)\in S\bigr\}. \tag{7.1}\]</div>
+1\le i\le m,\text{ for some }(s_1,\ldots,s_m)\in S\bigr\}.\]</div>
 <p><a id="result-rounding-exclusions"></a></p>
 <p><a id="lemma-rounding-preserves-exclusions"></a></p>
 <h3 id="rounding-preserves-exclusions">Rounding preserves exclusions</h3>
@@ -49,10 +49,11 @@ from the lemma, where <span class="math-inline">\(\tau=(\tau_1,\ldots,\tau_m)\)<
 <p><a id="proposition-transfer-of-dyadic-maximal-estimates"></a></p>
 <h3 id="transfer-of-dyadic-maximal-estimates">Transfer of dyadic maximal estimates</h3>
 <p>Let <span class="math-inline">\(m\ge1\)</span> and <span class="math-inline">\(S\subset(0,\infty)^m\)</span>. Suppose that <span class="math-inline">\(\mu\)</span> is a locally finite Borel measure, doubling on <span class="math-inline">\(\mathcal R(S)\)</span> in the sense that</p>
-<div class="math-display">\[\mu(2R)\le C_{\mathrm{dbl}}\mu(R),\qquad R\in\mathcal R(S), \tag{7.2}\]</div>
+<p><a id="eq-doubling"></a></p>
+<div class="math-display">\[\mu(2R)\le C_{\mathrm{dbl}}\mu(R),\qquad R\in\mathcal R(S), \tag{1}\]</div>
 <p>where <span class="math-inline">\(2R\)</span> is the concentric dilation by two. Then</p>
 <div class="math-display">\[M_{\mathcal R(S),\mu} f\le K\max_\tau M_{\mathcal E^\tau(S),\mu}f,
-\qquad K=K(d,C_{\mathrm{dbl}}). \tag{7.3}\]</div>
+\qquad K=K(d,C_{\mathrm{dbl}}).\]</div>
 <p>Let <span class="math-inline">\(\Theta\colon[0,\infty)\to[0,\infty)\)</span> be nondecreasing and doubling,
 with <span class="math-inline">\(\Theta(2t)\le D_\Theta\Theta(t)\)</span> for all <span class="math-inline">\(t&gt;0\)</span>. If every rounded family satisfies</p>
 <div class="math-display">\[\mu(\{M_{\mathcal E^\tau(S),\mu}f&gt;\lambda\})
@@ -102,11 +103,11 @@ with <span class="math-inline">\(\varrho\)</span> in rectangular <span class="ma
 <p>Fix integers <span class="math-inline">\(m\ge3\)</span> and <span class="math-inline">\(1\le k&lt;m-1\)</span>. Suppose <span class="math-inline">\(S'\subset(0,\infty)^{m-1}\)</span>
 excludes a pattern on every set of <span class="math-inline">\(k+1\)</span> coordinates.
 Assume that <span class="math-inline">\(\,\mathrm{d}\mu=\varrho\,\mathrm{d} x\)</span> satisfies the slice condition
-<a href="supporting-statements.html#eq-slice-weight">(4.42)</a> with <span class="math-inline">\(j=m\)</span> and the
-doubling condition (7.2) on
+<a href="supporting-statements.html#eq-slice-weight">(5)</a> with <span class="math-inline">\(j=m\)</span> and the
+doubling condition <a href="#eq-doubling">(1)</a> on
 <span class="math-inline">\(\mathcal R(S'\times(0,\infty))\)</span>. Then <span class="math-inline">\(M_{\mathcal R(S'\times(0,\infty)),\mu}\)</span> satisfies
 the weak <span class="math-inline">\(L(\log L)^k(\mu)\)</span> endpoint estimate with a constant depending
-only on <span class="math-inline">\(m,d,s,k\)</span>, the essential supremum in <a href="supporting-statements.html#eq-slice-weight">(4.42)</a> and the doubling constant.</p>
+only on <span class="math-inline">\(m,d,s,k\)</span>, the essential supremum in <a href="supporting-statements.html#eq-slice-weight">(5)</a> and the doubling constant.</p>
 <p><a href="source/lean/Zygmund/Specification/DependentSides.lean.html#L39">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/ContinuousTransfer.lean.html#L151">Proof</a></p>
 <p><a id="result-soria-independent"></a></p>
 <p><a id="corollary-k-free-sides-and-successive-monotone-dependence"></a></p>
@@ -122,10 +123,10 @@ In each estimate let <span class="math-inline">\(\,\mathrm{d}\mu=\varrho\,\mathr
 <div class="math-display">\[\|M_{\mathcal R(S),\mu}\|_{L^p(\mu)\to L^p(\mu)}
 \le C_\mu(p')^k .\]</div>
 <p><strong>(2)</strong> For <span class="math-inline">\(r=2\)</span>, <span class="math-inline">\(M_{\mathcal R(S),\mu}\)</span> satisfies the endpoint
-estimate <a href="supporting-statements.html#eq-family-endpoint">(3.1)</a> with <span class="math-inline">\(\alpha=k-\tfrac12\)</span>.</p>
+estimate <a href="supporting-statements.html#eq-family-endpoint">(1)</a> with <span class="math-inline">\(\alpha=k-\tfrac12\)</span>.</p>
 <p><strong>(3)</strong> For every <span class="math-inline">\(r\ge1\)</span>, the operator <span class="math-inline">\(M_{\mathcal R(S\times(0,\infty)),\mu}\)</span>
-obtained by adjoining an independent side satisfies <a href="supporting-statements.html#eq-family-endpoint">(3.1)</a>
-with <span class="math-inline">\(\alpha=k\)</span> and the strong estimate <a href="supporting-statements.html#eq-family-strong">(3.2)</a> with <span class="math-inline">\(\beta=k+1\)</span>.</p>
+obtained by adjoining an independent side satisfies <a href="supporting-statements.html#eq-family-endpoint">(1)</a>
+with <span class="math-inline">\(\alpha=k\)</span> and the strong estimate <a href="supporting-statements.html#eq-family-strong">(2)</a> with <span class="math-inline">\(\beta=k+1\)</span>.</p>
 <p>The constants are independent of <span class="math-inline">\(\phi\)</span> and the <span class="math-inline">\(\chi_j\)</span>. Taking <span class="math-inline">\(k=r=2\)</span> gives the upper bounds in parts (1) and (2) of <a href="main-statements.html#dependent-side-estimates">Several dependent sides</a>.</p>
 <p><a href="source/lean/Zygmund/Specification/DependentSides.lean.html#L83">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/SuccessiveSides.lean.html#L391">Proof</a></p>
 <p><a id="result-monomial-strong"></a></p>
@@ -139,7 +140,7 @@ The following bounds are uniform in the exponents.</p>
 <div class="math-display">\[\|M_{\mathcal R(S),\mu}\|_{L^p(\mu)\to L^p(\mu)}
 \lesssim_\mu(p')^k .\]</div>
 <p><strong>(2)</strong> If <span class="math-inline">\(k\ge2\)</span>, <span class="math-inline">\(m=k+2\)</span> and all <span class="math-inline">\(a_{ji}\ge0\)</span>, the endpoint
-estimate <a href="supporting-statements.html#eq-family-endpoint">(3.1)</a> holds with <span class="math-inline">\(\alpha=k-\tfrac12\)</span>.</p>
+estimate <a href="supporting-statements.html#eq-family-endpoint">(1)</a> holds with <span class="math-inline">\(\alpha=k-\tfrac12\)</span>.</p>
 <p><strong>(3)</strong> If <span class="math-inline">\(k\ge2\)</span> and some <span class="math-inline">\(i\le k\)</span> satisfies <span class="math-inline">\(a_{ji}=0\)</span> for every <span class="math-inline">\(j&gt;k\)</span>,
 the endpoint estimate holds with <span class="math-inline">\(\alpha=k-1\)</span>.</p>
 <p><strong>(4)</strong> For integer exponents, the estimates in parts (1)–(3)

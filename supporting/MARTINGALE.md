@@ -61,7 +61,7 @@ $`g=\sum_{I\in\mathcal H}\Delta_Ig`$ for a finite $`\mathcal H\subset\mathcal{D}
 
 ```math
 \|\mathcal M_{\mathcal{D}}g\|_p\leq C_d\|S_{\mathcal{D}}g\|_p,
-\qquad 1\leq p\leq\tfrac32, \tag{4.11}
+\qquad 1\leq p\leq\tfrac32,
 ```
 
 where $`C_d=2^{6d+10}`$ is independent of $`p`$, $`m`$ and $`\mathcal H`$.
@@ -86,7 +86,7 @@ Then
 -\frac{2ah}{b^{2-p}}+\frac{(2-p)a^2\eta}{b^{3-p}} \\
 & \qquad\geq\frac{p-1}{3-p}
 \frac{h^2}{\max\{b,b+\eta\}^{2-p}}.
-\end{aligned} \tag{4.16}
+\end{aligned}
 ```
 
 [Lean statement](../lean/Zygmund/Specification/Projection.lean#L53) · [Proof](../lean/Zygmund/Proofs/ScalarAndDistinctLabelEstimates.lean#L18)
@@ -105,7 +105,7 @@ $`v>0`$ almost everywhere. Then
 \sum_{\substack{Q\in\mathcal{D}^i\\Q\subset I_0^i}}\int_Q
 \frac{|\Delta_Qu|^2}{\langle v\rangle_Q^{2-p}}
 \leq2^{d_i(2-p)}\frac{3-p}{p-1}\int_{I_0^i}\frac{|u|^2}{v^{2-p}},
-\qquad1 \lt p\leq2. \tag{4.17}
+\qquad1 \lt p\leq2.
 ```
 
 [Lean statement](../lean/Zygmund/Specification/Projection.lean#L64) · [Proof](../lean/Zygmund/MaximalEstimates/ProductMaximalSquareFunctions.lean#L80)
@@ -126,7 +126,7 @@ Then for every nonempty $`A\subset\{1,\ldots,m\}`$ we have
 \leq2^{(2-p)\sum_{i\in A}d_i}
 \left(\frac{3-p}{p-1}\right)^{\#A}
 \int_{I_0}\frac{|u|^2}{v^{2-p}},
-\qquad1 \lt p\leq2. \tag{4.20}
+\qquad1 \lt p\leq2.
 ```
 
 [Lean statement](../lean/Zygmund/Specification/Projection.lean#L76) · [Proof](../lean/Zygmund/MaximalEstimates/ProductMaximalSquareFunctions.lean#L110)
@@ -177,7 +177,7 @@ L\subset I\text{ for some }I\in\mathcal G}}
 \Delta_Lf
 =f-\sum_{\substack{L\in\mathcal{D}_0^\circ\\
 L\subset I\text{ for some }I\in\mathcal G}}
-\Delta_Lf. \tag{4.21}
+\Delta_Lf.
 ```
 
 [Lean statement](../lean/Zygmund/Specification/Projection.lean#L107) · [Proof](../lean/Zygmund/Proofs/Maximal/MartingaleProjection.lean#L255)
@@ -232,7 +232,7 @@ acting in coordinate $`j`$.
 Fix $`1\le j\le m`$. For every $`K^{A_j}\in\mathcal{D}_0^{A_j}`$ we have
 
 ```math
-\Delta_{K^{A_j}}F_{\mathcal G}=X_{K^{A_j}}\Delta_{K^{A_j}}f. \tag{4.24}
+\Delta_{K^{A_j}}F_{\mathcal G}=X_{K^{A_j}}\Delta_{K^{A_j}}f.
 ```
 
 [Lean statement](../lean/Zygmund/Specification/Projection.lean#L122) · [Proof](../lean/Zygmund/Proofs/Maximal/MartingaleProjection.lean#L288)
@@ -281,7 +281,7 @@ $`I\in\mathcal G`$.
 Let $`R\in\mathcal B`$ and $`I\in\mathcal G`$. Then
 
 ```math
-R\subset I\quad\Longrightarrow\quad R^i=I^i\text{ for some }i. \tag{4.29}
+R\subset I\quad\Longrightarrow\quad R^i=I^i\text{ for some }i.
 ```
 
 [Lean statement](../lean/Zygmund/Specification/Projection.lean#L145) · [Proof](../lean/Zygmund/Proofs/Maximal/MartingaleProjection.lean#L338)
@@ -299,14 +299,14 @@ For every $`R\in\widehat{\mathcal G}`$, the projected average on $`R`$ satisfies
 E_RF_{\mathcal G}(x)
 =\sum_{B\subsetneq\{1,\ldots,m\}}
 (-1)^{m+1+\#B}\Bigl(\prod_{i\in B}E_{R^i}\Bigr)F_{\mathcal G}(x),
-\qquad x\in R. \tag{4.30}
+\qquad x\in R.
 ```
 
 Moreover, if $`R\in\mathcal{D}_0`$ and no $`I\in\mathcal G`$ satisfies
 $`R^i\subsetneq I^i`$ for every $`i`$, then
 
 ```math
-E_RF_{\mathcal G}=E_Rf . \tag{4.31}
+E_RF_{\mathcal G}=E_Rf .
 ```
 
 This applies to every $`R\in\mathcal B`$.
@@ -338,7 +338,7 @@ For $`1<p\leq3/2`$ we have
 
 ```math
 \|\mathcal M_{\widehat{\mathcal G}}F\|_p
-\leq C_{m,d}(p')^{m-2}\|f\|_p+C_{m,d}\|WF\|_p. \tag{4.34}
+\leq C_{m,d}(p')^{m-2}\|f\|_p+C_{m,d}\|WF\|_p.
 ```
 
 The constant depends only on $`m`$ and $`d`$.
@@ -356,7 +356,7 @@ For $`1<p\leq2`$, the square function $`WF`$ satisfies
 
 ```math
 \int_{I_0}\frac{(WF)^2}{(M_{\mathcal B}f)^{2-p}}
-\leq C_{m,d}(p')^{m-1}\|f\|_p^p. \tag{4.36}
+\leq C_{m,d}(p')^{m-1}\|f\|_p^p.
 ```
 
 The constant depends only on $`m`$ and $`d`$.
@@ -387,7 +387,7 @@ For $`1<p\leq\tfrac32`$ we have
 If $`\mathcal G`$ is weakly incomparable, then
 
 ```math
-E_Rf=E_RF_{\mathcal G},\qquad R\in\mathcal G. \tag{4.41}
+E_Rf=E_RF_{\mathcal G},\qquad R\in\mathcal G.
 ```
 
 [Lean statement](../lean/Zygmund/Specification/Projection.lean#L162) · [Proof](../lean/Zygmund/Proofs/Maximal/MartingaleProjection.lean#L480)

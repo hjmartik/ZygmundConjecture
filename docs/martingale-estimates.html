@@ -52,7 +52,7 @@ average.</p>
 <p>Let <span class="math-inline">\(m\ge1\)</span> and <span class="math-inline">\(g\in L^1_{\mathrm{loc}}(\mathbb{R}^d)\)</span>. Suppose that
 <span class="math-inline">\(g=\sum_{I\in\mathcal H}\Delta_Ig\)</span> for a finite <span class="math-inline">\(\mathcal H\subset\mathcal{D}\)</span>. Then</p>
 <div class="math-display">\[\|\mathcal M_{\mathcal{D}}g\|_p\leq C_d\|S_{\mathcal{D}}g\|_p,
-\qquad 1\leq p\leq\tfrac32, \tag{4.11}\]</div>
+\qquad 1\leq p\leq\tfrac32,\]</div>
 <p>where <span class="math-inline">\(C_d=2^{6d+10}\)</span> is independent of <span class="math-inline">\(p\)</span>, <span class="math-inline">\(m\)</span> and <span class="math-inline">\(\mathcal H\)</span>.</p>
 <p><a href="source/lean/Zygmund/Specification/Projection.lean.html#L41">Lean statement</a> · <a href="source/lean/Zygmund/MaximalEstimates/ProductMaximalSquareFunctions.lean.html#L71">Proof</a></p>
 <p><a id="result-scalar-estimate"></a>
@@ -67,7 +67,7 @@ Then</p>
 -\frac{2ah}{b^{2-p}}+\frac{(2-p)a^2\eta}{b^{3-p}} \\
 &amp; \qquad\geq\frac{p-1}{3-p}
 \frac{h^2}{\max\{b,b+\eta\}^{2-p}}.
-\end{aligned} \tag{4.16}\]</div>
+\end{aligned}\]</div>
 <p><a href="source/lean/Zygmund/Specification/Projection.lean.html#L53">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/ScalarAndDistinctLabelEstimates.lean.html#L18">Proof</a></p>
 <p><a id="result-weighted-square"></a>
 <a id="one-coordinate-weighted-square-function-estimate"></a></p>
@@ -78,7 +78,7 @@ Then</p>
 <div class="math-display">\[\sum_{\substack{Q\in\mathcal{D}^i\\Q\subset I_0^i}}\int_Q
 \frac{|\Delta_Qu|^2}{\langle v\rangle_Q^{2-p}}
 \leq2^{d_i(2-p)}\frac{3-p}{p-1}\int_{I_0^i}\frac{|u|^2}{v^{2-p}},
-\qquad1 \lt p\leq2. \tag{4.17}\]</div>
+\qquad1 \lt p\leq2.\]</div>
 <p><a href="source/lean/Zygmund/Specification/Projection.lean.html#L64">Lean statement</a> · <a href="source/lean/Zygmund/MaximalEstimates/ProductMaximalSquareFunctions.lean.html#L80">Proof</a></p>
 <p><a id="result-product-square"></a>
 <a id="product-weighted-square-function-estimate"></a></p>
@@ -91,7 +91,7 @@ Then for every nonempty <span class="math-inline">\(A\subset\{1,\ldots,m\}\)</sp
 \leq2^{(2-p)\sum_{i\in A}d_i}
 \left(\frac{3-p}{p-1}\right)^{\#A}
 \int_{I_0}\frac{|u|^2}{v^{2-p}},
-\qquad1 \lt p\leq2. \tag{4.20}\]</div>
+\qquad1 \lt p\leq2.\]</div>
 <p><a href="source/lean/Zygmund/Specification/Projection.lean.html#L76">Lean statement</a> · <a href="source/lean/Zygmund/MaximalEstimates/ProductMaximalSquareFunctions.lean.html#L110">Proof</a></p>
 <h2 id="cross-coordinate-averaging-and-the-projection">Cross-coordinate averaging and the projection</h2>
 <p><a id="projection-identities-and-estimates"></a></p>
@@ -124,7 +124,7 @@ L\subset I\text{ for some }I\in\mathcal G}}
 \Delta_Lf
 =f-\sum_{\substack{L\in\mathcal{D}_0^\circ\\
 L\subset I\text{ for some }I\in\mathcal G}}
-\Delta_Lf. \tag{4.21}\]</div>
+\Delta_Lf.\]</div>
 <p><a href="source/lean/Zygmund/Specification/Projection.lean.html#L107">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/MartingaleProjection.lean.html#L255">Proof</a></p>
 <p><a id="result-lower-coordinate-averages"></a>
 <a id="averages-in-fewer-coordinates"></a></p>
@@ -152,7 +152,7 @@ For <span class="math-inline">\(K^{A_j}\in\mathcal D_0^{A_j}\)</span>, set</p>
 <p><a id="lemma-differences-of-the-projected-function"></a></p>
 <h3 id="differences-of-the-projected-function">Differences of the projected function</h3>
 <p>Fix <span class="math-inline">\(1\le j\le m\)</span>. For every <span class="math-inline">\(K^{A_j}\in\mathcal{D}_0^{A_j}\)</span> we have</p>
-<div class="math-display">\[\Delta_{K^{A_j}}F_{\mathcal G}=X_{K^{A_j}}\Delta_{K^{A_j}}f. \tag{4.24}\]</div>
+<div class="math-display">\[\Delta_{K^{A_j}}F_{\mathcal G}=X_{K^{A_j}}\Delta_{K^{A_j}}f.\]</div>
 <p><a href="source/lean/Zygmund/Specification/Projection.lean.html#L122">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/MartingaleProjection.lean.html#L288">Proof</a></p>
 <p><a id="result-averaging-rectangles"></a>
 <a id="averaging-rectangles"></a></p>
@@ -179,7 +179,7 @@ For <span class="math-inline">\(K^{A_j}\in\mathcal D_0^{A_j}\)</span>, set</p>
 <p><a id="lemma-geometry-of-the-enlarged-family"></a></p>
 <h3 id="geometry-of-the-enlarged-family">Geometry of the enlarged family</h3>
 <p>Let <span class="math-inline">\(R\in\mathcal B\)</span> and <span class="math-inline">\(I\in\mathcal G\)</span>. Then</p>
-<div class="math-display">\[R\subset I\quad\Longrightarrow\quad R^i=I^i\text{ for some }i. \tag{4.29}\]</div>
+<div class="math-display">\[R\subset I\quad\Longrightarrow\quad R^i=I^i\text{ for some }i.\]</div>
 <p><a href="source/lean/Zygmund/Specification/Projection.lean.html#L145">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/MartingaleProjection.lean.html#L338">Proof</a></p>
 <p><a id="result-representation"></a>
 <a id="representation-of-the-averages"></a></p>
@@ -189,10 +189,10 @@ For <span class="math-inline">\(K^{A_j}\in\mathcal D_0^{A_j}\)</span>, set</p>
 <div class="math-display">\[E_RF_{\mathcal G}(x)
 =\sum_{B\subsetneq\{1,\ldots,m\}}
 (-1)^{m+1+\#B}\Bigl(\prod_{i\in B}E_{R^i}\Bigr)F_{\mathcal G}(x),
-\qquad x\in R. \tag{4.30}\]</div>
+\qquad x\in R.\]</div>
 <p>Moreover, if <span class="math-inline">\(R\in\mathcal{D}_0\)</span> and no <span class="math-inline">\(I\in\mathcal G\)</span> satisfies
 <span class="math-inline">\(R^i\subsetneq I^i\)</span> for every <span class="math-inline">\(i\)</span>, then</p>
-<div class="math-display">\[E_RF_{\mathcal G}=E_Rf . \tag{4.31}\]</div>
+<div class="math-display">\[E_RF_{\mathcal G}=E_Rf .\]</div>
 <p>This applies to every <span class="math-inline">\(R\in\mathcal B\)</span>.</p>
 <p><a href="source/lean/Zygmund/Specification/Projection.lean.html#L152">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/MartingaleProjection.lean.html#L345">Proof</a></p>
 <h2 id="estimates-for-the-projected-function">Estimates for the projected function</h2>
@@ -208,7 +208,7 @@ WF=\left(\sum_{j=1}^m(S_{A_j}F)^2\right)^{1/2}.\]</div>
 <h3 id="reduction-to-square-functions">Reduction to square functions</h3>
 <p>For <span class="math-inline">\(1&lt;p\leq3/2\)</span> we have</p>
 <div class="math-display">\[\|\mathcal M_{\widehat{\mathcal G}}F\|_p
-\leq C_{m,d}(p')^{m-2}\|f\|_p+C_{m,d}\|WF\|_p. \tag{4.34}\]</div>
+\leq C_{m,d}(p')^{m-2}\|f\|_p+C_{m,d}\|WF\|_p.\]</div>
 <p>The constant depends only on <span class="math-inline">\(m\)</span> and <span class="math-inline">\(d\)</span>.</p>
 <p><a href="source/lean/Zygmund/Specification/Projection.lean.html#L177">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/MartingaleProjection.lean.html#L498">Proof</a></p>
 <p><a id="result-projected-square"></a>
@@ -217,7 +217,7 @@ WF=\left(\sum_{j=1}^m(S_{A_j}F)^2\right)^{1/2}.\]</div>
 <h3 id="a-square-function-estimate-for-the-projected-function">A square-function estimate for the projected function</h3>
 <p>For <span class="math-inline">\(1&lt;p\leq2\)</span>, the square function <span class="math-inline">\(WF\)</span> satisfies</p>
 <div class="math-display">\[\int_{I_0}\frac{(WF)^2}{(M_{\mathcal B}f)^{2-p}}
-\leq C_{m,d}(p')^{m-1}\|f\|_p^p. \tag{4.36}\]</div>
+\leq C_{m,d}(p')^{m-1}\|f\|_p^p.\]</div>
 <p>The constant depends only on <span class="math-inline">\(m\)</span> and <span class="math-inline">\(d\)</span>.</p>
 <p><a href="source/lean/Zygmund/Specification/Projection.lean.html#L189">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/MartingaleProjection.lean.html#L511">Proof</a></p>
 <p><a id="result-projected-maximal"></a></p>
@@ -231,7 +231,7 @@ WF=\left(\sum_{j=1}^m(S_{A_j}F)^2\right)^{1/2}.\]</div>
 <p><a id="lemma-preserved-averages"></a></p>
 <h3 id="preserved-averages">Preserved averages</h3>
 <p>If <span class="math-inline">\(\mathcal G\)</span> is weakly incomparable, then</p>
-<div class="math-display">\[E_Rf=E_RF_{\mathcal G},\qquad R\in\mathcal G. \tag{4.41}\]</div>
+<div class="math-display">\[E_Rf=E_RF_{\mathcal G},\qquad R\in\mathcal G.\]</div>
 <p><a href="source/lean/Zygmund/Specification/Projection.lean.html#L162">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Maximal/MartingaleProjection.lean.html#L480">Proof</a></p>
 <p><a id="result-represented-bound"></a></p>
 <p><a id="corollary-finite-maximal-estimate"></a></p>

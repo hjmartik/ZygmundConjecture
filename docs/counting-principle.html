@@ -34,9 +34,9 @@
 <p>For <span class="math-inline">\(0\le T\le L\)</span>, the two counts satisfy</p>
 <div class="math-display">\[N_{\mathcal E}(L)\lesssim\left(\frac{1+L}{1+T}\right)^m N_{\mathcal E}(T),
 \qquad
-W_{\mathcal E}(L)\lesssim\left(\frac{1+L}{1+T}\right)^m W_{\mathcal E}(T). \tag{5.2}\]</div>
+W_{\mathcal E}(L)\lesssim\left(\frac{1+L}{1+T}\right)^m W_{\mathcal E}(T).\]</div>
 <p>If <span class="math-inline">\(\mathcal E'\subset\mathcal{D}^1\times\cdots\times\mathcal{D}^{m-1}\)</span>, then</p>
-<div class="math-display">\[W_{\mathcal E'\times\mathcal{D}^m}(T)\le N_{\mathcal E'}(T). \tag{5.3}\]</div>
+<div class="math-display">\[W_{\mathcal E'\times\mathcal{D}^m}(T)\le N_{\mathcal E'}(T).\]</div>
 <p><a href="source/lean/Zygmund/Specification/Counting.lean.html#L47">LabelCountComparison</a> · <a href="source/lean/Zygmund/Proofs/SupportingCounts.lean.html#L33">Proof</a> · <a href="source/lean/Zygmund/Specification/Counting.lean.html#L56">LabelCountRescaling</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/BudgetRescaling.lean.html#L17">Proof</a> · <a href="source/lean/Zygmund/Specification/Counting.lean.html#L66">IndependentSideWidthCount</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/FullGridBounds.lean.html#L26">Proof</a></p>
 <p><a id="result-uniform-exclusion-counts"></a></p>
 <p><a id="lemma-uniform-counts-under-pattern-exclusions"></a></p>
@@ -94,7 +94,7 @@ is incomparable, realizes every mixed pattern and satisfies <span class="math-in
 <div class="math-display">\[\Phi(k_1,\ldots,k_{m-1})
 =\left\lfloor-\frac1{d_m}\sum_{i \lt m}d_i k_i\right\rfloor .\]</div>
 <p>If <span class="math-inline">\(M_{\mathcal V}\)</span> satisfies the Lebesgue
-<a href="supporting-statements.html#topic-fixed-family-estimates">endpoint estimate (3.1)</a> with power <span class="math-inline">\(\alpha\)</span>, then <span class="math-inline">\(\alpha\ge m-1\)</span>.
+<a href="supporting-statements.html#eq-family-endpoint">endpoint estimate (1)</a> with power <span class="math-inline">\(\alpha\)</span>, then <span class="math-inline">\(\alpha\ge m-1\)</span>.
 The same lower bound holds for <span class="math-inline">\(\mathcal R_\phi\)</span> with
 <span class="math-inline">\(\phi(s)=(\prod_{i&lt;m}s_i^{d_i})^{-1/d_m}\)</span>.</p>
 <p><a href="source/lean/Zygmund/Specification/SignedDyadic.lean.html#L68">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/Geometry/SignedEstimates.lean.html#L126">Proof</a></p>
@@ -103,14 +103,15 @@ The same lower bound holds for <span class="math-inline">\(\mathcal R_\phi\)</sp
 <p><a href="source/lean/Zygmund/Specification/SignedDyadic.lean.html#L86">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/DependentSides/FreeSideLowerBounds.lean.html#L119">Proof</a></p>
 <h2 id="local-overlap-and-stopping-cubes">Local overlap and stopping cubes</h2>
 <p>For a measurable set <span class="math-inline">\(E\)</span> and <span class="math-inline">\(K\ge0\)</span>, keep the rectangles on which <span class="math-inline">\(E\)</span> has <span class="math-inline">\(\mu\)</span>-density at least <span class="math-inline">\(2^{-K}\)</span>, writing <span class="math-inline">\(\mathcal G_K(E)=\{I\in\mathcal G\colon\mu(E\cap I)\ge2^{-K}\mu(I)\}\)</span>. The small mutual overlap condition is</p>
+<p><a id="eq-small-mutual-overlap"></a></p>
 <div class="math-display">\[|I\cap\mathrm{sh}(\mathcal G\setminus\{I\})|\le\rho_\mu|I|
-\qquad(I\in\mathcal G). \tag{5.5}\]</div>
+\qquad(I\in\mathcal G). \tag{1}\]</div>
 <p><a id="result-label-local-width"></a></p>
 <p><a id="lemma-local-overlap-under-small-mutual-overlap"></a></p>
 <h3 id="local-overlap-under-small-mutual-overlap">Local overlap under small mutual overlap</h3>
 <p>Let <span class="math-inline">\(\,\mathrm{d}\mu=\varrho\,\mathrm{d} x\)</span> with <span class="math-inline">\(\varrho\in A_\infty\)</span>.
 There exists <span class="math-inline">\(0&lt;\rho_\mu&lt;1/2\)</span> such that if a finite
-<span class="math-inline">\(\mathcal G\subset\mathcal E\subset\mathcal{D}\)</span> satisfies (5.5),
+<span class="math-inline">\(\mathcal G\subset\mathcal E\subset\mathcal{D}\)</span> satisfies <a href="#eq-small-mutual-overlap">(1)</a>,
 then for every measurable <span class="math-inline">\(E\)</span> of finite <span class="math-inline">\(\mu\)</span>-measure and every <span class="math-inline">\(K\ge0\)</span> we have</p>
 <div class="math-display">\[\sum_{I\in\mathcal G_K(E)}\mu(E\cap I)
 \lesssim_\mu W_{\mathcal E}(C_m(K+1))\,\mu(E).\]</div>
@@ -135,7 +136,7 @@ If a finite <span class="math-inline">\(\mathcal G\subset\mathcal E\subset\mathc
 with respect to <span class="math-inline">\(\mu\)</span>, then for every measurable <span class="math-inline">\(E\)</span> of finite
 <span class="math-inline">\(\mu\)</span>-measure and every <span class="math-inline">\(K\ge0\)</span> we have</p>
 <div class="math-display">\[\sum_{I\in\mathcal G_K(E)}\mu(E\cap I)
-\lesssim_\mu N_{\mathcal E}(C_m(K+1))\,\mu(E). \tag{5.8}\]</div>
+\lesssim_\mu N_{\mathcal E}(C_m(K+1))\,\mu(E).\]</div>
 <p>The constant <span class="math-inline">\(C_m\)</span> depends only on <span class="math-inline">\(m\)</span>.</p>
 <p><a href="source/lean/Zygmund/Specification/CountingOverlap.lean.html#L98">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/LocalOverlap.lean.html#L73">Proof</a></p>
 <p><a id="result-density-stops"></a></p>
@@ -158,7 +159,7 @@ the maximal cubes <span class="math-inline">\(V\in\mathcal A\)</span> strictly c
 <div class="math-display">\[h_P=\sum_{\substack{S\in\mathcal S\\S\subsetneq P}}\mathbf{1}_S .\]</div>
 <p>Let <span class="math-inline">\(\kappa=2\sqrt2/3&lt;1\)</span>. For every <span class="math-inline">\(P\in\mathcal A\)</span> and integer <span class="math-inline">\(n\ge1\)</span> we have</p>
 <div class="math-display">\[\nu(\{y\in F\cap P\colon h_P(y)\ge n\})
-\le \kappa^{n-1}\sqrt{\nu(P)\nu(F\cap P)} . \tag{5.9}\]</div>
+\le \kappa^{n-1}\sqrt{\nu(P)\nu(F\cap P)} .\]</div>
 <p><a href="source/lean/Zygmund/Specification/DensityStops.lean.html#L121">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/StoppingLabels.lean.html#L80">Proof</a></p>
 <p><a id="result-density-shadow"></a></p>
 <p><a id="lemma-fibre-densities-on-a-rectangular-shadow"></a></p>
@@ -188,7 +189,7 @@ B_Q(J) &amp; =\bigcap_{i=1}^m B_Q^i(J).
 \end{aligned}\]</div>
 <p>Then</p>
 <div class="math-display">\[\mu\Bigl(\bigcup_{J\in\mathcal J} B_Q(J)\Bigr)
-\le 4mB_\mu\left(\frac{|\mathrm{sh}(\mathcal J)|}{|Q|}\right)^{\delta/m}\mu(F). \tag{5.13}\]</div>
+\le 4mB_\mu\left(\frac{|\mathrm{sh}(\mathcal J)|}{|Q|}\right)^{\delta/m}\mu(F).\]</div>
 <p><a href="source/lean/Zygmund/Specification/DensityFibres.lean.html#L61">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/RectangularShadows.lean.html#L82">Proof</a></p>
 <h2 id="the-lower-bound-for-lebesgue-measure">The lower bound for Lebesgue measure</h2>
 <h3 id="selecting-half-of-the-children-in-each-coordinate">Selecting half of the children in each coordinate</h3>
@@ -199,7 +200,7 @@ B_Q(J) &amp; =\bigcap_{i=1}^m B_Q^i(J).
 <h2 id="sparse-overlap-for-mixed-signs">Sparse overlap for mixed signs</h2>
 <p>Let <span class="math-inline">\(m\ge3\)</span> and let <span class="math-inline">\(\,\mathrm{d}\mu=\varrho\,\mathrm{d} x\)</span> with <span class="math-inline">\(\varrho\)</span> in rectangular <span class="math-inline">\(A_\infty\)</span>.
 Suppose <span class="math-inline">\(\mathcal G\subset\mathcal{D}\)</span> is weakly incomparable with mixed signs
-and satisfies the <a href="#local-overlap-and-stopping-cubes">small mutual overlap condition (5.5)</a> with <span class="math-inline">\(\rho_\mu\)</span> from
+and satisfies the <a href="#eq-small-mutual-overlap">small mutual overlap condition (1)</a> with <span class="math-inline">\(\rho_\mu\)</span> from
 the <a href="#result-label-local-width">local overlap bound</a>. Then</p>
 <div class="math-display">\[\int_{\mathrm{sh}(\mathcal G)}\exp(c_\mu h_{\mathcal G}^{1/(m-2)})\,\mathrm{d}\mu
 \le C_\mu\mu(\mathrm{sh}(\mathcal G)).\]</div>
@@ -209,7 +210,7 @@ the <a href="#result-label-local-width">local overlap bound</a>. Then</p>
 <p>For ordinary weak incomparability, the sparse overlap power <span class="math-inline">\(1/(m-1)\)</span> remains sharp for Lebesgue measure under small mutual overlap. Let <span class="math-inline">\(m\ge2\)</span> and fix <span class="math-inline">\(0&lt;\rho&lt;1/2\)</span>. If</p>
 <div class="math-display">\[\int_{\mathrm{sh}(\mathcal G)}\exp(c h_{\mathcal G}^{\xi})\,\mathrm{d}x
 \le C|\mathrm{sh}(\mathcal G)|\]</div>
-<p>holds with uniform constants <span class="math-inline">\(c,C&gt;0\)</span> for every finite family <span class="math-inline">\(\mathcal G\)</span> of volume-one standard dyadic rectangles satisfying (5.5) with threshold <span class="math-inline">\(\rho\)</span>, then <span class="math-inline">\(\xi\le 1/(m-1)\)</span>.</p>
+<p>holds with uniform constants <span class="math-inline">\(c,C&gt;0\)</span> for every finite family <span class="math-inline">\(\mathcal G\)</span> of volume-one standard dyadic rectangles satisfying <a href="#eq-small-mutual-overlap">(1)</a> with threshold <span class="math-inline">\(\rho\)</span>, then <span class="math-inline">\(\xi\le 1/(m-1)\)</span>.</p>
 <p><a href="source/lean/Zygmund/Specification/CountingOverlap.lean.html#L137">Lean statement</a> · <a href="source/lean/Zygmund/Proofs/LabelCounting/FullGridBounds.lean.html#L104">Proof</a></p>
 <p><a id="topic-soria-families"></a></p>
 <h2 id="dyadic-label-counts-for-soria-and-related-families">Dyadic label counts for Soria and related families</h2>
